@@ -334,6 +334,16 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 .setr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;min-height:56px}
 .setr+.setr{border-top:.5px solid var(--line)}
 .appver{margin-top:36px;text-align:center}
+.opp{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.opph{font:600 19px var(--serif);margin:0}
+.oppi{margin:2px 0 8px}
+.opp ul{list-style:none;margin:0;padding:0}
+.opp li{padding:8px 0;font-size:15px}
+.opp li+li{border-top:.5px solid var(--line)}
+.opplink{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.opplink:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.oppn{font-weight:600}
+.oppw{color:var(--mute)}
 .tog{width:51px;height:31px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background-color .2s}
 .tog i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
 .tog[aria-checked=true]{background:var(--ink)}
@@ -404,7 +414,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const APP_VERSION='1.8.2';
+const APP_VERSION='1.9.0';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SET=Object.assign({pal:'creme',speed:1,auto:true,qn:10},(()=>{try{return JSON.parse(localStorage.getItem('atlas-reglages')||'{}')}catch(e){return{}}})());
 function saveSet(){try{localStorage.setItem('atlas-reglages',JSON.stringify(SET))}catch(e){}}
@@ -1254,6 +1264,39 @@ C.mollets={
  }
 };
 
+/* Muscles opposés : [groupe ou null si hors programme, partie, nom affiché, explication] */
+const OPP={
+ pectoraux:{group:[['deltoides','posterieur','Deltoïde postérieur','ouvre le bras vers l’arrière quand le pectoral le ramène devant.'],['rhomboides','','Rhomboïdes','reculent l’omoplate que le pectoral entraîne vers l’avant.'],['grand-dorsal','','Grand dorsal','abaisse le bras levé ; il aide la partie sternocostale mais s’oppose à la partie claviculaire qui lève le bras.']],
+  claviculaire:[['grand-dorsal','','Grand dorsal','abaisse le bras quand la partie claviculaire le lève devant soi.'],['deltoides','posterieur','Deltoïde postérieur','ouvre le bras vers l’arrière.']],
+  sternocostal:[['deltoides','posterieur','Deltoïde postérieur','ouvre le bras vers l’arrière quand la partie sternocostale le ramène devant.'],['rhomboides','','Rhomboïdes','reculent l’omoplate.']]},
+ deltoides:{group:[['grand-dorsal','','Grand dorsal','ramène vers le corps le bras que le deltoïde écarte ou lève.'],['pectoraux','','Pectoraux','ramènent devant soi le bras que la partie postérieure ouvre vers l’arrière.']],
+  anterieur:[['grand-dorsal','','Grand dorsal','abaisse le bras que la partie antérieure lève devant soi.'],['deltoides','posterieur','Deltoïde postérieur','tire le bras vers l’arrière.']],
+  lateral:[['grand-dorsal','','Grand dorsal','ramène le bras le long du corps.'],['pectoraux','sternocostal','Pectoral, partie sternocostale','ramène lui aussi vers le corps un bras écarté.']],
+  posterieur:[['pectoraux','','Pectoraux','ramènent le bras devant la poitrine.'],['deltoides','anterieur','Deltoïde antérieur','lève et tire le bras vers l’avant.']]},
+ trapezes:{group:[[null,'','Dentelé antérieur (hors programme)','avance l’omoplate autour des côtes, à l’inverse des parties moyenne et inférieure.'],['pectoraux','','Pectoraux','entraînent l’épaule vers l’avant.']],
+  superieur:[['trapezes','inferieur','Trapèze inférieur','abaisse l’omoplate que la partie supérieure hausse.']],
+  moyen:[[null,'','Dentelé antérieur (hors programme)','écarte l’omoplate de la colonne que la partie moyenne y rapproche.'],['pectoraux','','Pectoraux','entraînent l’épaule vers l’avant.']],
+  inferieur:[['trapezes','superieur','Trapèze supérieur','hausse l’omoplate que la partie inférieure abaisse.']]},
+ 'grand-dorsal':{group:[['deltoides','','Deltoïdes','lèvent et écartent le bras que le grand dorsal ramène vers le corps.'],['pectoraux','claviculaire','Pectoral, partie claviculaire','lève le bras devant soi.']]},
+ rhomboides:{group:[[null,'','Dentelé antérieur (hors programme)','écarte l’omoplate de la colonne et la plaque contre les côtes.'],['pectoraux','','Pectoraux','entraînent l’épaule vers l’avant.']]},
+ triceps:{group:[['flechisseurs-coude','','Fléchisseurs du coude','plient le coude que le triceps tend.']],
+  long:[['flechisseurs-coude','','Fléchisseurs du coude','plient le coude.'],['deltoides','anterieur','Deltoïde antérieur','lève le bras que le chef long tire vers l’arrière.']]},
+ 'flechisseurs-coude':{group:[['triceps','','Triceps','tend le coude que les fléchisseurs plient.']]},
+ 'avant-bras':{group:[['avant-bras','extenseurs','Extenseurs de l’avant-bras','relèvent le poignet quand les fléchisseurs le plient, et inversement.']],
+  flechisseurs:[['avant-bras','extenseurs','Extenseurs de l’avant-bras','relèvent le poignet et ouvrent les doigts.']],
+  extenseurs:[['avant-bras','flechisseurs','Fléchisseurs de l’avant-bras','plient le poignet et ferment les doigts.']]},
+ abdominaux:{group:[['lombaires','','Lombaires','redressent le buste que le grand droit enroule.']]},
+ obliques:{group:[['obliques','','Obliques de l’autre côté','tournent et inclinent le buste dans l’autre sens : les deux côtés s’opposent.'],['lombaires','','Lombaires','redressent le buste quand les obliques l’enroulent.']]},
+ lombaires:{group:[['abdominaux','','Grand droit de l’abdomen','enroule le buste que les lombaires redressent.']]},
+ fessiers:{group:[['quadriceps','droit-femoral','Droit fémoral','plie la hanche que le grand fessier tend.'],['adducteurs','','Adducteurs','ramènent la cuisse que le moyen fessier écarte.']],
+  'grand-fessier':[['quadriceps','droit-femoral','Droit fémoral','plie la hanche.'],[null,'','Psoas iliaque (hors programme)','principal muscle qui plie la hanche.']],
+  'moyen-fessier':[['adducteurs','','Adducteurs','ramènent la cuisse vers l’intérieur.']]},
+ quadriceps:{group:[['ischio-jambiers','','Ischio-jambiers','plient le genou que le quadriceps tend.']],
+  'droit-femoral':[['ischio-jambiers','','Ischio-jambiers','plient le genou et tendent la hanche, l’exact inverse du droit fémoral.'],['fessiers','grand-fessier','Grand fessier','tend la hanche.']]},
+ 'ischio-jambiers':{group:[['quadriceps','','Quadriceps','tend le genou que les ischio-jambiers plient.'],['quadriceps','droit-femoral','Droit fémoral','plie en plus la hanche que les ischio-jambiers tendent.']]},
+ adducteurs:{group:[['fessiers','moyen-fessier','Moyen fessier','écarte la cuisse que les adducteurs ramènent.']]},
+ mollets:{group:[[null,'','Tibial antérieur (hors programme)','relève la pointe du pied que les mollets pointent.']]}
+};
 for(const g of G)g.ok=!!C[g.id];
 /* ---------- Mouvements ---------- */
 const ACT={
@@ -1622,6 +1665,8 @@ ${multi?`<div class="seg" id="parts" role="group" aria-label="Partie du muscle">
  <p class="anote">${esc(A.note)} L’intensité du rouge suit le raccourcissement des fibres ; les os sont en ocre.</p>
 </div>
 <ul class="flist">${c.functions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+${(()=>{const o=OPP[g.id]&&(st.p&&OPP[g.id][st.p]||OPP[g.id].group);if(!o)return'';
+ return `<div class="opp"><p class="opph">Muscles opposés</p><p class="small oppi">Ils agissent en sens inverse autour de la même articulation : quand l’un se contracte, l’autre se relâche et s’allonge.</p><ul>${o.map(([og,op,n,why])=>`<li>${og?`<button class="opplink" data-og="${og}" data-op="${op}">${esc(n)}</button>`:`<span class="oppn">${esc(n)}</span>`} <span class="oppw">${esc(why)}</span></li>`).join('')}</ul></div>`})()}
 <h2>Exercices</h2>
 <div class="ex">${c.ex.map(([n,m,how,err])=>`<details><summary>${esc(n)} <span class="tag">${esc(m)}</span></summary><p>${esc(how)}</p><p class="err"><b>À éviter :</b> ${esc(err)}</p></details>`).join('')}</div>
 <h2>Meilleure position</h2>
@@ -1907,6 +1952,7 @@ fiche_.addEventListener('click',e=>{
  if(settingsClick(e))return;
  const t=e.target.closest('.t');if(t){lightTerm(t.dataset.t);return}
  if(e.target.closest('[data-src]')){const s=$('#fsrc');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
+ const ol=e.target.closest('button.opplink');if(ol){go(ol.dataset.og,ol.dataset.op||null,false);window.scrollTo({top:0,behavior:'auto'});return}
  const p=e.target.closest('[data-part]');if(p){const bs=[...$('#parts').querySelectorAll('button')],from=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'),to=bs.indexOf(p);if(from===to)return;
   st.p=p.dataset.part||null;st.hl=null;setHash();sil();fiche();segThumb($('#parts'),from);
   if(!reduce){const f=$('#fiche');f.style.setProperty('--dx',(to>from?18:-18)+'px');f.classList.remove('partin');void f.offsetWidth;f.classList.add('partin');clearTimeout(f._pt);f._pt=setTimeout(()=>f.classList.remove('partin'),420)}return}

@@ -2,6 +2,7 @@
 
 Le numéro de version est défini par `APP_VERSION` dans `index.html` et affiché en bas de Réglages.
 
+- **1.9.0** : bloc « Muscles opposés » dans chaque fiche, adapté à chaque partie, avec lien vers la fiche de l’opposé.
 - **1.8.2** : corrige le blocage des sélecteurs et des boutons de mouvement avec les thèmes autres que Crème ; numéro de version affiché dans Réglages.
 - **1.8.1** : corrige les animations qui se rejouaient en changeant d'onglet et le zoom au double toucher ; légende sous le corps masquée sur iPhone.
 - **1.8** : silhouette agrandie, Face/Dos en légende sous le corps, balayage et rotation.
