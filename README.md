@@ -10,4 +10,4 @@ Sur Mac : Safari → Fichier → Ajouter au Dock, pour l'utiliser comme une app.
 
 ## État
 
-Lot 1 terminé : pectoraux, deltoïdes, trapèzes, grand dorsal, rhomboïdes, triceps et fléchisseurs du coude. Restent le tronc, les jambes et l’avant-bras.
+Lots 1 et 2 terminés : haut du corps, tronc (grand droit, obliques, lombaires) et avant-bras. Restent les jambes.
