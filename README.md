@@ -10,4 +10,4 @@ Sur Mac : Safari → Fichier → Ajouter au Dock, pour l'utiliser comme une app.
 
 ## État
 
-Lots 1 et 2 terminés : haut du corps, tronc (grand droit, obliques, lombaires) et avant-bras. Restent les jambes.
+Atlas complet : les 16 groupes musculaires sont rédigés et animés (haut du corps, tronc, avant-bras, jambes).

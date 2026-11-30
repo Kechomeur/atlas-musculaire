@@ -197,13 +197,13 @@ const FRONT=[
  ['avant-bras','flechisseurs','Fléchisseurs de l’avant-bras','M168,188 C170,186 172,186 174,190 C182,204 186,222 187,238 L182,240 C178,226 172,208 168,190 Z'],
  ['','','Tenseur du fascia lata','M144,206 C149,214 152,226 153,238 L148,244 C146,232 143,220 141,212 Z'],
  ['adducteurs','','Adducteurs','M112,240 C118,236 124,236 128,240 C126,258 124,276 120,294 C116,284 114,270 113,256 Z'],
- ['quadriceps','','Vaste latéral','M146,226 C151,238 153,262 151,290 C149,308 146,320 142,330 C141,312 143,290 143,264 C143,248 144,236 146,226 Z'],
- ['quadriceps','','Droit fémoral','M132,234 C138,232 142,240 143,256 C144,280 141,304 136,322 C131,306 128,284 128,264 C128,250 129,240 132,234 Z'],
- ['quadriceps','','Vaste médial','M120,288 C126,292 130,304 132,318 C130,326 126,330 120,330 C118,318 118,302 120,288 Z'],
+ ['quadriceps','vastes','Vaste latéral','M146,226 C151,238 153,262 151,290 C149,308 146,320 142,330 C141,312 143,290 143,264 C143,248 144,236 146,226 Z'],
+ ['quadriceps','droit-femoral','Droit fémoral','M132,234 C138,232 142,240 143,256 C144,280 141,304 136,322 C131,306 128,284 128,264 C128,250 129,240 132,234 Z'],
+ ['quadriceps','vastes','Vaste médial','M120,288 C126,292 130,304 132,318 C130,326 126,330 120,330 C118,318 118,302 120,288 Z'],
  ['','','Couturier','M146,212 C140,226 132,240 126,256 C122,270 120,290 118,320 L115,322 C116,290 118,268 122,252 C128,236 136,222 143,210 Z'],
- ['mollets','','Soléaire','M142,360 C146,372 146,390 142,404 L138,404 C140,388 140,372 142,360 Z'],
+ ['mollets','soleaire','Soléaire','M142,360 C146,372 146,390 142,404 L138,404 C140,388 140,372 142,360 Z'],
  ['','','Tibial antérieur','M134,346 C140,352 142,366 140,384 C138,400 134,414 130,424 L128,422 C130,404 132,384 132,366 C132,358 132,350 134,346 Z'],
- ['mollets','','Gastrocnémien médial','M121,348 C127,352 129,366 127,382 C125,392 123,396 121,398 C119,384 119,364 121,348 Z']
+ ['mollets','gastrocnemiens','Gastrocnémien médial','M121,348 C127,352 129,366 127,382 C125,392 123,396 121,398 C119,384 119,364 121,348 Z']
 ];
 const BACK=[
  ['trapezes','superieur','Trapèze supérieur','M110,46 L113,46 C116,58 120,68 124,74 C136,80 148,82 158,86 C150,90 140,92 130,92 C122,90 116,86 110,84 Z'],
@@ -220,14 +220,14 @@ const BACK=[
  ['triceps','lateral','Triceps, chef latéral','M168,140 C174,146 177,156 176,168 L172,172 C170,160 168,150 166,144 Z'],
  ['triceps','medial','Triceps, chef médial','M160,166 C162,172 164,178 166,182 L162,184 C160,178 159,172 160,166 Z'],
  ['avant-bras','extenseurs','Extenseurs de l’avant-bras','M170,184 C178,190 186,204 189,220 C190,228 190,234 190,238 L182,240 C180,226 176,208 168,192 Z'],
- ['fessiers','','Moyen fessier','M124,212 C134,206 146,208 150,216 C150,224 148,230 146,234 C138,228 130,222 124,218 Z'],
- ['fessiers','','Grand fessier','M112,222 C122,216 134,222 146,234 C152,246 152,258 146,266 C136,272 122,272 112,268 Z'],
- ['ischio-jambiers','','Semi-membraneux','M114,276 C118,274 122,276 122,290 C124,306 128,324 128,342 L122,344 C118,328 116,308 114,290 Z'],
- ['ischio-jambiers','','Semi-tendineux','M122,272 C128,272 132,280 132,294 C134,310 136,326 136,340 L130,342 C128,324 124,306 122,290 Z'],
- ['ischio-jambiers','','Biceps fémoral','M134,270 C144,270 150,282 150,300 C150,316 146,330 142,340 C138,326 134,310 132,294 C131,284 132,276 134,270 Z'],
- ['mollets','','Gastrocnémien latéral','M130,350 C138,348 144,358 146,372 C146,384 140,394 132,398 C130,384 128,366 130,350 Z'],
- ['mollets','','Gastrocnémien médial','M121,350 C126,346 131,350 131,360 C131,378 131,392 132,400 C125,402 121,394 120,380 C119,368 119,358 121,350 Z'],
- ['mollets','','Soléaire','M120,398 C126,406 134,406 142,398 C142,410 138,420 136,430 L124,430 C122,420 120,410 120,398 Z']
+ ['fessiers','moyen-fessier','Moyen fessier','M124,212 C134,206 146,208 150,216 C150,224 148,230 146,234 C138,228 130,222 124,218 Z'],
+ ['fessiers','grand-fessier','Grand fessier','M112,222 C122,216 134,222 146,234 C152,246 152,258 146,266 C136,272 122,272 112,268 Z'],
+ ['ischio-jambiers','semi-membraneux','Semi-membraneux','M114,276 C118,274 122,276 122,290 C124,306 128,324 128,342 L122,344 C118,328 116,308 114,290 Z'],
+ ['ischio-jambiers','semi-tendineux','Semi-tendineux','M122,272 C128,272 132,280 132,294 C134,310 136,326 136,340 L130,342 C128,324 124,306 122,290 Z'],
+ ['ischio-jambiers','biceps-femoral','Biceps fémoral','M134,270 C144,270 150,282 150,300 C150,316 146,330 142,340 C138,326 134,310 132,294 C131,284 132,276 134,270 Z'],
+ ['mollets','gastrocnemiens','Gastrocnémien latéral','M130,350 C138,348 144,358 146,372 C146,384 140,394 132,398 C130,384 128,366 130,350 Z'],
+ ['mollets','gastrocnemiens','Gastrocnémien médial','M121,350 C126,346 131,350 131,360 C131,378 131,392 132,400 C125,402 121,394 120,380 C119,368 119,358 121,350 Z'],
+ ['mollets','soleaire','Soléaire','M120,398 C126,406 134,406 142,398 C142,410 138,420 136,430 L124,430 C122,420 120,410 120,398 Z']
 ];
 const PEC_SHAPE={claviculaire:FRONT[5][3],sternocostal:FRONT[6][3]};
 const FIB=(()=>{let a='',b='';
@@ -785,6 +785,240 @@ C['avant-bras']={
  }
 };
 
+REFS.maeo21='Maeo S., Huang M., Wu Y. et al. (2021). « Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths ». <i>Medicine & Science in Sports & Exercise</i>, 53(4), 825–837. <a href="https://pubmed.ncbi.nlm.nih.gov/33009197/">PubMed</a>';
+REFS.kubo='Kubo K., Ikebukuro T., Yata H. (2019). « Effects of squat training with different depths on lower limb muscle volumes ». <i>European Journal of Applied Physiology</i>, 119, 1933–1942. <a href="https://pubmed.ncbi.nlm.nih.gov/31230110/">PubMed</a>';
+REFS.kassiano='Kassiano W. et al. (2023). « Which ROMs lead to Rome? A systematic review of the effects of range of motion on muscle hypertrophy ». <i>Journal of Strength and Conditioning Research</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/36662126/">PubMed</a>';
+
+C.fessiers={
+ parts:[['grand-fessier','Grand fessier','gmax'],['moyen-fessier','Moyen fessier','gmed']],
+ w:{hipext:{gmax:1,gmed:.3},habd:{gmed:1},hadd:{gmed:0}},
+ group:{
+  desc:'Le grand fessier est le plus gros muscle du corps. Il part de l’arrière du [[bassin|bassin]] et du sacrum et descend en oblique vers l’arrière du [[fémur|femur]]. Le moyen fessier, au-dessus et sur le côté, part de la crête du bassin et se fixe sur le haut du fémur, au niveau de la hanche. Le [[grand fessier|gmax]] tend la hanche ; le [[moyen fessier|gmed]] écarte la cuisse et stabilise le bassin à chaque pas.',
+  acts:['hipext','habd'],
+  functions:['Tendre la hanche, c’est-à-dire ramener la cuisse vers l’arrière ou redresser le bassin : grand fessier.','Écarter la cuisse sur le côté (abduction) et garder le bassin horizontal en appui sur une jambe : moyen fessier.','Tourner la cuisse vers l’extérieur (non animé).'],
+  ex:[
+   ['Hip thrust','Barre sur les hanches, dos contre un banc','Pousser les hanches vers le haut jusqu’à l’alignement des épaules et des genoux, menton rentré.','cambrer le bas du dos en haut au lieu de serrer les fessiers.'],
+   ['Squat complet','Barre sur le dos','Descendre au moins cuisses parallèles au sol, dos droit, genoux dans l’axe des pieds.','s’arrêter à mi-hauteur : les fessiers travaillent moins.'],
+   ['Fentes marchées','Haltères','Grand pas en avant, genou arrière proche du sol, buste légèrement penché.','faire des pas trop courts qui transfèrent le travail vers les quadriceps.'],
+   ['Soulevé de terre roumain','Barre ou haltères','Reculer les hanches jambes presque tendues, dos droit, jusqu’à l’étirement de l’arrière des cuisses.','arrondir le dos pour descendre plus bas.'],
+   ['Abduction à la machine','Machine ou élastique','Écarter les cuisses en contrôlant le retour.','donner des à-coups.']
+  ],
+  pos:'Le grand fessier est le plus étiré hanche très pliée. Une étude a comparé squat complet et demi-squat : le grand fessier et les adducteurs ont davantage grossi avec le squat complet, pour une prise de muscle comparable des quadriceps.',
+  lvl:2,lvlTxt:'Preuves modérées : une étude de croissance directe.',refs:['kubo'],
+  know:[
+   'Le hip thrust charge surtout le fessier en position raccourcie, le squat et les fentes en position étirée : les deux sont complémentaires.',
+   ['Il faut « activer » les fessiers avant chaque séance, sinon ils ne travaillent pas.','Un échauffement est utile, mais les fessiers se contractent normalement dans les squats et les soulevés sans préparation particulière.']
+  ]
+ },
+ 'grand-fessier':{
+  latin:'Musculus gluteus maximus',
+  desc:'Le plus gros muscle du corps. Il part de l’arrière du [[bassin|bassin]] et du sacrum, et ses fibres épaisses descendent en oblique vers l’arrière du [[fémur|femur]] et la bande fibreuse sur le côté de la cuisse.',
+  acts:['hipext'],
+  functions:['Tendre la hanche : se relever d’un squat, monter une marche, sprinter.','Tourner la cuisse vers l’extérieur.'],
+  ex:[
+   ['Hip thrust','Barre, banc','Monter jusqu’à l’alignement épaules, hanches, genoux.','cambrer le bas du dos.'],
+   ['Squat complet','Barre','Descendre profond, dos droit.','s’arrêter à mi-hauteur.'],
+   ['Fentes marchées','Haltères','Grand pas, buste légèrement penché.','faire des pas trop courts.']
+  ],
+  pos:'Étiré hanche très pliée : bas d’un squat complet ou d’une fente. Le squat complet l’a fait davantage grossir que le demi-squat dans une étude.',
+  lvl:2,lvlTxt:'Preuves modérées : une étude de croissance directe.',refs:['kubo'],
+  know:[['Le squat ne travaille pas les fessiers, seulement les cuisses.','Le grand fessier est fortement sollicité en squat, surtout quand on descend profond.']]
+ },
+ 'moyen-fessier':{
+  latin:'Musculus gluteus medius',
+  desc:'Muscle en éventail sur le côté de la hanche, en partie caché par le grand fessier. Il part de la crête du [[bassin|bassin]] et se fixe sur le haut du [[fémur|femur]].',
+  acts:['habd'],
+  functions:['Écarter la cuisse sur le côté (abduction).','Garder le bassin horizontal quand on est en appui sur une jambe : à chaque pas, en fente, en squat sur une jambe.'],
+  ex:[
+   ['Abduction à la machine','Machine','Écarter en contrôlant le retour.','donner des à-coups.'],
+   ['Abduction couché sur le côté','Sol, élastique ou poids léger','Monter la jambe tendue légèrement en arrière.','basculer le bassin vers l’arrière.'],
+   ['Squat bulgare','Haltères, pied arrière sur un banc','Descendre sans laisser le genou avant rentrer vers l’intérieur.','laisser le bassin pencher.']
+  ],
+  pos:'Étiré cuisse ramenée vers l’intérieur. Peu de données sur la croissance selon la position.',
+  lvl:1,lvlTxt:'Preuves limitées.',refs:[],
+  know:['Quand il est faible, le genou rentre vers l’intérieur en squat ou en fente, et le bassin penche à la marche.']
+ }
+};
+
+C.quadriceps={
+ parts:[['droit-femoral','Droit fémoral','rf'],['vastes','Vastes','vas']],
+ w:{kext:{rf:1,vas:1},hipflex:{rf:1,vas:0}},
+ group:{
+  desc:'Quatre muscles à l’avant de la cuisse qui se rejoignent sur un [[tendon|tendon]] commun. Celui-ci englobe la [[rotule|rotule]] et se fixe en haut du [[tibia|tibia]]. Les trois [[vastes|vas]] (latéral, médial, intermédiaire) partent du [[fémur|femur]] ; le [[droit fémoral|rf]] part du [[bassin|bassin]] et passe donc aussi la hanche.',
+  acts:['kext','hipflex'],
+  functions:['Tendre le genou : les quatre muscles.','Lever la cuisse devant soi (flexion de la hanche) : seulement le droit fémoral.'],
+  ex:[
+   ['Squat','Barre sur le dos','Descendre profond, genoux dans l’axe des pieds, poids réparti sur tout le pied.','décoller les talons.'],
+   ['Presse à cuisses','Machine','Descendre jusqu’à environ 90° aux genoux sans décoller le bas du dos.','verrouiller brutalement les genoux en haut.'],
+   ['Leg extension','Machine','Tendre complètement le genou, redescendre lentement.','lancer la charge avec élan.'],
+   ['Fentes','Haltères','Pas moyen, genou avant qui avance au-dessus du pied.','laisser le genou rentrer vers l’intérieur.']
+  ],
+  pos:'Les quadriceps sont étirés genou plié. Les études comparant les amplitudes montrent un avantage aux exercices qui travaillent genou bien plié. Le droit fémoral est en plus étiré hanche tendue : au leg extension, s’incliner en arrière plutôt que s’asseoir droit l’étire davantage.',
+  lvl:2,lvlTxt:'Preuves modérées : plusieurs études, résumées dans une revue.',refs:['kassiano'],
+  know:[
+   'Le squat fait peu grossir le droit fémoral, parce que celui-ci raccourcit à la hanche pendant qu’il s’allonge au genou. Le leg extension le complète bien.',
+   ['Les genoux ne doivent jamais dépasser la pointe des pieds en squat.','Chez la plupart des gens, laisser le genou avancer est normal et nécessaire pour descendre profond. Ce qui compte, c’est que le talon reste au sol et le genou dans l’axe du pied.']
+  ]
+ },
+ 'droit-femoral':{
+  latin:'Musculus rectus femoris',
+  desc:'Le seul des quatre qui passe deux articulations. Il part du [[bassin|bassin]], juste au-dessus de la hanche, et descend jusqu’au [[tendon|tendon]] commun qui englobe la [[rotule|rotule]].',
+  acts:['hipflex','kext'],
+  functions:['Lever la cuisse devant soi (flexion de la hanche).','Tendre le genou.'],
+  ex:[
+   ['Leg extension buste incliné','Machine, dossier incliné en arrière','Tendre le genou complètement.','s’asseoir penché en avant : le muscle est alors raccourci à la hanche.'],
+   ['Fente arrière','Haltères','Le genou arrière descend vers le sol, hanche bien tendue.','pencher le buste vers l’avant.']
+  ],
+  pos:'Étiré hanche tendue et genou plié. Au leg extension, un dossier incliné en arrière le place dans cette position.',
+  lvl:1,lvlTxt:'Preuves limitées.',refs:['kubo'],
+  know:['Dans l’étude comparant squat complet et demi-squat, le droit fémoral n’a pas grossi, quelle que soit la profondeur.']
+ },
+ vastes:{
+  latin:'Musculi vasti',
+  desc:'Trois muscles qui partent du [[fémur|femur]] : le vaste latéral sur le côté externe, le vaste médial en goutte d’eau au-dessus du genou côté interne, et le vaste intermédiaire, caché dessous. Ils rejoignent le [[tendon|tendon]] commun sur la [[rotule|rotule]].',
+  acts:['kext'],
+  functions:['Tendre le genou.'],
+  ex:[
+   ['Squat','Barre','Descendre profond.','décoller les talons.'],
+   ['Presse à cuisses','Machine','Amplitude complète sans décoller le bassin.','verrouiller brutalement.'],
+   ['Hack squat','Machine','Dos plaqué, descendre bas.','pousser avec la pointe des pieds.']
+  ],
+  pos:'Étirés genou plié, quelle que soit la position de la hanche.',
+  lvl:2,lvlTxt:'Preuves modérées.',refs:['kassiano'],
+  know:[['Les squats pieds en canard ciblent le vaste médial.','L’orientation des pieds change peu la répartition entre les vastes.']]
+ }
+};
+
+C['ischio-jambiers']={
+ parts:[['biceps-femoral','Biceps fémoral','bf'],['semi-tendineux','Semi-tendineux','stn'],['semi-membraneux','Semi-membraneux','smb']],
+ w:{kflex:{bf:1,stn:1,smb:1},hipext:{bf:.8,stn:.8,smb:.8}},
+ group:{
+  desc:'Trois muscles à l’arrière de la cuisse. Ils partent de l’ischion, l’os du [[bassin|bassin]] sur lequel on s’assoit, et descendent derrière le genou : le [[biceps fémoral|bf]] vers la [[fibula|fibula]] côté externe, le [[semi-tendineux|stn]] et le [[semi-membraneux|smb]] vers le [[tibia|tibia]] côté interne. Ils passent donc la hanche et le genou.',
+  acts:['kflex','hipext'],
+  functions:['Plier le genou.','Tendre la hanche, avec le grand fessier.','Freiner la jambe à la fin de chaque foulée en course.'],
+  ex:[
+   ['Leg curl assis','Machine','Plier le genou complètement, revenir lentement.','décoller les cuisses du siège.'],
+   ['Leg curl allongé','Machine','Garder les hanches plaquées contre le banc.','cambrer pour aider la montée.'],
+   ['Soulevé de terre roumain','Barre ou haltères','Reculer les hanches, jambes presque tendues, jusqu’à un bon étirement.','arrondir le dos.'],
+   ['Nordic curl','Sol, pieds bloqués','Se laisser tomber en avant le plus lentement possible.','plier les hanches pour tricher.']
+  ],
+  pos:'Ils sont étirés hanche pliée et genou tendu. Le leg curl assis, qui les travaille hanche pliée, les a fait davantage grossir que le leg curl allongé dans une étude.',
+  lvl:2,lvlTxt:'Preuves modérées : une étude de croissance directe.',refs:['maeo21'],
+  know:[
+   'Le squat les fait peu grossir : ils s’allongent à la hanche pendant qu’ils raccourcissent au genou.',
+   ['Les ischio-jambiers se travaillent seulement au leg curl.','Il faut aussi un exercice où la hanche se plie, comme le soulevé de terre roumain, car ils tendent aussi la hanche.']
+  ]
+ },
+ 'biceps-femoral':{
+  latin:'Musculus biceps femoris',
+  desc:'Le plus externe des trois. Son chef long part de l’ischion, sur le [[bassin|bassin]] ; son chef court part du [[fémur|femur]]. Ils se rejoignent sur un [[tendon|tendon]] fixé sur la tête de la [[fibula|fibula]].',
+  acts:['kflex','hipext'],
+  functions:['Plier le genou.','Tendre la hanche (chef long).','Tourner la jambe vers l’extérieur, genou plié.'],
+  ex:[
+   ['Leg curl assis','Machine','Amplitude complète.','décoller les cuisses.'],
+   ['Soulevé de terre roumain','Barre','Reculer les hanches.','arrondir le dos.']
+  ],
+  pos:'Le chef long a davantage grossi avec le leg curl assis qu’allongé ; le chef court, qui ne passe que le genou, a grossi autant dans les deux positions.',
+  lvl:2,lvlTxt:'Preuves modérées.',refs:['maeo21'],
+  know:['C’est le muscle des ischio-jambiers le plus souvent touché par les claquages en sprint.']
+ },
+ 'semi-tendineux':{
+  latin:'Musculus semitendinosus',
+  desc:'Muscle à long [[tendon|tendon]] fin, côté interne. Il part de l’ischion sur le [[bassin|bassin]] et se fixe sur la face interne du [[tibia|tibia]].',
+  acts:['kflex','hipext'],
+  functions:['Plier le genou.','Tendre la hanche.','Tourner la jambe vers l’intérieur, genou plié.'],
+  ex:[
+   ['Leg curl assis','Machine','Amplitude complète.','décoller les cuisses.'],
+   ['Nordic curl','Sol','Descendre lentement.','plier les hanches.']
+  ],
+  pos:'Étiré hanche pliée, genou tendu. Il a nettement plus grossi avec le leg curl assis dans l’étude comparative.',
+  lvl:2,lvlTxt:'Preuves modérées.',refs:['maeo21'],
+  know:['Son tendon est souvent prélevé pour reconstruire un ligament croisé du genou.']
+ },
+ 'semi-membraneux':{
+  latin:'Musculus semimembranosus',
+  desc:'Muscle large et profond, sous le semi-tendineux. Il part de l’ischion sur le [[bassin|bassin]] et se fixe à l’arrière de la face interne du [[tibia|tibia]].',
+  acts:['kflex','hipext'],
+  functions:['Plier le genou.','Tendre la hanche.'],
+  ex:[
+   ['Leg curl assis','Machine','Amplitude complète.','décoller les cuisses.'],
+   ['Soulevé de terre roumain','Barre','Reculer les hanches.','arrondir le dos.']
+  ],
+  pos:'Étiré hanche pliée, genou tendu.',
+  lvl:2,lvlTxt:'Preuves modérées.',refs:['maeo21'],
+  know:['C’est le plus volumineux des trois chez la plupart des gens.']
+ }
+};
+
+C.adducteurs={
+ parts:[['','Adducteurs','add']],
+ w:{hadd:{add:1},habd:{add:0}},
+ group:{
+  desc:'Groupe de muscles à l’intérieur de la cuisse : grand, long et court adducteur, pectiné et gracile. Ils partent du pubis et de l’ischion, sur le [[bassin|bassin]], et s’étalent le long de la face interne du [[fémur|femur]]. Le grand adducteur, le plus gros, est aussi un puissant extenseur de la hanche.',
+  acts:['hadd'],
+  functions:['Ramener la cuisse vers l’intérieur (adduction).','Tendre la hanche quand elle est très pliée, comme en bas d’un squat : surtout le grand adducteur.','Stabiliser le bassin à la marche et en appui sur une jambe.'],
+  ex:[
+   ['Adduction à la machine','Machine','Rapprocher les cuisses en contrôlant le retour.','partir d’un écartement douloureux.'],
+   ['Squat complet pieds écartés','Barre','Descendre profond, genoux ouverts dans l’axe des pieds.','s’arrêter à mi-hauteur.'],
+   ['Gainage latéral jambe haute','Sol, jambe du dessus sur un banc','Tenir le corps aligné en appui sur la jambe du dessus.','laisser tomber le bassin.']
+  ],
+  pos:'Étirés cuisses écartées et hanche pliée. Dans une étude, le squat complet les a fait davantage grossir que le demi-squat.',
+  lvl:2,lvlTxt:'Preuves modérées : une étude de croissance directe.',refs:['kubo'],
+  know:[
+   'Ils représentent une grande part du volume de la cuisse, à peu près autant que les ischio-jambiers.',
+   ['L’adduction à la machine sert seulement à affiner l’intérieur des cuisses.','Elle fait travailler, donc grossir, les adducteurs. Elle ne fait pas fondre la graisse à cet endroit.']
+  ]
+ }
+};
+
+C.mollets={
+ parts:[['gastrocnemiens','Gastrocnémiens','gas'],['soleaire','Soléaire','sol']],
+ w:{plant:{gas:1,sol:1},plantb:{gas:.15,sol:1},kflex:{gas:.4,sol:0}},
+ group:{
+  desc:'Le triceps sural réunit trois chefs : les deux [[gastrocnémiens|gas]], qui forment le galbe du mollet, et le [[soléaire|sol]], plus large et plus profond. Les gastrocnémiens partent du bas du [[fémur|femur]] et passent donc le genou ; le soléaire part du [[tibia|tibia]] et de la [[fibula|fibula]]. Tous se rejoignent sur le [[tendon|tendon]] d’Achille, fixé sur le [[calcanéum|calcaneum]].',
+  acts:['plant','plantb'],
+  functions:['Pointer le pied, monter sur la pointe des pieds (flexion plantaire) : les trois chefs.','Plier le genou : les gastrocnémiens aident un peu.'],
+  ex:[
+   ['Mollets debout','Machine ou barre, avant du pied sur une marche','Descendre le talon le plus bas possible, marquer une pause, monter sur la pointe.','rebondir en bas en utilisant le ressort du tendon.'],
+   ['Mollets assis','Machine, genoux pliés','Même amplitude complète, genoux à 90°.','faire des demi-répétitions rapides.'],
+   ['Mollets à la presse','Presse à cuisses, avant du pied sur le bord','Pousser avec la pointe des pieds, jambes tendues.','plier les genoux pour aider.']
+  ],
+  pos:'Les mollets sont étirés talon descendu sous la marche. Garder une pause en bas, plutôt que de rebondir, fait travailler le muscle plutôt que le tendon. Les gastrocnémiens sont en plus étirés genou tendu.',
+  lvl:1,lvlTxt:'Preuves limitées : principe général.',refs:[],
+  know:[
+   'Genou plié, les gastrocnémiens sont détendus et le soléaire fait l’essentiel du travail : d’où l’intérêt de faire les deux versions.',
+   ['Les mollets ne grossissent pas, c’est génétique.','La génétique compte, notamment la longueur du muscle et du tendon, mais ils répondent à l’entraînement comme les autres muscles quand on travaille en amplitude complète et près de l’échec.'],
+   ['Il faut tourner les pieds vers l’intérieur ou l’extérieur pour cibler chaque gastrocnémien.','L’effet existe, mais il est faible ; l’amplitude et l’effort comptent bien plus.']
+  ]
+ },
+ gastrocnemiens:{
+  latin:'Musculus gastrocnemius',
+  desc:'Deux chefs, médial et latéral, qui partent du bas du [[fémur|femur]], au-dessus du genou, et forment le galbe du mollet. Ils rejoignent le [[tendon|tendon]] d’Achille sur le [[calcanéum|calcaneum]].',
+  acts:['plant','kflex'],
+  functions:['Pointer le pied, surtout genou tendu.','Aider à plier le genou.'],
+  ex:[
+   ['Mollets debout','Machine ou barre','Amplitude complète, pause en bas.','rebondir.'],
+   ['Mollets à la presse','Presse, jambes tendues','Pointe des pieds sur le bord.','plier les genoux.']
+  ],
+  pos:'Étirés genou tendu et talon descendu.',
+  lvl:1,lvlTxt:'Preuves limitées.',refs:[],
+  know:['Le chef médial, côté interne, est le plus gros et descend plus bas.']
+ },
+ soleaire:{
+  latin:'Musculus soleus',
+  desc:'Muscle large et plat sous les gastrocnémiens. Il part de l’arrière du [[tibia|tibia]] et de la [[fibula|fibula]], ne passe que la cheville, et rejoint le [[tendon|tendon]] d’Achille.',
+  acts:['plantb','plant'],
+  functions:['Pointer le pied, quelle que soit la position du genou.','Maintenir l’équilibre debout : il travaille en permanence quand on est debout.'],
+  ex:[
+   ['Mollets assis','Machine, genoux pliés','Amplitude complète, pause en bas.','rebondir.'],
+   ['Mollets debout','Machine','Il y travaille aussi.','raccourcir l’amplitude.']
+  ],
+  pos:'Étiré talon descendu, quelle que soit la position du genou.',
+  lvl:1,lvlTxt:'Preuves limitées.',refs:[],
+  know:[['Le soléaire, riche en fibres lentes, doit se travailler avec des séries très longues.','Il contient surtout des fibres lentes, mais aucune étude solide ne montre qu’il faille l’entraîner différemment des autres muscles.']]
+ }
+};
+
 for(const g of G)g.ok=!!C[g.id];
 /* ---------- Mouvements ---------- */
 const ACT={
@@ -806,17 +1040,26 @@ const ACT={
  extt:{label:'Redresser le buste',view:'trunk',p0:{tf:40},p1:{tf:-8},note:'Vu de profil : le buste penché en avant se redresse, le bassin reste fixe.'},
  rot:{label:'Tourner le buste',view:'rot',p0:{tr:0},p1:{tr:-35},note:'Vu du dessus, le haut de l’image est l’avant : la cage thoracique tourne vers la gauche au-dessus du bassin, qui reste fixe. En rouge, l’oblique externe droit et l’oblique interne gauche, qui travaillent ensemble pour ce mouvement.'},
  wflex:{label:'Plier le poignet',view:'wrist',p0:{wf:-35},p1:{wf:60},note:'Gros plan de côté, avant-bras posé paume vers le haut : la main monte vers l’avant-bras.'},
+ hipext:{label:'Tendre la hanche',view:'leg',p0:{hp:90,kn:20},p1:{hp:-12,kn:20},note:'Vu de profil, bassin fixe : la cuisse pliée devant soi revient vers l’arrière, comme en fin de squat ou de hip thrust.'},
+ kext:{label:'Tendre le genou',view:'leg',p0:{hp:90,kn:95},p1:{hp:90,kn:0},note:'Vu de profil, assis comme au leg extension : la jambe se tend.'},
+ kflex:{label:'Plier le genou',view:'leg',p0:{},p1:{kn:110},note:'Vu de profil, debout : le talon remonte vers la fesse, comme au leg curl.'},
+ hipflex:{label:'Lever la cuisse',view:'leg',p0:{hp:-10},p1:{hp:80},note:'Vu de profil : la jambe tendue monte devant soi.'},
+ plant:{label:'Pointer le pied',view:'leg',p0:{pf:-20},p1:{pf:35},note:'Vu de profil, jambe tendue : le pied pointe vers le bas, comme en montant sur la pointe des pieds.'},
+ plantb:{label:'Pointer le pied genou plié',view:'leg',p0:{hp:90,kn:90,pf:-20},p1:{hp:90,kn:90,pf:35},note:'Vu de profil, assis genou plié : les gastrocnémiens sont détendus et le soléaire fait le travail.'},
+ habd:{label:'Écarter la cuisse',view:'legf',p0:{ab:-5},p1:{ab:40},note:'Vu de face : la jambe tendue s’écarte sur le côté.'},
+ hadd:{label:'Ramener la cuisse',view:'legf',p0:{ab:40},p1:{ab:-6},note:'Vu de face : la jambe écartée revient vers l’autre.'},
  wext:{label:'Étendre le poignet',view:'wrist',p0:{wf:30},p1:{wf:-50},note:'Gros plan de côté, paume vers le haut : le dos de la main descend vers l’avant-bras.'}
 };
-const HL={clav:'claviculaire',sterno:'sternocostal',ant:'antérieur',lat:'latéral',post:'postérieur',sup:'supérieur',moy:'moyen',inf:'inférieur',dors:'grand dorsal',rh:'rhomboïdes',long:'chef long',latl:'chef latéral',med:'chef médial',bic:'biceps',bra:'brachial',brr:'brachio-radial',abd:'grand droit',oext:'oblique externe',oint:'oblique interne',ere:'érecteurs',fl:'fléchisseurs',exs:'extenseurs'};
-const TERMS={humerus:'os',clavicule:'os',sternum:'os',cotes:'os',omoplate:'os',colonne:'os',radius:'os',ulna:'os',bassin:'os',tendon:'mu'};
+const HL={clav:'claviculaire',sterno:'sternocostal',ant:'antérieur',lat:'latéral',post:'postérieur',sup:'supérieur',moy:'moyen',inf:'inférieur',dors:'grand dorsal',rh:'rhomboïdes',long:'chef long',latl:'chef latéral',med:'chef médial',bic:'biceps',bra:'brachial',brr:'brachio-radial',abd:'grand droit',oext:'oblique externe',oint:'oblique interne',ere:'érecteurs',fl:'fléchisseurs',exs:'extenseurs',gmax:'grand fessier',gmed:'moyen fessier',rf:'droit fémoral',vas:'vastes',bf:'biceps fémoral',stn:'semi-tendineux',smb:'semi-membraneux',add:'adducteurs',gas:'gastrocnémiens',sol:'soléaire'};
+const TERMS={humerus:'os',clavicule:'os',sternum:'os',cotes:'os',omoplate:'os',colonne:'os',radius:'os',ulna:'os',bassin:'os',femur:'os',tibia:'os',fibula:'os',rotule:'os',calcaneum:'os',tendon:'mu'};
 for(const k in HL)TERMS[k]='mu';
 
 /* ---------- Squelette : repères ---------- */
-const V={side:{S:[190,110]},top:{S:[244,116]},back:{S:[250,112],C:[232,128]},trunk:{Q:[200,200]},rot:{Q:[200,138]},wrist:{W:[270,151]}};
+const V={side:{S:[190,110]},top:{S:[244,116]},back:{S:[250,112],C:[232,128]},trunk:{Q:[200,200]},rot:{Q:[200,138]},wrist:{W:[270,151]},leg:{H:[190,60]},legf:{H:[222,60]}};
 const rot=(p,d)=>{const r=d*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c]};
 const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
 const sp=(P,v)=>v==='back'?[V.back.S[0]+P.sx,V.back.S[1]+P.sy]:V[v].S||[0,0];
+const fr0=new Set(['leg','legf']);
 function T(v,P){const S=sp(P,v),Cc=V.back.C;
  const H=p=>{const q=rot(p,-P.a);return[S[0]+q[0],S[1]+q[1]]};
  const Fo=p=>{const q=rot(p,-P.e);return H([q[0],q[1]+66])};
@@ -824,10 +1067,18 @@ function T(v,P){const S=sp(P,v),Cc=V.back.C;
  const Q=(V[v]||{}).Q,ang=v==='rot'?P.tr:P.tf;
  const Rr=(p,k)=>{const q=rot([p[0]-Q[0],p[1]-Q[1]],ang*k);return[Q[0]+q[0],Q[1]+q[1]]};
  const K=p=>{const q=rot(p,-P.wf),W=V.wrist.W;return[W[0]+q[0],W[1]+q[1]]};
+ const LH=(V[v]||{}).H;
+ const TH=p=>{const q=rot(p,v==='legf'?-P.ab:-P.hp);return[LH[0]+q[0],LH[1]+q[1]]};
+ const SH=p=>{const q=rot(p,P.kn);return TH([q[0],q[1]+100])};
+ const FT=p=>{const q=rot(p,P.pf);return SH([q[0],q[1]+95])};
+ const TM=p=>{const q=rot([p[0]-LH[0],p[1]-LH[1]],-P.hp/2);return[LH[0]+q[0],LH[1]+q[1]]};
+ if(fr0.has(v))return(fr,p)=>fr==='w'?p:fr==='th'?TH(p):fr==='sh'?SH(p):fr==='ft'?FT(p):TM(p);
  return(fr,p)=>fr==='w'?p:fr==='h'?H(p):fr==='f'?Fo(p):fr==='r'?Rr(p,1):fr==='m'?Rr(p,.5):fr==='k'?K(p):Sc(p)}
 function TF(v,P,fr){const S=sp(P,v),Cc=V.back.C;
  const h=`translate(${f(S)}) rotate(${(-P.a).toFixed(2)})`;
  if(fr==='r'||fr==='m'){const Q=V[v].Q;return `rotate(${((v==='rot'?P.tr:P.tf)*(fr==='m'?.5:1)).toFixed(2)} ${Q[0]} ${Q[1]})`}
+ if(fr0.has(v)){const LH=V[v].H,th=`translate(${LH[0]},${LH[1]}) rotate(${(v==='legf'?-P.ab:-P.hp).toFixed(2)})`,sh=th+` translate(0,100) rotate(${P.kn.toFixed(2)})`;
+  return fr==='th'?th:fr==='sh'?sh:fr==='ft'?sh+` translate(0,95) rotate(${P.pf.toFixed(2)})`:fr==='tm'?`rotate(${(-P.hp/2).toFixed(2)} ${LH[0]} ${LH[1]})`:''}
  if(fr==='k'){const W=V.wrist.W;return `translate(${W[0]},${W[1]}) rotate(${(-P.wf).toFixed(2)})`}
  return fr==='h'?h:fr==='f'?h+` translate(0,66) rotate(${(-P.e).toFixed(2)})`:fr==='s'?`translate(${(Cc[0]+P.sx).toFixed(1)},${(Cc[1]+P.sy).toFixed(1)}) rotate(${(-P.sr).toFixed(2)}) translate(${-Cc[0]},${-Cc[1]})`:''}
 const G_=(v,P,fr,inner)=>`<g transform="${TF(v,P,fr)}">${inner}</g>`;
@@ -869,6 +1120,21 @@ const LIB={
   {g:'avant-bras',h:'exs',o:['w',[[80,162],[86,160]]],i:['k',[[6,8],[14,8],[22,7]]],b:7,lab:[0,28,'middle']},
   {g:'avant-bras',h:'fl',o:['w',[[80,138],[86,140]]],i:['k',[[6,-8],[14,-8],[22,-7]]],b:7,lab:[0,-26,'middle']}
  ],
+ leg:[
+  {g:'fessiers',h:'gmed',o:['w',[[178,22],[190,18],[204,24]]],i:['th',[[-4,2],[0,4]]],lab:[0,-30,'middle']},
+  {g:'ischio-jambiers',h:'smb',o:['w',[[180,72]]],i:['sh',[[-5,10]]],b:5,lab:[-34,8,'end']},
+  {g:'ischio-jambiers',h:'stn',o:['w',[[178,71]]],i:['sh',[[-3,14]]],b:4,lab:[-34,0,'end']},
+  {g:'ischio-jambiers',h:'bf',o:['w',[[176,70]]],i:['sh',[[-9,8]]],b:5,lab:[-34,-8,'end']},
+  {g:'quadriceps',h:'vas',o:['th',[[8,20],[4,50]]],i:['sh',[[10,8],[8,12]]],b:7,lab:[26,6]},
+  {g:'quadriceps',h:'rf',o:['w',[[212,44]]],i:['sh',[[10,8],[9,11]]],b:6,lab:[24,-10]},
+  {g:'mollets',h:'sol',o:['sh',[[-6,16],[-5,32]]],i:['ft',[[-9,3]]],b:5,lab:[-30,10,'end']},
+  {g:'mollets',h:'gas',o:['th',[[-6,92],[-3,96]]],i:['ft',[[-9,3]]],b:7,lab:[-30,-4,'end']},
+  {g:'fessiers',h:'gmax',o:['w',[[168,22],[162,40],[164,58]]],i:['th',[[-8,22],[-4,30]]],lab:[-34,0,'end']}
+ ],
+ legf:[
+  {g:'adducteurs',h:'add',o:['w',[[204,76],[208,80],[211,86]]],i:['th',[[-6,30],[-5,60],[-4,92]]],lab:[-30,10,'end']},
+  {g:'fessiers',h:'gmed',o:['w',[[234,22],[244,32],[248,46]]],i:['th',[[14,4],[16,8]]],lab:[26,-10]}
+ ],
  back:[
   {g:'rhomboides',h:'rh',o:['w',[[202,96],[202,106],[202,116],[202,126]]],i:['s',[[221,106],[222,122],[223,138],[225,154]]],lab:[0,48,'middle']},
   {g:'grand-dorsal',h:'dors',o:['w',[[202,150],[203,172],[204,194],[212,228],[226,234]]],i:['h',[[-6,14],[-6,19]]],lab:[14,30]},
@@ -885,7 +1151,7 @@ function hull(pts){const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c
  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
  for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
  return lo.slice(0,-1).concat(up.slice(0,-1))}
-const P0={a:0,e:0,sx:0,sy:0,sr:0,tf:0,tr:0,wf:0};
+const P0={a:0,e:0,sx:0,sy:0,sr:0,tf:0,tr:0,wf:0,hp:0,kn:0,pf:0,ab:0};
 function strip(d,v,P){const t=T(v,P),Cp=d.s.map(([fr,p])=>t(fr,p)),n=Cp.length;let L=0;const N=[];
  for(let i=0;i<n;i++){if(i)L+=Math.hypot(Cp[i][0]-Cp[i-1][0],Cp[i][1]-Cp[i-1][1]);const a=Cp[Math.max(0,i-1)],b=Cp[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;N.push([-dy/l,dx/l])}
  const off=k=>Cp.map((p,i)=>[p[0]+N[i][0]*k,p[1]+N[i][1]*k]),h=d.wd/2;
@@ -992,6 +1258,31 @@ ${K_(`<g transform="scale(1.9)"><path class="bs" d="M-2,-11 C14,-13 30,-12 44,-1
 <path class="bn${hl('humerus')}" stroke-width="5" d="M50,60 L74,146"/>
 <path class="bn${hl('radius')}" stroke-width="3.5" d="M86,145 L268,146"/><path class="bn${hl('ulna')}" stroke-width="3.5" d="M82,157 L266,156"/>
 ${neutral}${active}${labels}</g><text class="cap" x="12" y="292">Gros plan de côté, paume vers le haut</text>`}
+ if(v==='leg'){const t=T(v,P),W_=(fr,inner)=>`<g transform="${TF(v,P,fr)}">${inner}</g>`;
+  const OL=[['w',[178,-22]],['w',[173,4]],['w',[166,30]],['w',[159,52]],['tm',[160,74]],['th',[-24,34]],['th',[-19,62]],['th',[-14,90]],['sh',[-12,6]],['sh',[-17,30]],['sh',[-13,56]],['sh',[-7,84]],['ft',[-9,4]],['ft',[-6,12]],['ft',[26,12]],['ft',[50,10]],['ft',[52,4]],['ft',[30,-3]],['ft',[8,-8]],['sh',[7,72]],['sh',[9,40]],['sh',[11,8]],['th',[16,96]],['th',[18,62]],['th',[20,26]],['w',[218,58]],['w',[226,34]],['w',[230,6]],['w',[226,-22]]].map(([fr,p])=>t(fr,p));
+  return `<g transform="translate(200,125) scale(.95) translate(-262,-128)">
+<path class="bs" d="${smooth(OL,true)}"/>
+${mm('M222,-20 L229,-20 C230,0 229,20 224,40 L218,38 C220,20 221,0 222,-20 Z','Grand droit de l’abdomen')}${mm('M196,-20 L220,-20 C221,0 219,20 214,32 C204,24 198,4 196,-20 Z','Oblique externe')}${mm('M176,-20 L186,-20 L186,14 L174,10 Z','Érecteurs du rachis')}
+${W_('sh',mm('M8,14 C12,30 11,56 8,78 L4,78 C6,56 6,30 4,14 Z','Tibial antérieur'))}
+${neutral}
+<path class="bn${hl('bassin')}" stroke-width="2.6" d="M176,18 C186,10 206,12 214,22 C218,32 218,42 214,50 L206,60 L198,80 L184,80 L178,62 C172,52 170,30 176,18 Z"/>
+${W_('th',`<path class="bn${hl('femur')}" stroke-width="5" d="M0,5 L1,94"/><circle class="bnf${hl('femur')}" cx="0" cy="0" r="6"/><circle class="bnf${hl('rotule')}" cx="15" cy="98" r="4.5"/>`)}
+${W_('sh',`<path class="bn${hl('tibia')}" stroke-width="4.5" d="M2,5 L1,92"/><path class="bn${hl('fibula')}" stroke-width="2.2" d="M-6,9 L-5,88"/>`)}
+${W_('ft',`<ellipse class="bnf${hl('calcaneum')}" cx="-5" cy="5" rx="6" ry="4"/><path class="bn" stroke-width="2.5" d="M3,2 L44,6"/>`)}
+${active}${labels}</g><text class="cap" x="12" y="292">Vu de profil, tourné vers la droite</text>`}
+ if(v==='legf'){const W_=(fr,inner)=>`<g transform="${TF(v,P,fr)}">${inner}</g>`;
+  const LEG=`<path class="bs" d="M-14,-6 C0,-14 22,-10 26,4 C28,30 24,60 18,96 C17,102 18,106 19,110 C22,130 20,160 14,190 C13,196 12,200 12,204 C18,210 22,214 20,218 L-10,218 C-10,212 -8,206 -8,200 C-10,180 -14,150 -12,120 C-12,110 -12,104 -12,98 C-18,70 -22,40 -18,10 C-17,4 -16,0 -14,-6 Z"/>
+${mm('M-8,14 C2,6 16,8 22,18 C24,46 18,76 12,96 L-4,96 C-10,70 -12,40 -8,14 Z','Quadriceps')}${mm('M-8,108 C-10,130 -10,160 -6,190 L8,190 C14,160 16,130 14,108 Z','Jambe : tibial antérieur et mollet')}`;
+  const BONES=`<path class="bn${hl('femur')}" stroke-width="4.5" d="M0,0 L12,4 M10,6 L2,98"/><circle class="bnf${hl('femur')}" cx="0" cy="0" r="6"/><path class="bn${hl('tibia')}" stroke-width="4" d="M2,106 L4,196"/>`;
+  return `<g transform="translate(200,125) scale(1) translate(-250,-130)">
+<g transform="translate(178,60) scale(-1,1)">${LEG}${mm('M-2,10 C-8,30 -8,60 -4,92 L-12,90 C-16,60 -16,30 -12,10 Z','Adducteurs')}${BONES}</g>
+<path class="bs" d="M160,-20 L240,-20 C244,0 250,30 248,56 C246,70 236,82 224,88 L200,96 L176,88 C164,82 154,70 152,56 C150,30 156,0 160,-20 Z"/>
+${mm('M193,-20 L207,-20 L207,40 C205,60 203,72 200,80 C197,72 195,60 193,40 Z','Grand droit de l’abdomen')}
+${W_('th',LEG)}
+${neutral}
+<path class="bn${hl('bassin')}" stroke-width="2.4" d="M162,10 C170,-4 192,0 200,14 C208,0 230,-4 238,10 C246,26 244,44 234,56 L222,60 L212,84 L200,88 L188,84 L178,60 L166,56 C156,44 154,26 162,10 Z"/>
+${W_('th',BONES)}
+${active}${labels}</g><text class="cap" x="12" y="292">Vu de face, jambe droite de l’image</text>`}
  /* vue de dos */
  const half=`<path class="bs" d="M200,96 L211,94 C222,100 236,104 246,106 C252,110 254,118 250,126 C244,128 240,132 238,140 C238,160 236,180 232,198 C234,214 238,228 240,240 L200,240 Z"/>
 ${mm('M203,168 C206,190 208,212 208,236 L201,236 L201,168 Z','Érecteurs du rachis')}
@@ -1028,7 +1319,7 @@ function draw(){const sc=$('#sc');if(!sc)return;const A=ACT[st.act],v=A.view,P=p
   tdn+=`<path class="tdn${hl('tendon')}" d="${m.tdn}"/>`;
   const l=d.lab;labs.push({x:m.c[0]+l[0],y:m.c[1]+l[1],an:l[2]||'start',op:dim?.5:1,t:HL[d.h]});
   const b=$('#lb-'+d.h);if(b)b.style.width=(I*100).toFixed(1)+'%'}
- const fs={top:7.5,side:9.5,back:11.5,trunk:9.5,rot:6,wrist:10}[v],gap=fs*1.3;labs.sort((p,q)=>p.y-q.y);
+ const fs={top:7.5,side:9.5,back:11.5,trunk:9.5,rot:6,wrist:10,leg:10,legf:10}[v],gap=fs*1.3;labs.sort((p,q)=>p.y-q.y);
  for(let i=1;i<labs.length;i++)for(let j=0;j<i;j++)if(Math.abs(labs[i].x-labs[j].x)<70&&labs[i].y-labs[j].y<gap)labs[i].y=labs[j].y+gap;
  for(const q of labs)labels+=`<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" style="font-size:${fs}px;stroke-width:${fs/3}px" text-anchor="${q.an}" opacity="${q.op}">${q.t}</text>`;
  sc.innerHTML=scene(v,P,neutral,active+tdn,labels);
