@@ -179,6 +179,9 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .qbtns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .qmain{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;min-height:44px}
 .qsec{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+.qback{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.qon .app{padding-bottom:110px}
+.qback:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .qmiss{padding-left:20px}
 .qmiss li{margin:0 0 16px}
 .qmq{font-weight:600;margin:0 0 4px}
@@ -215,6 +218,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
   </aside>
   <article id="fiche" aria-live="polite"></article>
 </div>
+<button id="qback" class="qback" hidden></button>
 
 <script>
 {
@@ -1499,6 +1503,10 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gname=id=>G.find(g=>g.id===id).name;
 const qz={lvl:null,zone:'tout',qs:[],i:0,score:0,ans:null,miss:[]};
+try{const sv=JSON.parse(localStorage.getItem('atlas-quiz-session')||'null');if(sv&&sv.qs)Object.assign(qz,sv)}catch(e){}
+function qsave(){try{localStorage.setItem('atlas-quiz-session',JSON.stringify({lvl:qz.lvl,zone:qz.zone,qs:qz.qs,i:qz.i,score:qz.score,ans:qz.ans,miss:qz.miss}))}catch(e){}}
+function updQback(){const b=$('#qback');if(!b)return;const on=!!(qz.lvl&&qz.qs.length&&st.page!=='quiz');b.hidden=!on;document.body.classList.toggle('qon',on);
+ if(on)b.textContent=qz.i>=qz.qs.length?'Retour aux rÃ©sultats du quiz':`Retour au quiz, question ${Math.min(qz.i+1,qz.qs.length)} sur ${qz.qs.length}`}
 const inZone=g=>!ZONES[qz.zone]||ZONES[qz.zone].includes(g);
 const mkQ=(prompt,ok,wrong,exp,g,fig)=>{const opts=shuf([ok,...wrong.slice(0,3)]);return{prompt,opts,ok:opts.indexOf(ok),exp,g,fig}};
 const vf=(s,val,exp,g)=>({prompt:`Vrai ou faux : ${s}`,opts:['Vrai','Faux'],ok:val?0:1,exp,g,vf:1,show:{g}});
@@ -1582,19 +1590,20 @@ ${done?`<div class="qfb" role="status"><p class="qfbt">${qz.ans===q.ok?'Bonne rÃ
  if(done){const b=$('[data-qnext]');if(b)b.focus({preventScroll:true})}
  if(qz.anim){const el2=$('#qsc');if(reduce)el2.innerHTML=frameSVG(qz.anim.act,qz.anim.g,qz.anim.h,1);else{qlast=0;qcyc=0;qraf=requestAnimationFrame(qtick)}}}
 function quizClick(e){const t=e.target.closest('[data-qzone],[data-qlvl],[data-qopt],[data-qnext],[data-qrestart],[data-qhome],[data-qgo]');if(!t)return false;
+ setTimeout(qsave,0);
  if(t.dataset.qzone){qz.zone=t.dataset.qzone;quiz()}
  else if(t.dataset.qlvl){qz.lvl=+t.dataset.qlvl;qz.qs=build(qz.lvl);qz.i=0;qz.score=0;qz.ans=null;qz.miss=[];quiz()}
  else if(t.dataset.qopt!=null&&qz.ans===null){qz.ans=+t.dataset.qopt;const q=qz.qs[qz.i];if(qz.ans===q.ok)qz.score++;else qz.miss.push(q);quiz()}
  else if(t.hasAttribute('data-qnext')){qz.i++;qz.ans=null;quiz();window.scrollTo({top:0,behavior:'auto'})}
  else if(t.hasAttribute('data-qrestart')){qz.qs=build(qz.lvl);qz.i=0;qz.score=0;qz.ans=null;qz.miss=[];quiz()}
  else if(t.hasAttribute('data-qhome')){qz.lvl=null;quiz()}
- else if(t.dataset.qgo){go(t.dataset.qgo,null,true)}
+ else if(t.dataset.qgo){go(t.dataset.qgo,null,false);window.scrollTo({top:0,behavior:'auto'})}
  return true}
 
 /* ---------- Navigation ---------- */
 const narrow=()=>matchMedia('(max-width:760px)').matches;
 function setHash(){history.replaceState(null,'','#'+(st.page||st.g+(st.p?'-'+st.p:'')))}
-function render(){sil();list();fiche()}
+function render(){sil();list();fiche();updQback()}
 function go(g,p,scroll){st.page=null;st.g=g;st.p=p||null;st.hl=null;const vs=viewsOf(g);
  if(vs.length&&!vs.includes(st.view))st.view=vs[0];
  setHash();render();if(scroll&&narrow())$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})}
@@ -1624,6 +1633,7 @@ fiche_.addEventListener('click',e=>{
  const a=e.target.closest('[data-act]');if(a){st.act=a.dataset.act;st.t=reduce?1:0;cyc=0;fiche();return}
  if(e.target.closest('#pp'))play(!st.play)});
 fiche_.addEventListener('input',e=>{if(e.target.id==='tr'){if(st.play)play(false);st.t=e.target.value/1000;draw()}});
+$('#qback').addEventListener('click',()=>{st.page='quiz';setHash();render();window.scrollTo({top:0,behavior:'auto'})});
 window.addEventListener('hashchange',()=>{fromHash();render()});
 if(narrow())$('#lw').removeAttribute('open');
 fromHash();render();
