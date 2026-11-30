@@ -1496,6 +1496,8 @@ function sil(){const v=st.view;let half='';
 <g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g>`;
  for(const b of $('#views').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);segThumb($('#views'))}
 function segThumb(seg,from){if(!seg)return;let th=seg.querySelector('.thumb');if(!th){th=document.createElement('span');th.className='thumb';th.setAttribute('aria-hidden','true');seg.prepend(th);seg.classList.add('th')}
+ if(!seg._ro&&window.ResizeObserver){seg._ro=new ResizeObserver(()=>{if(seg.offsetWidth)segThumb(seg)});seg._ro.observe(seg)}
+ if(!seg.offsetWidth)return;
  const bs=[...seg.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(i<0){th.style.width='0';return}
  const place=b=>{th.style.width=b.offsetWidth+'px';th.style.height=b.offsetHeight+'px';th.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
  if(from!=null&&from!==i&&bs[from]&&!reduce){th.style.transition='none';place(bs[from]);void th.offsetWidth;th.style.transition=''}
