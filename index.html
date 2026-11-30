@@ -139,6 +139,41 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .ref{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--line)}
 .ref a{color:var(--ink)}
 .small{font-size:13px;color:var(--mute)}
+.qlab{font-size:13px;color:var(--mute);margin:18px 0 6px}
+.qlv{display:grid;gap:10px;margin-top:22px}
+.qcard{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px;cursor:pointer}
+.qcard:hover{border-color:var(--ink)}
+.qn{font-size:13px;color:var(--mute)}
+.qt{font:600 24px var(--serif)}
+.qd{font-size:15px}
+.qs{font-size:13px;color:var(--mute);margin-top:6px}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.qbar{height:4px;background:var(--line);border-radius:2px;margin:10px 0 24px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qprompt{font:600 clamp(22px,3vw,28px)/1.25 var(--serif);margin:0 0 18px}
+.qfig{display:flex;justify-content:center;margin:0 0 18px}
+.qsil{height:300px;width:auto}
+.qsil .base{fill:var(--base);stroke:var(--edge);stroke-width:.8}
+.qsil .m{fill:var(--m0);stroke:var(--base);stroke-width:1.1}
+.qsil .m.sel{fill:var(--red)}
+.qopts{display:grid;gap:8px}
+.qopts.vf{grid-template-columns:1fr 1fr}
+.qopt{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 16px;font-size:16px;cursor:pointer;min-height:48px}
+.qopt:hover:not(:disabled){border-color:var(--ink)}
+.qopt:disabled{cursor:default;opacity:.55}
+.qopt.good{opacity:1;border:2px solid var(--ink);font-weight:600}
+.qopt.bad{opacity:1;border:2px solid var(--red);color:var(--red)}
+.qfb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--panel);border-left:3px solid var(--red)}
+.qfb.ok{border-left-color:var(--ink)}
+.qfb p{margin:0 0 12px}
+.qbtns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.qmain{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;min-height:44px}
+.qsec{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+.qmiss{padding-left:20px}
+.qmiss li{margin:0 0 16px}
+.qmq{font-weight:600;margin:0 0 4px}
+.qmiss p{margin:0 0 4px}
+:is(.qopt,.qcard,.qmain,.qsec):focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:760px){
 .app{grid-template-columns:minmax(0,1fr);padding-block:14px 48px}
 .side{position:static}
@@ -163,6 +198,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
       <ul class="list" id="list"></ul>
     </details>
     <nav class="links" id="links">
+      <a href="#quiz" data-page="quiz">Quiz</a>
       <a href="#charge" data-page="charge">Charge et répétitions</a>
       <a href="#sources" data-page="sources">Sources</a>
     </nav>
@@ -1351,6 +1387,7 @@ const rich=s=>esc(s).replace(/\[\[([^|\]]+)\|(\w+)\]\]/g,(m,w,k)=>`<span class="
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 function fiche(){const el=$('#fiche');cancelAnimationFrame(raf);
+ if(st.page==='quiz'){quiz();return}
  if(st.page==='charge'){el.innerHTML=CHARGE;return}
  if(st.page==='sources'){el.innerHTML=SOURCES;return}
  const g=G.find(x=>x.id===st.g);
@@ -1403,6 +1440,120 @@ ${Object.values(REFS).map(r=>`<p class="ref">${r}</p>`).join('')}
 <p class="ref">Delavier F., <i>Guide des mouvements de musculation</i>, Vigot.</p>
 <p class="small">Les ouvrages servent de base générale pour l’anatomie et les exercices ; ils ne sont pas cités phrase par phrase.</p></div>`;
 
+/* ---------- Quiz ---------- */
+const ZONES={tout:null,haut:['pectoraux','deltoides','trapezes','grand-dorsal','rhomboides','triceps','flechisseurs-coude','avant-bras'],tronc:['abdominaux','obliques','lombaires'],jambes:['fessiers','quadriceps','ischio-jambiers','adducteurs','mollets']};
+const ZNAME={tout:'Tout le corps',haut:'Haut du corps',tronc:'Tronc',jambes:'Jambes'};
+const LEVELS=[[1,'Repérage','Situer les muscles sur le corps et connaître les bases.'],[2,'Fonctions','Savoir ce que fait chaque muscle et quels exercices le travaillent.'],[3,'Approfondi','Idées reçues, meilleures positions, muscles qui passent deux articulations.']];
+const NAMEH={clav:'Pectoral, partie claviculaire',sterno:'Pectoral, partie sternocostale',ant:'Deltoïde antérieur',lat:'Deltoïde latéral',post:'Deltoïde postérieur',sup:'Trapèze supérieur',moy:'Trapèze moyen',inf:'Trapèze inférieur',dors:'Grand dorsal',rh:'Rhomboïdes',long:'Triceps, chef long',latl:'Triceps, chef latéral',med:'Triceps, chef médial',bic:'Biceps',bra:'Brachial',brr:'Brachio-radial',abd:'Grand droit de l’abdomen',oext:'Oblique externe',oint:'Oblique interne',ere:'Érecteurs du rachis',fl:'Fléchisseurs de l’avant-bras',exs:'Extenseurs de l’avant-bras',gmax:'Grand fessier',gmed:'Moyen fessier',rf:'Droit fémoral',vas:'Vastes',bf:'Biceps fémoral',stn:'Semi-tendineux',smb:'Semi-membraneux',add:'Adducteurs',gas:'Gastrocnémiens',sol:'Soléaire'};
+const HGROUP={};for(const g in C)for(const[pid,,h]of C[g].parts)HGROUP[h]=[g,pid];
+const BASE1=[
+ ['Le triceps se trouve à l’arrière du bras.',1,'Il occupe tout l’arrière du bras et représente environ deux tiers de son volume.','triceps'],
+ ['Les ischio-jambiers se trouvent à l’avant de la cuisse.',0,'Ils sont à l’arrière de la cuisse ; l’avant, ce sont les quadriceps.','ischio-jambiers'],
+ ['Le grand dorsal donne au dos sa forme en V.',1,'C’est le muscle le plus large du corps, sur le bas et le côté du dos.','grand-dorsal'],
+ ['Les rhomboïdes sont visibles sous la peau.',0,'Ils sont cachés sous les trapèzes.','rhomboides'],
+ ['Le soléaire fait partie des mollets.',1,'Avec les deux gastrocnémiens, il forme le triceps sural.','mollets'],
+ ['Le moyen fessier se trouve sur le côté de la hanche.',1,'Il part de la crête du bassin et se fixe sur le haut du fémur.','fessiers'],
+ ['Le deltoïde est un muscle de la hanche.',0,'Il coiffe l’épaule.','deltoides'],
+ ['Le grand droit de l’abdomen est formé de six muscles séparés.',0,'C’est un seul muscle, coupé en travers par des bandes de tendon qui dessinent les « carrés ».','abdominaux'],
+ ['Les adducteurs se trouvent à l’intérieur de la cuisse.',1,'Ils partent du bassin et s’étalent le long de la face interne du fémur.','adducteurs'],
+ ['Le brachial est caché sous le biceps.',1,'Large et plat, c’est le plus puissant des fléchisseurs du coude.','flechisseurs-coude'],
+ ['Les obliques se trouvent dans le bas du dos.',0,'Ils sont sur les côtés du ventre ; le bas du dos, ce sont les lombaires.','obliques'],
+ ['Le quadriceps est formé de quatre muscles.',1,'Le droit fémoral et les trois vastes.','quadriceps'],
+ ['Les trapèzes s’arrêtent à la nuque.',0,'Ils descendent jusqu’au milieu du dos.','trapezes'],
+ ['Les fléchisseurs de l’avant-bras se trouvent côté paume.',1,'Ils partent de la bosse interne du coude.','avant-bras'],
+ ['Les lombaires longent la colonne vertébrale.',1,'Ce sont des colonnes de muscles de chaque côté de la colonne, du bassin à la nuque.','lombaires'],
+ ['Le pectoral s’attache sur l’omoplate.',0,'Il s’attache sur l’humérus, juste sous l’épaule.','pectoraux']
+];
+const POS3=[
+ ['Dans quelle position le chef long du triceps est-il le plus étiré ?','Bras levé au-dessus de la tête, coude plié',['Bras le long du corps, coude tendu','Bras tendu devant soi, coude tendu','Bras derrière le dos, coude tendu'],'Il passe l’épaule et le coude. Une étude a montré plus de croissance avec les extensions bras au-dessus de la tête.','triceps'],
+ ['Dans quelle position les ischio-jambiers sont-ils le plus étirés ?','Hanche pliée, genou tendu',['Hanche tendue, genou plié','Hanche pliée, genou plié','Debout, genou plié'],'Ils passent la hanche et le genou. Le leg curl assis, hanche pliée, les a fait davantage grossir que le leg curl allongé.','ischio-jambiers'],
+ ['Dans quelle position le droit fémoral est-il le plus étiré ?','Hanche tendue, genou plié',['Hanche pliée, genou tendu','Hanche pliée, genou plié','Debout, jambe tendue'],'Il plie la hanche et tend le genou : il s’étire dans la position inverse.','quadriceps'],
+ ['Quelle position étire le plus les gastrocnémiens ?','Genou tendu, talon descendu',['Genou plié, talon descendu','Genou tendu, pied pointé','Genou plié, pied pointé'],'Ils passent le genou et la cheville.','mollets'],
+ ['Quelle position étire le plus le grand dorsal ?','Bras levés au-dessus de la tête',['Bras le long du corps','Bras tirés derrière le dos','Bras croisés devant la poitrine'],'C’est la position du bas d’une traction ou du début d’un pull-over.','grand-dorsal'],
+ ['Quelle position étire le plus le biceps ?','Bras derrière le buste, coude tendu, paume vers le haut',['Bras devant soi, coude plié','Bras au-dessus de la tête, coude plié','Bras le long du corps, coude plié'],'C’est la position de départ du curl incliné.','flechisseurs-coude'],
+ ['Quelle position étire le plus le pectoral ?','Bras ouverts, passant derrière le plan du buste',['Bras croisés devant la poitrine','Bras le long du corps','Bras tendus devant soi'],'Le bas d’un développé aux haltères, d’un écarté ou des dips.','pectoraux'],
+ ['Quelle position étire le plus le deltoïde postérieur ?','Bras croisé devant la poitrine',['Bras ouvert vers l’arrière','Bras le long du corps','Bras levé sur le côté'],'L’oiseau et l’écarté arrière le font travailler depuis cette position.','deltoides'],
+ ['Quelle profondeur de squat a le plus fait grossir le grand fessier dans une étude ?','Squat complet',['Demi-squat','Quart de squat','La profondeur ne change rien'],'Le squat complet a donné plus de croissance pour le grand fessier et les adducteurs.','fessiers'],
+ ['Quel exercice a le plus fait grossir les ischio-jambiers dans une étude comparative ?','Leg curl assis',['Leg curl allongé','Squat','Presse à cuisses'],'Hanche pliée, ils travaillent en position plus étirée.','ischio-jambiers']
+];
+const BI3=[
+ ['Lequel de ces muscles passe deux articulations ?','Droit fémoral',['Vaste latéral','Vaste médial','Soléaire'],'Il part du bassin et passe la hanche et le genou ; les vastes partent du fémur.','quadriceps'],
+ ['Quel chef du triceps passe l’épaule ?','Chef long',['Chef latéral','Chef médial','Aucun'],'Il part de l’omoplate, juste sous l’épaule.','triceps'],
+ ['Lequel de ces muscles du mollet passe le genou ?','Gastrocnémiens',['Soléaire','Tibial antérieur','Aucun'],'Ils partent du bas du fémur, au-dessus du genou.','mollets'],
+ ['Lequel de ces muscles ne passe que le coude ?','Brachial',['Biceps','Chef long du triceps','Brachio-radial et biceps'],'Il part de l’humérus et s’attache sur l’ulna.','flechisseurs-coude'],
+ ['Pourquoi le squat fait-il peu grossir les ischio-jambiers ?','Ils s’allongent à la hanche pendant qu’ils raccourcissent au genou',['Ils ne travaillent pas du tout','Ils sont trop petits pour grossir','Le squat ne plie pas le genou'],'Leur longueur change peu pendant le mouvement.','ischio-jambiers'],
+ ['Quand on tourne le buste vers la gauche, quels obliques travaillent ensemble ?','Externe droit et interne gauche',['Externe gauche et interne gauche','Externe droit et interne droit','Externe gauche et interne droit'],'L’externe tourne le buste vers le côté opposé, l’interne vers le même côté.','obliques'],
+ ['Genou plié à 90°, quel muscle fait l’essentiel du travail quand on pointe le pied ?','Soléaire',['Gastrocnémiens','Tibial antérieur','Ischio-jambiers'],'Genou plié, les gastrocnémiens sont détendus.','mollets']
+];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gname=id=>G.find(g=>g.id===id).name;
+const qz={lvl:null,zone:'tout',qs:[],i:0,score:0,ans:null,miss:[]};
+const inZone=g=>!ZONES[qz.zone]||ZONES[qz.zone].includes(g);
+const mkQ=(prompt,ok,wrong,exp,g,fig)=>{const opts=shuf([ok,...wrong.slice(0,3)]);return{prompt,opts,ok:opts.indexOf(ok),exp,g,fig}};
+const vf=(s,val,exp,g)=>({prompt:`Vrai ou faux : ${s}`,opts:['Vrai','Faux'],ok:val?0:1,exp,g,vf:1});
+function miniSil(view,test){let half='';for(const s of VIEWS[view])half+=`<path class="m${test(s)?' sel':''}" d="${s[3]}"/>`;
+ return `<svg class="qsil" viewBox="0 0 220 460" role="img" aria-label="Silhouette, vue de ${view==='front'?'face':'dos'}"><path class="base" d="${OUT}"/><path class="base" d="${OUT}" transform="matrix(-1 0 0 1 220 0)"/><path class="base" d="${HEAD}"/><g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g></svg>`}
+const okGroups=()=>G.filter(g=>g.ok&&inZone(g.id)).map(g=>g.id);
+function qSilGroup(){const gs=okGroups().filter(id=>viewsOf(id).length);if(!gs.length)return null;const g=rnd(gs),v=rnd(viewsOf(g));
+ const others=shuf(G.filter(x=>x.ok&&x.id!==g).map(x=>x.name));
+ return mkQ('Quel muscle est en rouge ?',gname(g),others,`C’est : ${gname(g)}. ${C[g].group.desc.replace(/\[\[([^|\]]+)\|\w+\]\]/g,'$1').split('. ')[0]}.`,g,miniSil(v,s=>s[0]===g))}
+function qSilPart(){const pool=[];for(const v in VIEWS)for(const s of VIEWS[v])if(s[0]&&C[s[0]]&&inZone(s[0]))pool.push([v,s]);if(!pool.length)return null;
+ const[v,s]=rnd(pool);const names=[...new Set(VIEWS[v].filter(x=>x[0]&&C[x[0]]&&x[2]!==s[2]).map(x=>x[2]))];
+ return mkQ('Quel muscle est en rouge ?',s[2],shuf(names),`C’est : ${s[2]}.`,s[0],miniSil(v,x=>x[3]===s[3]))}
+function fichesOf(g){const c=C[g],r=[['',c.group]];for(const[pid]of c.parts)if(pid&&c[pid])r.push([pid,c[pid]]);return r}
+function qFunc(){const g=rnd(okGroups());if(!g)return null;const[pid,fc]=rnd(fichesOf(g));const c=C[g];
+ const heads=pid?[c.parts.find(x=>x[0]===pid)[2]]:c.parts.map(x=>x[2]);
+ const good=fc.acts.filter(a=>heads.some(h=>((c.w[a]||{})[h]??0)>=.75));if(!good.length)return null;const a=rnd(good);
+ const bad=Object.keys(ACT).filter(k=>!heads.some(h=>((c.w[k]||{})[h]??0)>=.3)).map(k=>ACT[k].label);
+ const who=pid?NAMEH[heads[0]]:gname(g);
+ return mkQ(`Quel mouvement fait travailler principalement : ${who} ?`,ACT[a].label,shuf(bad),fc.functions[0],g)}
+function qEx(){const g=rnd(okGroups());if(!g)return null;const mine=C[g].group.ex.map(e=>e[0]);const e=rnd(C[g].group.ex);
+ const other=[];for(const x in C)if(x!==g)for(const y of C[x].group.ex)if(!mine.includes(y[0])&&!other.includes(y[0]))other.push(y[0]);
+ return mkQ(`Lequel de ces exercices travaille surtout : ${gname(g)} ?`,e[0],shuf(other),`${e[0]} (${e[1]}) : ${e[2]}`,g)}
+function qKnow(){const pool=[];for(const g of okGroups())for(const[pid,fc]of fichesOf(g)){const who=pid?NAMEH[C[g].parts.find(x=>x[0]===pid)[2]]:gname(g);
+  for(const k of fc.know)pool.push(Array.isArray(k)?vf(`« ${k[0]} »`,0,`Idée reçue. ${k[1]}`,g):vf(`${who} : ${k.charAt(0).toLowerCase()+k.slice(1)}`,1,k,g))}
+ return pool.length?rnd(pool):null}
+function qMover(){const acts=Object.keys(ACT).filter(a=>Object.keys(C).some(g=>inZone(g)&&Object.values(C[g].w[a]||{}).some(w=>w>=.75)));if(!acts.length)return null;const a=rnd(acts);
+ const good=[],bad=[];for(const h in NAMEH){const[g]=HGROUP[h]||[];if(!g)continue;const w=(C[g].w[a]||{})[h];if(w>=.75)good.push(h);else if(!(w>=.3))bad.push(h)}
+ const gz=good.filter(x=>inZone(HGROUP[x][0])),h=rnd(gz.length?gz:good);
+ return mkQ(`Quand on fait le mouvement « ${ACT[a].label.toLowerCase()} », lequel de ces muscles est un moteur principal ?`,NAMEH[h],shuf(bad).map(x=>NAMEH[x]),ACT[a].note,HGROUP[h][0])}
+const fromList=L=>{const it=L.filter(x=>inZone(x[4]));if(!it.length)return null;const x=rnd(it);return mkQ(x[0],x[1],shuf(x[2]),x[3],x[4])};
+function qBase(){const it=BASE1.filter(x=>inZone(x[3]));if(!it.length)return null;const x=rnd(it);return vf(x[0],x[1],x[2],x[3])}
+const MIX={1:[[qSilGroup,6],[qBase,4]],2:[[qSilPart,3],[qFunc,4],[qEx,3]],3:[[qKnow,4],[qMover,2],[()=>fromList(POS3),2],[()=>fromList(BI3),2]]};
+function build(lvl){const out=[],seen=new Set();
+ for(const[gen,n]of MIX[lvl]){let k=0,tries=0;while(k<n&&tries<40){tries++;const q=gen();if(!q)break;const key=q.prompt+q.opts[q.ok]+(q.fig?q.fig.length:'');if(seen.has(key))continue;seen.add(key);out.push(q);k++}}
+ const all=[...MIX[lvl],...[1,2,3].filter(l=>l!==lvl).flatMap(l=>MIX[l])].map(x=>x[0]);let tries=0;
+ while(out.length<10&&tries<300){tries++;const q=rnd(tries<120?MIX[lvl].map(x=>x[0]):all)();if(!q)continue;const key=q.prompt+q.opts[q.ok]+(q.fig?q.fig.length:'');if(seen.has(key))continue;seen.add(key);out.push(q)}
+ return shuf(out)}
+const store={get(){try{return JSON.parse(localStorage.getItem('atlas-quiz')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('atlas-quiz',JSON.stringify(v))}catch(e){}}};
+function quiz(){const el=$('#fiche');
+ if(!qz.lvl){const S=store.get();
+  el.innerHTML=`<h1>Quiz</h1><p class="latin">Séries de 10 questions, avec l’explication après chaque réponse</p>
+<p class="qlab">Zone</p><div class="seg" role="group" aria-label="Zone">${Object.keys(ZONES).map(z=>`<button data-qzone="${z}" aria-pressed="${qz.zone===z}">${ZNAME[z]}</button>`).join('')}</div>
+<div class="qlv">${LEVELS.map(([n,t,d])=>{const r=S[n+'|'+qz.zone];return `<button class="qcard" data-qlvl="${n}"><span class="qn">Niveau ${n}</span><span class="qt">${t}</span><span class="qd">${d}</span>${r?`<span class="qs">Dernier score : ${r.last}/10 · meilleur : ${r.best}/10</span>`:''}</button>`}).join('')}</div>`;return}
+ if(qz.i>=qz.qs.length){const n=qz.qs.length,S=store.get(),k=qz.lvl+'|'+qz.zone,o=S[k]||{best:0};S[k]={last:qz.score,best:Math.max(o.best,qz.score)};store.set(S);
+  const msg=qz.score===n?'Sans faute.':qz.score>=n*.7?'Bonne maîtrise.':qz.score>=n*.4?'Des bases, à consolider.':'À revoir avec les fiches.';
+  el.innerHTML=`<h1>${qz.score} / ${n}</h1><p class="latin">Niveau ${qz.lvl}, ${LEVELS[qz.lvl-1][1].toLowerCase()}, ${ZNAME[qz.zone].toLowerCase()}. ${msg}</p>
+${qz.miss.length?`<h2>À revoir</h2><ul class="qmiss">${qz.miss.map(q=>`<li><p class="qmq">${esc(q.prompt)}</p><p>Réponse : <b>${esc(q.opts[q.ok])}</b>. ${esc(q.exp)}</p><button class="srcl" data-qgo="${q.g}">Voir la fiche ${esc(gname(q.g))}</button></li>`).join('')}</ul>`:''}
+<div class="qbtns"><button class="qmain" data-qrestart>Nouvelle série</button><button class="qsec" data-qhome>Changer de niveau</button></div>`;return}
+ const q=qz.qs[qz.i],done=qz.ans!==null;
+ el.innerHTML=`<div class="qtop"><button class="srcl" data-qhome>Quitter</button><span>Question ${qz.i+1} sur ${qz.qs.length}</span></div>
+<div class="qbar" aria-hidden="true"><i style="width:${(qz.i+(done?1:0))/qz.qs.length*100}%"></i></div>
+<p class="qprompt">${esc(q.prompt)}</p>${q.fig?`<div class="qfig">${q.fig}</div>`:''}
+<div class="qopts${q.vf?' vf':''}">${q.opts.map((o,i)=>{let c='';if(done){if(i===q.ok)c=' good';else if(i===qz.ans)c=' bad'}return `<button class="qopt${c}" data-qopt="${i}" ${done?'disabled':''}>${esc(o)}${done&&i===q.ok?' <span aria-hidden="true">✓</span>':done&&i===qz.ans?' <span aria-hidden="true">✗</span>':''}</button>`}).join('')}</div>
+${done?`<div class="qfb${qz.ans===q.ok?' ok':''}" role="status"><p><b>${qz.ans===q.ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(q.exp)}</p><div class="qbtns"><button class="qmain" data-qnext>${qz.i+1<qz.qs.length?'Continuer':'Voir le résultat'}</button><button class="srcl" data-qgo="${q.g}">Voir la fiche ${esc(gname(q.g))}</button></div></div>`:''}`;
+ if(done){const b=$('[data-qnext]');if(b)b.focus()}}
+function quizClick(e){const t=e.target.closest('[data-qzone],[data-qlvl],[data-qopt],[data-qnext],[data-qrestart],[data-qhome],[data-qgo]');if(!t)return false;
+ if(t.dataset.qzone){qz.zone=t.dataset.qzone;quiz()}
+ else if(t.dataset.qlvl){qz.lvl=+t.dataset.qlvl;qz.qs=build(qz.lvl);qz.i=0;qz.score=0;qz.ans=null;qz.miss=[];quiz()}
+ else if(t.dataset.qopt!=null&&qz.ans===null){qz.ans=+t.dataset.qopt;const q=qz.qs[qz.i];if(qz.ans===q.ok)qz.score++;else qz.miss.push(q);quiz()}
+ else if(t.hasAttribute('data-qnext')){qz.i++;qz.ans=null;quiz();window.scrollTo({top:0,behavior:'auto'})}
+ else if(t.hasAttribute('data-qrestart')){qz.qs=build(qz.lvl);qz.i=0;qz.score=0;qz.ans=null;qz.miss=[];quiz()}
+ else if(t.hasAttribute('data-qhome')){qz.lvl=null;quiz()}
+ else if(t.dataset.qgo){go(t.dataset.qgo,null,true)}
+ return true}
+
 /* ---------- Navigation ---------- */
 const narrow=()=>matchMedia('(max-width:760px)').matches;
 function setHash(){history.replaceState(null,'','#'+(st.page||st.g+(st.p?'-'+st.p:'')))}
@@ -1411,7 +1562,7 @@ function go(g,p,scroll){st.page=null;st.g=g;st.p=p||null;st.hl=null;const vs=vie
  if(vs.length&&!vs.includes(st.view))st.view=vs[0];
  setHash();render();if(scroll&&narrow())$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 function fromHash(){const h=location.hash.slice(1);
- if(h==='charge'||h==='sources'){st.page=h;return}
+ if(h==='charge'||h==='sources'||h==='quiz'){st.page=h;return}
  for(const g of G){if(h===g.id){st.g=g.id;st.p=null;return}if(h.startsWith(g.id+'-')&&g.ok){const p=h.slice(g.id.length+1);if(C[g.id][p]){st.g=g.id;st.p=p;return}}}}
 
 $('#sil').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)go(t.dataset.g,t.dataset.p,true)});
@@ -1429,6 +1580,7 @@ fiche_.addEventListener('mouseout',e=>{const t=e.target.closest('.t');if(t&&!t.c
 fiche_.addEventListener('focusin',e=>{const t=e.target.closest('.t');if(t)lightTerm(t.dataset.t)});
 fiche_.addEventListener('focusout',e=>{if(e.target.closest('.t'))lightTerm(null)});
 fiche_.addEventListener('click',e=>{
+ if(quizClick(e))return;
  const t=e.target.closest('.t');if(t){lightTerm(t.dataset.t);return}
  if(e.target.closest('[data-src]')){const s=$('#fsrc');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
  const p=e.target.closest('[data-part]');if(p){st.p=p.dataset.part||null;st.hl=null;setHash();sil();fiche();return}
