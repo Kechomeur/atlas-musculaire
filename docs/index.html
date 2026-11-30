@@ -60,7 +60,7 @@ button{font:inherit;color:inherit}
 .seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
 :is(.seg button,.list button,.acts button,.links a,#pp,.ex summary,.t,.srcl):focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .body{display:flex;justify-content:center}
-#sil{height:min(46vh,450px);width:auto;aspect-ratio:220/460;display:block}
+#sil{height:min(48vh,480px);width:auto;aspect-ratio:184/454;display:block}
 #sil .base{fill:var(--base);stroke:var(--edge);stroke-width:.8}
 #sil .m{fill:var(--m0);stroke:var(--base);stroke-width:1.1;stroke-linejoin:round;transition:fill .15s}
 #sil .m.ok{cursor:pointer}
@@ -234,7 +234,8 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 @media(max-width:760px){
 .app{grid-template-columns:minmax(0,1fr);padding-block:14px 48px}
 .side{position:static}
-#sil{height:360px}
+#sil{height:min(72svh,700px);max-width:100%}
+.body{margin:4px 0 0}
 .list{max-height:300px}
 }
 @media(max-width:760px){
@@ -360,7 +361,7 @@ body{transition:background-color .3s}
       <button data-v="front" aria-pressed="true">Face</button>
       <button data-v="back" aria-pressed="false">Dos</button>
     </div>
-    <div class="body"><svg id="sil" viewBox="0 0 220 460" role="img" aria-label="Silhouette cliquable"></svg></div>
+    <div class="body"><svg id="sil" viewBox="18 4 184 454" role="img" aria-label="Silhouette cliquable"></svg></div>
     <p class="hov" id="hov" aria-live="polite">Touchez ou survolez un muscle</p>
     <label class="search"><input id="q" type="search" placeholder="Rechercher un muscle" autocomplete="off" aria-label="Rechercher un muscle"></label>
     <details class="lw" id="lw" open>
