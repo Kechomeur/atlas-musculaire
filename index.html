@@ -27,7 +27,7 @@
 --bone:light-dark(#ecdcb6,#6e624b);
 --boneh:light-dark(#d4901f,#e7a63f);
 --fib:light-dark(rgba(60,30,20,.3),rgba(255,235,220,.25));
---serif:"Iowan Old Style","EB Garamond",Georgia,serif}
+--serif:"Iowan Old Style","EB Garamond",Georgia,serif;--spring:cubic-bezier(.2,1.15,.35,1);--ease-out:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -188,6 +188,25 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .qon .app{padding-bottom:110px}
 .qback:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .tabbar,.navbar,.rep{display:none}
+.seg{position:relative}
+.seg .thumb{position:absolute;top:0;left:0;border-radius:7px;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .38s var(--spring),width .38s var(--spring);pointer-events:none}
+.seg.th button{position:relative;z-index:1}
+.seg.th button[aria-pressed=true]{background:none;box-shadow:none}
+:is(.qopt,.replist button,.peekbody,.acts button,.qmain,.qsec,.qcard,.lcell button){transition:transform .14s var(--ease-out),background-color .14s}
+:is(.qopt:not(:disabled),.replist button,.peekbody,.acts button,.qmain,.qsec,.qcard):active{transform:scale(.97)}
+.tabbar svg{transition:transform .14s var(--ease-out)}
+.tabbar button:active svg{transform:scale(.86)}
+#fiche.partin>:not(h1):not(.latin):not(#parts){animation:partin .34s var(--ease-out) both}
+@keyframes partin{from{opacity:0;transform:translateX(var(--dx,16px))}to{opacity:1;transform:none}}
+.peek.in{animation:peekin .46s var(--spring) both}
+.peek.out{animation:peekout .2s cubic-bezier(.4,0,1,1) both}
+#peekopen.swap>*{animation:swap .26s var(--ease-out) both}
+@keyframes peekin{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes peekout{to{opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.popin{animation:popin .32s var(--ease-out)}
+@keyframes popin{from{transform:translateX(-18%);opacity:.5}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.peek.in,.peek.out,#peekopen.swap>*,#fiche.partin>*,.popin{animation:none!important}.seg .thumb{transition:none}}
 .qmiss{padding-left:20px}
 .qmiss li{margin:0 0 16px}
 .qmq{font-weight:600;margin:0 0 4px}
@@ -1457,7 +1476,12 @@ function sil(){const v=st.view;let half='';
  $('#sil').innerHTML=`<defs><clipPath id="cpC"><path d="${PEC_SHAPE.claviculaire}"/></clipPath><clipPath id="cpS"><path d="${PEC_SHAPE.sternocostal}"/></clipPath></defs>
 <path class="base" d="${OUT}"/><path class="base" d="${OUT}" transform="matrix(-1 0 0 1 220 0)"/><path class="base" d="M103,56 L117,56 L117,64 L103,64 Z" stroke="none"/><path class="base" d="${HEAD}"/>
 <g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g>`;
- for(const b of $('#views').children)b.setAttribute('aria-pressed',b.dataset.v===v)}
+ for(const b of $('#views').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);segThumb($('#views'))}
+function segThumb(seg,from){if(!seg)return;let th=seg.querySelector('.thumb');if(!th){th=document.createElement('span');th.className='thumb';th.setAttribute('aria-hidden','true');seg.prepend(th);seg.classList.add('th')}
+ const bs=[...seg.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(i<0){th.style.width='0';return}
+ const place=b=>{th.style.width=b.offsetWidth+'px';th.style.height=b.offsetHeight+'px';th.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
+ if(from!=null&&from!==i&&bs[from]&&!reduce){th.style.transition='none';place(bs[from]);void th.offsetWidth;th.style.transition=''}
+ place(bs[i])}
 const SECTIONS=[['Poitrine et épaules',['pectoraux','deltoides']],['Dos',['trapezes','grand-dorsal','rhomboides','lombaires']],['Bras',['triceps','flechisseurs-coude','avant-bras']],['Tronc',['abdominaux','obliques']],['Jambes',['fessiers','quadriceps','ischio-jambiers','adducteurs','mollets']]];
 function list(){const q=norm($('#q').value.trim());
  const it=G.filter(g=>!q||norm(g.name+' '+g.latin+' '+(g.sub||[]).join(' ')).includes(q));
@@ -1501,6 +1525,7 @@ ${multi?`<div class="seg" id="parts" role="group" aria-label="Partie du muscle">
 <ul class="know">${c.know.map(x=>Array.isArray(x)?`<li><span class="myth">Idée reçue : « ${esc(x[0])} »</span> ${esc(x[1])}</li>`:`<li>${esc(x)}</li>`).join('')}</ul>
 ${srcBlock(c.refs)}`;
  if(reduce&&st.t===0)st.t=1;
+ segThumb($('#parts'));
  play(st.play);draw()}
 
 const CHARGE=`<div class="page"><h1>Charge et répétitions</h1><p class="latin">L’essentiel, valable pour tous les muscles</p>
@@ -1681,14 +1706,16 @@ function applyMob(){const b=document.body;b.dataset.tab=mob.tab;b.dataset.depth=
  for(const t of $('#tabbar').children)if(t.dataset.tab===mob.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
  $('#navbacklbl').textContent=mob.tab==='reperes'?'Repères':'Atlas';
  $('#navtitle').textContent=mob.depth?(st.page==='charge'?'Charge et répétitions':st.page==='sources'?'Sources':(G.find(x=>x.id===st.g)||{}).name||''):''}
-function push(tab){hidePeek();if(mob.depth===0)mob.y[tab]=window.scrollY;mob.tab=tab;mob.depth=1;applyMob();window.scrollTo(0,0);
+function push(tab){hidePeek(false);if(mob.depth===0)mob.y[tab]=window.scrollY;mob.tab=tab;mob.depth=1;applyMob();window.scrollTo(0,0);
  const f=$('#fiche');f.classList.remove('push');void f.offsetWidth;f.classList.add('push')}
-function pop(){mob.depth=0;$('#fiche').style.transform='';if(mob.tab==='atlas'){st.page=null;setHash();sil();list()}applyMob();window.scrollTo(0,mob.y[mob.tab]||0)}
-$('#navback').addEventListener('click',pop);
+function pop(){mob.depth=0;$('#fiche').style.transform='';$('#fiche').style.transition='';if(mob.tab==='atlas'){st.page=null;setHash();sil();list()}applyMob();window.scrollTo(0,mob.y[mob.tab]||0);
+ if(!reduce){const r=mob.tab==='reperes'?$('#rep'):$('.side');r.classList.remove('popin');void r.offsetWidth;r.classList.add('popin')}}
+function popAnimated(){if(reduce)return pop();const f=$('#fiche');f.style.transition='transform .26s cubic-bezier(.4,0,.6,1),opacity .26s';f.style.transform='translateX(100%)';f.style.opacity='.6';setTimeout(()=>{f.style.opacity='';pop()},250)}
+$('#navback').addEventListener('click',popAnimated);
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
- if(t===mob.tab&&mob.depth){pop();return}
+ if(t===mob.tab&&mob.depth){popAnimated();return}
  if(t===mob.tab){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
- hidePeek();mob.y[mob.tab+mob.depth]=window.scrollY;mob.tab=t;
+ hidePeek(false);mob.y[mob.tab+mob.depth]=window.scrollY;mob.tab=t;
  if(t==='quiz'){st.page='quiz';mob.depth=0;setHash();render();applyMob();window.scrollTo(0,0);return}
  if(t==='reperes'){mob.depth=0;applyMob();window.scrollTo(0,0);return}
  st.page=null;mob.depth=0;setHash();render();applyMob();window.scrollTo(0,mob.y.atlas||0)});
@@ -1703,7 +1730,10 @@ function fromHash(){const h=location.hash.slice(1);
 
 const touchUI=()=>matchMedia('(hover:none)').matches&&narrow();
 let pk=null;
-function hidePeek(){pk=null;$('#peek').hidden=true;for(const x of document.querySelectorAll('#sil .hv'))x.classList.remove('hv')}
+function hidePeek(anim=true){pk=null;for(const x of document.querySelectorAll('#sil .hv'))x.classList.remove('hv');const el=$('#peek');
+ if(el.hidden)return;el.style.transform='';el.style.opacity='';el.style.transition='';
+ if(reduce||!anim||!narrow()){el.hidden=true;el.classList.remove('in','out');return}
+ el.classList.remove('in');el.classList.add('out');el.addEventListener('animationend',()=>{if(el.classList.contains('out')){el.hidden=true;el.classList.remove('out')}},{once:true})}
 function showPeek(t){const g=t.dataset.g||null,p=t.dataset.p||null,n=t.dataset.n;
  if(pk&&pk.n===n&&g){hidePeek();go(g,p,true);return}
  pk={g,p,n};if(g){st.g=g;st.p=p&&C[g][p]?p:null;sil();list()}
@@ -1713,7 +1743,12 @@ function showPeek(t){const g=t.dataset.g||null,p=t.dataset.p||null,n=t.dataset.n
  $('#peek .pkn').textContent=n;
  $('#peek .pks').textContent=g?(gname(g)!==n?gname(g):''):'Hors programme de l’atlas';
  $('#peek .pkd').textContent=c?c.desc.replace(/\[\[([^|\]]+)\|\w+\]\]/g,'$1').split('. ')[0]+'.':'';
- $('#peek .pkgo').hidden=!g;$('#peek').hidden=false}
+ $('#peek .pkgo').hidden=!g;const el=$('#peek'),was=!el.hidden&&!el.classList.contains('out');el.hidden=false;el.classList.remove('out');
+ if(!reduce){if(!was){el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}else{const b=$('#peekopen');b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap')}}}
+{const el=$('#peek');let y0=null,dy=0;
+ el.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;el.style.transition='none'},{passive:true});
+ el.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.remove('in');el.style.transform=`translateY(${dy}px)`;el.style.opacity=String(Math.max(.3,1-dy/220))}},{passive:true});
+ el.addEventListener('touchend',()=>{if(y0===null)return;y0=null;if(dy>60){el.style.transition='transform .2s ease-in,opacity .2s';el.style.transform='translateY(140%)';el.style.opacity='0';setTimeout(()=>hidePeek(false),200)}else{el.style.transition='transform .4s var(--spring),opacity .2s';el.style.transform='';el.style.opacity=''}})}
 $('#peekopen').addEventListener('click',()=>{if(pk&&pk.g){const{g,p}=pk;hidePeek();go(g,p,true)}});
 $('#peekx').addEventListener('click',hidePeek);
 $('#sil').addEventListener('click',e=>{const t=e.target.closest('[data-n]');
@@ -1723,7 +1758,7 @@ $('#list').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(
 const hov=$('#hov');
 $('#sil').addEventListener('mouseover',e=>{const t=e.target.closest('[data-n]');if(!t)return;hov.textContent=t.dataset.n+(t.dataset.g&&!G.find(x=>x.id===t.dataset.g).ok?' (bientôt)':t.dataset.g?'':' (hors programme)');hov.classList.add('on')});
 $('#sil').addEventListener('mouseleave',()=>{hov.textContent=matchMedia('(hover:none)').matches?'Touchez un muscle pour l’identifier':'Survolez un muscle';hov.classList.remove('on')});
-$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st.view=b.dataset.v;sil()}});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&b.dataset.v!==st.view){const from=st.view==='front'?0:1;st.view=b.dataset.v;hidePeek(false);sil();segThumb($('#views'),from)}});
 $('#q').addEventListener('input',list);
 $('#links').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;e.preventDefault();st.page=a.dataset.page;setHash();render()});
 const lightTerm=k=>{st.hl=k;for(const s of document.querySelectorAll('#fiche .t'))s.classList.toggle('on',s.dataset.t===k);draw()};
@@ -1736,7 +1771,9 @@ fiche_.addEventListener('click',e=>{
  if(quizClick(e))return;
  const t=e.target.closest('.t');if(t){lightTerm(t.dataset.t);return}
  if(e.target.closest('[data-src]')){const s=$('#fsrc');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
- const p=e.target.closest('[data-part]');if(p){st.p=p.dataset.part||null;st.hl=null;setHash();sil();fiche();return}
+ const p=e.target.closest('[data-part]');if(p){const bs=[...$('#parts').querySelectorAll('button')],from=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'),to=bs.indexOf(p);if(from===to)return;
+  st.p=p.dataset.part||null;st.hl=null;setHash();sil();fiche();segThumb($('#parts'),from);
+  if(!reduce){const f=$('#fiche');f.style.setProperty('--dx',(to>from?18:-18)+'px');f.classList.remove('partin');void f.offsetWidth;f.classList.add('partin')}return}
  const a=e.target.closest('[data-act]');if(a){st.act=a.dataset.act;st.t=reduce?1:0;cyc=0;fiche();return}
  if(e.target.closest('#pp'))play(!st.play)});
 fiche_.addEventListener('input',e=>{if(e.target.id==='tr'){if(st.play)play(false);st.t=e.target.value/1000;draw()}});
@@ -1746,5 +1783,7 @@ if(matchMedia('(hover:none)').matches)$('#hov').textContent='Touchez un muscle p
 fromHash();render();
 if(location.hash.length>1){if(st.page==='quiz')mob.tab='quiz';else if(st.page){mob.tab='reperes';mob.depth=1}else mob.depth=1}
 applyMob();
+function reThumb(){segThumb($('#views'));segThumb($('#parts'))}
+addEventListener('resize',reThumb);if(document.fonts)document.fonts.ready.then(reThumb);
 }
 </script>
