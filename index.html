@@ -277,6 +277,28 @@ body:not([data-tab=atlas]) .peek,[data-depth="1"] .peek{display:none!important}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#fiche.push{animation:none}}
 @media(prefers-reduced-motion:reduce){#sil .m,#sc .bn,#sc .bnf{transition:none}}
+
+/* Liquid Glass : couche fonctionnelle seulement (barre d'onglets, bouton retour, aperçu), jamais le contenu */
+@media(max-width:760px){
+:root{--glass:light-dark(rgba(251,248,241,.6),rgba(36,32,28,.55));--glass-hi:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));--glass-sh:0 10px 30px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.tabbar{left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:4px;border-radius:999px;border:.5px solid var(--glass-hi);border-top:.5px solid var(--glass-hi);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
+.tabbar button{position:relative;z-index:1;min-height:52px;border-radius:999px}
+.tabbar .thumb{position:absolute;top:0;left:0;border-radius:999px;background:light-dark(rgba(60,40,20,.08),rgba(255,255,255,.12));transition:transform .42s var(--spring),width .42s var(--spring);pointer-events:none}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px + env(safe-area-inset-bottom,0px));z-index:29;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 55%,transparent))}
+.navbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+.navbar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-58px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);background:linear-gradient(var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+#navback{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:999px;margin:0 0 0 6px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:.5px solid var(--glass-hi);box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
+#navback:active{transform:scale(.92)}
+#navback svg{margin-left:-2px}
+#navbacklbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#navtitle{opacity:0;transition:opacity .2s}
+#navtitle.on{opacity:1}
+#parts{box-shadow:none;clip-path:none;z-index:26}
+.peek:not([hidden]){bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);border:.5px solid var(--glass-hi);border-radius:22px;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
+}
+@media(max-width:760px) and (prefers-reduced-transparency:reduce){:root{--glass:var(--panel)}.navbar::before,body::after{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:760px) and (prefers-contrast:more){:root{--glass:var(--panel);--glass-hi:var(--edge)}.tabbar,#navback,.peek:not([hidden]){border:1px solid var(--edge)}}
 </style>
 
 <div class="navbar" id="navbar"><button id="navback" type="button"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg><span id="navbacklbl">Atlas</span></button><span id="navtitle"></span></div>
@@ -1488,7 +1510,7 @@ function sil(){const v=st.view;let half='';
 function segThumb(seg,from){if(!seg)return;let th=seg.querySelector('.thumb');if(!th){th=document.createElement('span');th.className='thumb';th.setAttribute('aria-hidden','true');seg.prepend(th);seg.classList.add('th')}
  if(!seg._ro&&window.ResizeObserver){seg._ro=new ResizeObserver(()=>{if(seg.offsetWidth)segThumb(seg)});seg._ro.observe(seg)}
  if(!seg.offsetWidth)return;
- const bs=[...seg.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(i<0){th.style.width='0';return}
+ const bs=[...seg.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-current')==='page');if(i<0){th.style.width='0';return}
  const place=b=>{th.style.width=b.offsetWidth+'px';th.style.height=b.offsetHeight+'px';th.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
  if(from!=null&&from!==i&&bs[from]&&!reduce){th.style.transition='none';place(bs[from]);void th.offsetWidth;th.style.transition=''}
  place(bs[i]);
@@ -1539,6 +1561,7 @@ ${multi?`<div class="seg" id="parts" role="group" aria-label="Partie du muscle">
 ${srcBlock(c.refs)}`;
  if(reduce&&st.t===0)st.t=1;
  segThumb($('#parts'));
+ if(typeof watchTitle==='function'&&mob.depth)watchTitle();
  play(st.play);draw()}
 
 const CHARGE=`<div class="page"><h1>Charge et répétitions</h1><p class="latin">L’essentiel, valable pour tous les muscles</p>
@@ -1715,9 +1738,9 @@ function go(g,p,scroll){st.page=null;st.g=g;st.p=p||null;st.hl=null;const vs=vie
  if(vs.length&&!vs.includes(st.view))st.view=vs[0];
  setHash();render();if(narrow()){push('atlas')}else if(scroll)$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 const mob={tab:'atlas',depth:0,y:{}};
-function applyMob(){const b=document.body;b.dataset.tab=mob.tab;b.dataset.depth=mob.depth;
+function applyMob(){const b=document.body,tb=[...$('#tabbar').querySelectorAll('button')],tfrom=tb.findIndex(x=>x.getAttribute('aria-current')==='page');b.dataset.tab=mob.tab;b.dataset.depth=mob.depth;
  for(const t of $('#tabbar').children)if(t.dataset.tab===mob.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
- $('#navbacklbl').textContent=mob.tab==='reperes'?'Repères':'Atlas';
+ segThumb($('#tabbar'),tfrom);$('#navbacklbl').textContent=mob.tab==='reperes'?'Retour aux repères':'Retour à l’atlas';watchTitle();
  $('#navtitle').textContent=mob.depth?(st.page==='charge'?'Charge et répétitions':st.page==='sources'?'Sources':(G.find(x=>x.id===st.g)||{}).name||''):''}
 function push(tab){hidePeek(false);if(mob.depth===0)mob.y[tab]=window.scrollY;mob.tab=tab;mob.depth=1;applyMob();window.scrollTo(0,0);
  const f=$('#fiche');f.classList.remove('push');void f.offsetWidth;f.classList.add('push')}
@@ -1796,6 +1819,9 @@ if(matchMedia('(hover:none)').matches)$('#hov').textContent='Touchez un muscle p
 fromHash();render();
 if(location.hash.length>1){if(st.page==='quiz')mob.tab='quiz';else if(st.page){mob.tab='reperes';mob.depth=1}else mob.depth=1}
 applyMob();
+var tio;
+function watchTitle(){const h=$('#fiche h1'),t=$('#navtitle');if(tio)tio.disconnect();if(!h||!window.IntersectionObserver){t.classList.add('on');return}
+ tio=new IntersectionObserver(([e])=>t.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<80),{rootMargin:'-60px 0px 0px 0px'});tio.observe(h)}
 function reThumb(){segThumb($('#views'));segThumb($('#parts'))}
 addEventListener('resize',reThumb);if(document.fonts)document.fonts.ready.then(reThumb);
 }
