@@ -1,0 +1,3 @@
+# Skills installés localement avec « npx skills add » (contenu tiers, non versionné)
+.agents/
+.claude/skills/
