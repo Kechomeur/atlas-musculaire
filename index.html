@@ -84,22 +84,22 @@ h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em
 .acts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fig{width:100%;aspect-ratio:8/7;max-height:440px;margin:8px 0}
 .fig svg{width:100%;height:100%;display:block}
-#sc .bs{fill:var(--base);stroke:var(--edge);stroke-width:.8}
-#sc .mm{fill:color-mix(in srgb,var(--m0) 45%,var(--base));stroke:var(--base);stroke-width:1.1;stroke-linejoin:round}
-#sc .bn{stroke:var(--bone);fill:none;stroke-linecap:round;transition:stroke .15s}
-#sc .bnf{fill:var(--bone);transition:fill .15s}
-#sc .bn.hl{stroke:var(--boneh)}
-#sc .bnf.hl{fill:var(--boneh)}
-#sc .rib{stroke-width:2.4;opacity:.75}
-#sc .rib.hl{opacity:1;stroke-width:3}
-#sc .mb{fill:var(--m0);stroke:var(--red);stroke-width:.8;stroke-opacity:.45}
-#sc .mr{fill:var(--red)}
-#sc .mf{stroke:var(--fib);stroke-width:1;fill:none}
-#sc .mhl{fill:none;stroke:var(--red);stroke-width:2.5}
-#sc .tdn{stroke:var(--red);stroke-width:3;stroke-linecap:round;opacity:.55}
-#sc .tdn.hl{opacity:1;stroke-width:5}
-#sc text{font:italic 12px var(--serif);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
-#sc .cap{fill:var(--mute);font:11px -apple-system,BlinkMacSystemFont,sans-serif}
+:is(#sc,#qsc) .bs{fill:var(--base);stroke:var(--edge);stroke-width:.8}
+:is(#sc,#qsc) .mm{fill:color-mix(in srgb,var(--m0) 45%,var(--base));stroke:var(--base);stroke-width:1.1;stroke-linejoin:round}
+:is(#sc,#qsc) .bn{stroke:var(--bone);fill:none;stroke-linecap:round;transition:stroke .15s}
+:is(#sc,#qsc) .bnf{fill:var(--bone);transition:fill .15s}
+:is(#sc,#qsc) .bn.hl{stroke:var(--boneh)}
+:is(#sc,#qsc) .bnf.hl{fill:var(--boneh)}
+:is(#sc,#qsc) .rib{stroke-width:2.4;opacity:.75}
+:is(#sc,#qsc) .rib.hl{opacity:1;stroke-width:3}
+:is(#sc,#qsc) .mb{fill:var(--m0);stroke:var(--red);stroke-width:.8;stroke-opacity:.45}
+:is(#sc,#qsc) .mr{fill:var(--red)}
+:is(#sc,#qsc) .mf{stroke:var(--fib);stroke-width:1;fill:none}
+:is(#sc,#qsc) .mhl{fill:none;stroke:var(--red);stroke-width:2.5}
+:is(#sc,#qsc) .tdn{stroke:var(--red);stroke-width:3;stroke-linecap:round;opacity:.55}
+:is(#sc,#qsc) .tdn.hl{opacity:1;stroke-width:5}
+:is(#sc,#qsc) text{font:italic 12px var(--serif);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+:is(#sc,#qsc) .cap{fill:var(--mute);font:11px -apple-system,BlinkMacSystemFont,sans-serif}
 .ctl{display:flex;align-items:center;gap:12px}
 #pp{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;flex:none}
 #pp svg{width:14px;height:14px;fill:var(--ink)}
@@ -151,7 +151,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .qbar{height:4px;background:var(--line);border-radius:2px;margin:10px 0 24px;overflow:hidden}
 .qbar i{display:block;height:100%;background:var(--ink);transition:width .3s}
 .qprompt{font:600 clamp(22px,3vw,28px)/1.25 var(--serif);margin:0 0 18px}
-.qfig{display:flex;justify-content:center;margin:0 0 18px}
+.qfig{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 18px}
 .qsil{height:300px;width:auto}
 .qsil .base{fill:var(--base);stroke:var(--edge);stroke-width:.8}
 .qsil .m{fill:var(--m0);stroke:var(--base);stroke-width:1.1}
@@ -163,9 +163,19 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .qopt:disabled{cursor:default;opacity:.55}
 .qopt.good{opacity:1;border:2px solid var(--ink);font-weight:600}
 .qopt.bad{opacity:1;border:2px solid var(--red);color:var(--red)}
-.qfb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--panel);border-left:3px solid var(--red)}
-.qfb.ok{border-left-color:var(--ink)}
+.qfb{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.qfbt{font:600 22px/1.2 var(--serif);margin:0 0 6px}
 .qfb p{margin:0 0 12px}
+.qfbfig{margin:4px 0 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qfbfig .qsil{height:240px}
+.qfbfig #qsc{width:100%;max-width:460px;aspect-ratio:8/7;height:auto;display:block}
+.qfbfig figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font:italic 15px var(--serif);color:var(--mute);text-align:center}
+.lgi{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.sw.r{background:var(--red)}
+.sw.p{background:var(--redsoft)}
+.qsil .m.dim{fill:var(--redsoft)}
+.qcap{margin:0;font:italic 15px var(--serif);color:var(--mute)}
 .qbtns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .qmain{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;min-height:44px}
 .qsec{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
@@ -1491,43 +1501,69 @@ const gname=id=>G.find(g=>g.id===id).name;
 const qz={lvl:null,zone:'tout',qs:[],i:0,score:0,ans:null,miss:[]};
 const inZone=g=>!ZONES[qz.zone]||ZONES[qz.zone].includes(g);
 const mkQ=(prompt,ok,wrong,exp,g,fig)=>{const opts=shuf([ok,...wrong.slice(0,3)]);return{prompt,opts,ok:opts.indexOf(ok),exp,g,fig}};
-const vf=(s,val,exp,g)=>({prompt:`Vrai ou faux : ${s}`,opts:['Vrai','Faux'],ok:val?0:1,exp,g,vf:1});
-function miniSil(view,test){let half='';for(const s of VIEWS[view])half+=`<path class="m${test(s)?' sel':''}" d="${s[3]}"/>`;
+const vf=(s,val,exp,g)=>({prompt:`Vrai ou faux : ${s}`,opts:['Vrai','Faux'],ok:val?0:1,exp,g,vf:1,show:{g}});
+function miniSil(view,test,test2){let half='';for(const s of VIEWS[view])half+=`<path class="m${test(s)?' sel':test2&&test2(s)?' dim':''}" d="${s[3]}"/>`;
  return `<svg class="qsil" viewBox="0 0 220 460" role="img" aria-label="Silhouette, vue de ${view==='front'?'face':'dos'}"><path class="base" d="${OUT}"/><path class="base" d="${OUT}" transform="matrix(-1 0 0 1 220 0)"/><path class="base" d="${HEAD}"/><g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g></svg>`}
 const okGroups=()=>G.filter(g=>g.ok&&inZone(g.id)).map(g=>g.id);
 function qSilGroup(){const gs=okGroups().filter(id=>viewsOf(id).length);if(!gs.length)return null;const g=rnd(gs),v=rnd(viewsOf(g));
  const others=shuf(G.filter(x=>x.ok&&x.id!==g).map(x=>x.name));
- return mkQ('Quel muscle est en rouge ?',gname(g),others,`C’est : ${gname(g)}. ${C[g].group.desc.replace(/\[\[([^|\]]+)\|\w+\]\]/g,'$1').split('. ')[0]}.`,g,miniSil(v,s=>s[0]===g))}
+ return Object.assign(mkQ('Quel muscle est en rouge ?',gname(g),others,`${C[g].group.desc.replace(/\[\[([^|\]]+)\|\w+\]\]/g,'$1').split('. ')[0]}.`,g,miniSil(v,s=>s[0]===g)),{sil:{v,kind:'g'}})}
 function qSilPart(){const pool=[];for(const v in VIEWS)for(const s of VIEWS[v])if(s[0]&&C[s[0]]&&inZone(s[0]))pool.push([v,s]);if(!pool.length)return null;
  const[v,s]=rnd(pool);const names=[...new Set(VIEWS[v].filter(x=>x[0]&&C[x[0]]&&x[2]!==s[2]).map(x=>x[2]))];
- return mkQ('Quel muscle est en rouge ?',s[2],shuf(names),`C’est : ${s[2]}.`,s[0],miniSil(v,x=>x[3]===s[3]))}
+ return Object.assign(mkQ('Quel muscle est en rouge ?',s[2],shuf(names),`Il fait partie du groupe : ${gname(s[0])}.`,s[0],miniSil(v,x=>x[3]===s[3])),{sil:{v,kind:'n'}})}
 function fichesOf(g){const c=C[g],r=[['',c.group]];for(const[pid]of c.parts)if(pid&&c[pid])r.push([pid,c[pid]]);return r}
 function qFunc(){const g=rnd(okGroups());if(!g)return null;const[pid,fc]=rnd(fichesOf(g));const c=C[g];
  const heads=pid?[c.parts.find(x=>x[0]===pid)[2]]:c.parts.map(x=>x[2]);
  const good=fc.acts.filter(a=>heads.some(h=>((c.w[a]||{})[h]??0)>=.75));if(!good.length)return null;const a=rnd(good);
  const bad=Object.keys(ACT).filter(k=>!heads.some(h=>((c.w[k]||{})[h]??0)>=.3)).map(k=>ACT[k].label);
  const who=pid?NAMEH[heads[0]]:gname(g);
- return mkQ(`Quel mouvement fait travailler principalement : ${who} ?`,ACT[a].label,shuf(bad),fc.functions[0],g)}
+ return Object.assign(mkQ(`Quel mouvement fait travailler principalement : ${who} ?`,ACT[a].label,shuf(bad),fc.functions[0],g),{an:{act:a,g,h:pid?heads[0]:null}})}
 function qEx(){const g=rnd(okGroups());if(!g)return null;const mine=C[g].group.ex.map(e=>e[0]);const e=rnd(C[g].group.ex);
  const other=[];for(const x in C)if(x!==g)for(const y of C[x].group.ex)if(!mine.includes(y[0])&&!other.includes(y[0]))other.push(y[0]);
- return mkQ(`Lequel de ces exercices travaille surtout : ${gname(g)} ?`,e[0],shuf(other),`${e[0]} (${e[1]}) : ${e[2]}`,g)}
+ return Object.assign(mkQ(`Lequel de ces exercices travaille surtout : ${gname(g)} ?`,e[0],shuf(other),`${e[0]} (${e[1]}) : ${e[2]}`,g),{show:{g}})}
 function qKnow(){const pool=[];for(const g of okGroups())for(const[pid,fc]of fichesOf(g)){const who=pid?NAMEH[C[g].parts.find(x=>x[0]===pid)[2]]:gname(g);
-  for(const k of fc.know)pool.push(Array.isArray(k)?vf(`« ${k[0]} »`,0,`Idée reçue. ${k[1]}`,g):vf(`${who} : ${k.charAt(0).toLowerCase()+k.slice(1)}`,1,k,g))}
+  for(const k of fc.know)pool.push(Object.assign(Array.isArray(k)?vf(`« ${k[0]} »`,0,`Idée reçue. ${k[1]}`,g):vf(`${who} : ${k.charAt(0).toLowerCase()+k.slice(1)}`,1,k,g),{show:{g,p:pid}}))}
  return pool.length?rnd(pool):null}
 function qMover(){const acts=Object.keys(ACT).filter(a=>Object.keys(C).some(g=>inZone(g)&&Object.values(C[g].w[a]||{}).some(w=>w>=.75)));if(!acts.length)return null;const a=rnd(acts);
  const good=[],bad=[];for(const h in NAMEH){const[g]=HGROUP[h]||[];if(!g)continue;const w=(C[g].w[a]||{})[h];if(w>=.75)good.push(h);else if(!(w>=.3))bad.push(h)}
  const gz=good.filter(x=>inZone(HGROUP[x][0])),h=rnd(gz.length?gz:good);
- return mkQ(`Quand on fait le mouvement « ${ACT[a].label.toLowerCase()} », lequel de ces muscles est un moteur principal ?`,NAMEH[h],shuf(bad).map(x=>NAMEH[x]),ACT[a].note,HGROUP[h][0])}
-const fromList=L=>{const it=L.filter(x=>inZone(x[4]));if(!it.length)return null;const x=rnd(it);return mkQ(x[0],x[1],shuf(x[2]),x[3],x[4])};
+ return Object.assign(mkQ(`Quand on fait le mouvement « ${ACT[a].label.toLowerCase()} », lequel de ces muscles est un moteur principal ?`,NAMEH[h],shuf(bad).map(x=>NAMEH[x]),ACT[a].note,HGROUP[h][0]),{an:{act:a,g:HGROUP[h][0],h}})}
+const POS_AN=[['over','long'],['kflex',null],['hipflex','rf'],['plant','gas'],['pull',null],['curl','bic'],['adh',null],['abdh','post'],['hipext','gmax'],['kflex',null]];
+const BI_AN=[['hipflex','rf'],['back','long'],['kflex','gas'],['curl','bra'],['kflex',null],['rot',null],['plantb','sol']];
+const fromList=(L,AN)=>{const it=L.filter(x=>inZone(x[4]));if(!it.length)return null;const x=rnd(it),k=L.indexOf(x);return Object.assign(mkQ(x[0],x[1],shuf(x[2]),x[3],x[4]),{an:{act:AN[k][0],g:x[4],h:AN[k][1]}})};
 function qBase(){const it=BASE1.filter(x=>inZone(x[3]));if(!it.length)return null;const x=rnd(it);return vf(x[0],x[1],x[2],x[3])}
-const MIX={1:[[qSilGroup,6],[qBase,4]],2:[[qSilPart,3],[qFunc,4],[qEx,3]],3:[[qKnow,4],[qMover,2],[()=>fromList(POS3),2],[()=>fromList(BI3),2]]};
+const MIX={1:[[qSilGroup,6],[qBase,4]],2:[[qSilPart,3],[qFunc,4],[qEx,3]],3:[[qKnow,4],[qMover,2],[()=>fromList(POS3,POS_AN),2],[()=>fromList(BI3,BI_AN),2]]};
 function build(lvl){const out=[],seen=new Set();
  for(const[gen,n]of MIX[lvl]){let k=0,tries=0;while(k<n&&tries<40){tries++;const q=gen();if(!q)break;const key=q.prompt+q.opts[q.ok]+(q.fig?q.fig.length:'');if(seen.has(key))continue;seen.add(key);out.push(q);k++}}
  const all=[...MIX[lvl],...[1,2,3].filter(l=>l!==lvl).flatMap(l=>MIX[l])].map(x=>x[0]);let tries=0;
  while(out.length<10&&tries<300){tries++;const q=rnd(tries<120?MIX[lvl].map(x=>x[0]):all)();if(!q)continue;const key=q.prompt+q.opts[q.ok]+(q.fig?q.fig.length:'');if(seen.has(key))continue;seen.add(key);out.push(q)}
  return shuf(out)}
 const store={get(){try{return JSON.parse(localStorage.getItem('atlas-quiz')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('atlas-quiz',JSON.stringify(v))}catch(e){}}};
-function quiz(){const el=$('#fiche');
+function frameSVG(act,g,focus,t){const A=ACT[act],v=A.view,P=pose(A,t),c=C[g],R=rangeOf(act,g);let neutral='',active='',tdn='',labels='';const labs=[];
+ for(const d of LIB[v]){const m=muscle(d,v,P);
+  if(d.g!==g){neutral+=`<path class="mm" d="${m.poly}"/>`;continue}
+  const r=R[d.h],w=(c.w[act]||{})[d.h]??0,p=r.short?Math.max(0,Math.min(1,(r.max-m.L)/((r.max-r.min)||1))):0,I=w*(.22+.78*p),dim=focus&&focus!==d.h;
+  active+=`<g opacity="${dim?.35:1}"><path class="mb" d="${m.poly}"/><path class="mr" d="${m.poly}" fill-opacity="${I.toFixed(3)}"/><path class="mf" d="${m.fib}"/>${focus===d.h?`<path class="mhl" d="${m.poly}"/>`:''}</g>`;
+  tdn+=`<path class="tdn" d="${m.tdn}"/>`;labs.push({x:m.c[0]+d.lab[0],y:m.c[1]+d.lab[1],an:d.lab[2]||'start',op:dim?.5:1,t:HL[d.h]})}
+ const fs={top:7.5,side:9.5,back:11.5,trunk:9.5,rot:6,wrist:10,leg:10,legf:10}[v],gap=fs*1.3;labs.sort((p,q)=>p.y-q.y);
+ for(let i=1;i<labs.length;i++)for(let j=0;j<i;j++)if(Math.abs(labs[i].x-labs[j].x)<70&&labs[i].y-labs[j].y<gap)labs[i].y=labs[j].y+gap;
+ for(const q of labs)labels+=`<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" style="font-size:${fs}px;stroke-width:${fs/3}px" text-anchor="${q.an}" opacity="${q.op}">${q.t}</text>`;
+ return scene(v,P,neutral,active+tdn,labels)}
+let qraf=0,qcyc=0,qlast=0;
+function qtick(ts){const el=$('#qsc');if(!el||!qz.anim)return;if(!qlast)qlast=ts;qcyc=(qcyc+Math.min(.05,(ts-qlast)/1000))%CYC;qlast=ts;
+ el.innerHTML=frameSVG(qz.anim.act,qz.anim.g,qz.anim.h,tOf(qcyc));qraf=requestAnimationFrame(qtick)}
+const sw=(c,t)=>`<span class="lgi"><span class="sw ${c}"></span>${esc(t)}</span>`;
+const figWrap=(svg,cap)=>`<figure class="qfbfig">${svg}<figcaption>${cap}</figcaption></figure>`;
+function animFig(act,g,h){qz.anim={act,g,h};return figWrap(`<svg id="qsc" viewBox="0 -50 400 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(ACT[act].label)}"></svg>`,`${sw('r',h?NAMEH[h]:gname(g))}<span class="lgi">${esc(ACT[act].label)}</span>`)}
+function fbFig(q){const right=q.opts[q.ok],mine=q.opts[qz.ans],wrong=qz.ans!==q.ok;
+ if(q.sil){const{v,kind}=q.sil,is=(s,n)=>kind==='g'?(G.find(g=>g.id===s[0])||{}).name===n:s[2]===n,vis=wrong&&VIEWS[v].some(s=>is(s,mine));
+  return figWrap(miniSil(v,s=>is(s,right),s=>wrong&&is(s,mine)),`${sw('r','Bonne réponse : '+right)}${wrong?(vis?sw('p','Ta réponse : '+mine):`<span class="lgi">Ta réponse n’est pas visible sous cet angle</span>`):''}<span class="lgi">${v==='front'?'Vue de face':'Vue de dos'}</span>`)}
+ if(q.an)return animFig(q.an.act,q.an.g,q.an.h);
+ if(q.show){const g=q.show.g,pp=q.show.p,t=s=>s[0]===g&&(!pp||s[1]===pp),cnt=v=>VIEWS[v].filter(t).length,vs=Object.keys(VIEWS).filter(v=>cnt(v)).sort((a,b)=>cnt(b)-cnt(a));
+  const hd=pp&&C[g].parts.find(x=>x[0]===pp);
+  if(vs.length)return figWrap(miniSil(vs[0],t),`${sw('r',hd?NAMEH[hd[2]]:gname(g))}<span class="lgi">${vs[0]==='front'?'Vue de face':'Vue de dos'}</span>`);return animFig(C[g].group.acts[0],g,hd?hd[2]:null)}
+ return ''}
+function quiz(){const el=$('#fiche');cancelAnimationFrame(qraf);qz.anim=null;
  if(!qz.lvl){const S=store.get();
   el.innerHTML=`<h1>Quiz</h1><p class="latin">Séries de 10 questions, avec l’explication après chaque réponse</p>
 <p class="qlab">Zone</p><div class="seg" role="group" aria-label="Zone">${Object.keys(ZONES).map(z=>`<button data-qzone="${z}" aria-pressed="${qz.zone===z}">${ZNAME[z]}</button>`).join('')}</div>
@@ -1540,10 +1576,11 @@ ${qz.miss.length?`<h2>À revoir</h2><ul class="qmiss">${qz.miss.map(q=>`<li><p c
  const q=qz.qs[qz.i],done=qz.ans!==null;
  el.innerHTML=`<div class="qtop"><button class="srcl" data-qhome>Quitter</button><span>Question ${qz.i+1} sur ${qz.qs.length}</span></div>
 <div class="qbar" aria-hidden="true"><i style="width:${(qz.i+(done?1:0))/qz.qs.length*100}%"></i></div>
-<p class="qprompt">${esc(q.prompt)}</p>${q.fig?`<div class="qfig">${q.fig}</div>`:''}
+<p class="qprompt">${esc(q.prompt)}</p>${q.fig?`<div class="qfig">${q.fig}${q.sil?`<p class="qcap">${q.sil.v==='front'?'Vue de face':'Vue de dos'}</p>`:''}</div>`:''}
 <div class="qopts${q.vf?' vf':''}">${q.opts.map((o,i)=>{let c='';if(done){if(i===q.ok)c=' good';else if(i===qz.ans)c=' bad'}return `<button class="qopt${c}" data-qopt="${i}" ${done?'disabled':''}>${esc(o)}${done&&i===q.ok?' <span aria-hidden="true">✓</span>':done&&i===qz.ans?' <span aria-hidden="true">✗</span>':''}</button>`}).join('')}</div>
-${done?`<div class="qfb${qz.ans===q.ok?' ok':''}" role="status"><p><b>${qz.ans===q.ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(q.exp)}</p><div class="qbtns"><button class="qmain" data-qnext>${qz.i+1<qz.qs.length?'Continuer':'Voir le résultat'}</button><button class="srcl" data-qgo="${q.g}">Voir la fiche ${esc(gname(q.g))}</button></div></div>`:''}`;
- if(done){const b=$('[data-qnext]');if(b)b.focus()}}
+${done?`<div class="qfb" role="status"><p class="qfbt">${qz.ans===q.ok?'Bonne réponse':'Pas tout à fait'}</p><p>${esc(q.exp)}</p>${fbFig(q)}<div class="qbtns"><button class="qmain" data-qnext>${qz.i+1<qz.qs.length?'Continuer':'Voir le résultat'}</button><button class="srcl" data-qgo="${q.g}">Voir la fiche ${esc(gname(q.g))}</button></div></div>`:''}`;
+ if(done){const b=$('[data-qnext]');if(b)b.focus({preventScroll:true})}
+ if(qz.anim){const el2=$('#qsc');if(reduce)el2.innerHTML=frameSVG(qz.anim.act,qz.anim.g,qz.anim.h,1);else{qlast=0;qcyc=0;qraf=requestAnimationFrame(qtick)}}}
 function quizClick(e){const t=e.target.closest('[data-qzone],[data-qlvl],[data-qopt],[data-qnext],[data-qrestart],[data-qhome],[data-qgo]');if(!t)return false;
  if(t.dataset.qzone){qz.zone=t.dataset.qzone;quiz()}
  else if(t.dataset.qlvl){qz.lvl=+t.dataset.qlvl;qz.qs=build(qz.lvl);qz.i=0;qz.score=0;qz.ans=null;qz.miss=[];quiz()}
