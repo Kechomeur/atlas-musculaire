@@ -182,6 +182,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .qback{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .qon .app{padding-bottom:110px}
 .qback:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tabbar,.navbar,.rep{display:none}
 .qmiss{padding-left:20px}
 .qmiss li{margin:0 0 16px}
 .qmq{font-weight:600;margin:0 0 4px}
@@ -193,10 +194,48 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 #sil{height:360px}
 .list{max-height:300px}
 }
+@media(max-width:760px){
+body{font-size:17px;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.app{padding-top:max(14px,env(safe-area-inset-top,0px))}
+.brand{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 4px}
+#links,.qback{display:none!important}
+.qon .app{padding-bottom:48px}
+.list button{min-height:44px;font-size:17px;align-items:center}
+.seg button{min-height:34px;font-size:15px}
+.acts button{min-height:40px;font-size:15px}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-top:.5px solid var(--edge)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font-size:10px;font-weight:500;padding:2px 0;min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar button[aria-current=page]{color:var(--ink)}
+.tabbar svg{width:26px;height:26px;fill:currentColor;stroke:none}
+.tabbar .st{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round}
+.tabbar .dt{fill:var(--bg)}
+.navbar{position:sticky;top:0;z-index:25;align-items:center;min-height:calc(44px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(8px,env(safe-area-inset-right,0px)) 0 max(4px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-bottom:.5px solid var(--edge)}
+[data-depth="1"] .navbar{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;gap:8px}
+[data-depth="1"] .app{padding-top:12px}
+#navback{display:flex;align-items:center;gap:4px;border:0;background:none;color:var(--ink);font-size:17px;min-height:44px;padding:0 8px;cursor:pointer;justify-self:start}
+#navback svg{width:12px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#navtitle{text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+[data-tab=atlas][data-depth="0"] #fiche{display:none}
+[data-tab=atlas][data-depth="1"] .side,[data-tab=quiz] .side,[data-tab=reperes] .side{display:none}
+[data-tab=reperes][data-depth="0"] #fiche{display:none}
+[data-tab=reperes][data-depth="0"] .rep{display:block}
+.replist{display:grid;gap:10px;margin-top:18px}
+.replist button{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;min-height:44px;cursor:pointer;font-size:17px}
+.replist span{font:600 20px var(--serif)}
+.replist small{font-size:14px;color:var(--mute)}
+#fiche.push{animation:push .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes push{from{transform:translateX(28%);opacity:.4}to{transform:none;opacity:1}}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){#fiche.push{animation:none}}
 @media(prefers-reduced-motion:reduce){#sil .m,#sc .bn,#sc .bnf{transition:none}}
 </style>
 
+<div class="navbar" id="navbar"><button id="navback" type="button"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg><span id="navbacklbl">Atlas</span></button><span id="navtitle"></span></div>
 <div class="app">
+  <section class="rep" id="rep" aria-label="Repères">
+    <p class="brand">Repères</p>
+    <div class="replist"><button data-rep="charge"><span>Charge et répétitions</span><small>L’essentiel, valable pour tous les muscles</small></button><button data-rep="sources"><span>Sources</span><small>Études et ouvrages cités dans les fiches</small></button></div>
+  </section>
   <aside class="side">
     <p class="brand">Atlas musculaire</p>
     <div class="seg" id="views" role="group" aria-label="Vue du corps">
@@ -204,7 +243,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
       <button data-v="back" aria-pressed="false">Dos</button>
     </div>
     <div class="body"><svg id="sil" viewBox="0 0 220 460" role="img" aria-label="Silhouette cliquable"></svg></div>
-    <p class="hov" id="hov" aria-live="polite">Survolez un muscle</p>
+    <p class="hov" id="hov" aria-live="polite">Touchez ou survolez un muscle</p>
     <label class="search"><input id="q" type="search" placeholder="Rechercher un muscle" autocomplete="off" aria-label="Rechercher un muscle"></label>
     <details class="lw" id="lw" open>
       <summary>Tous les muscles</summary>
@@ -219,6 +258,11 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
   <article id="fiche" aria-live="polite"></article>
 </div>
 <button id="qback" class="qback" hidden></button>
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <button data-tab="atlas" aria-current="page"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="5.5" r="3"/><path d="M8 11.5c2-1.6 10-1.6 12 0l-1.2 7H16.6L16 26h-4l-.6-7.5H9.2Z"/></svg><span>Atlas</span></button>
+  <button data-tab="quiz"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path class="st" d="M10.6 11a3.5 3.5 0 1 1 4.6 3.3c-.8.3-1.2 1-1.2 1.8V17"/><circle class="dt" cx="14" cy="20.5" r="1.3"/></svg><span>Quiz</span></button>
+  <button data-tab="reperes"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5.5c3-1.3 6.4-1.3 9 .7v17c-2.6-2-6-2-9-.7Zm18 0c-3-1.3-6.4-1.3-9 .7v17c2.6-2 6-2 9-.7Z"/></svg><span>Repères</span></button>
+</nav>
 
 <script>
 {
@@ -1606,7 +1650,28 @@ function setHash(){history.replaceState(null,'','#'+(st.page||st.g+(st.p?'-'+st.
 function render(){sil();list();fiche();updQback()}
 function go(g,p,scroll){st.page=null;st.g=g;st.p=p||null;st.hl=null;const vs=viewsOf(g);
  if(vs.length&&!vs.includes(st.view))st.view=vs[0];
- setHash();render();if(scroll&&narrow())$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+ setHash();render();if(narrow()){push('atlas')}else if(scroll)$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+const mob={tab:'atlas',depth:0,y:{}};
+function applyMob(){const b=document.body;b.dataset.tab=mob.tab;b.dataset.depth=mob.depth;
+ for(const t of $('#tabbar').children)if(t.dataset.tab===mob.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
+ $('#navbacklbl').textContent=mob.tab==='reperes'?'Repères':'Atlas';
+ $('#navtitle').textContent=mob.depth?(st.page==='charge'?'Charge et répétitions':st.page==='sources'?'Sources':(G.find(x=>x.id===st.g)||{}).name||''):''}
+function push(tab){if(mob.depth===0)mob.y[tab]=window.scrollY;mob.tab=tab;mob.depth=1;applyMob();window.scrollTo(0,0);
+ const f=$('#fiche');f.classList.remove('push');void f.offsetWidth;f.classList.add('push')}
+function pop(){mob.depth=0;$('#fiche').style.transform='';if(mob.tab==='atlas'){st.page=null;setHash();sil();list()}applyMob();window.scrollTo(0,mob.y[mob.tab]||0)}
+$('#navback').addEventListener('click',pop);
+$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
+ if(t===mob.tab&&mob.depth){pop();return}
+ if(t===mob.tab){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+ mob.y[mob.tab+mob.depth]=window.scrollY;mob.tab=t;
+ if(t==='quiz'){st.page='quiz';mob.depth=0;setHash();render();applyMob();window.scrollTo(0,0);return}
+ if(t==='reperes'){mob.depth=0;applyMob();window.scrollTo(0,0);return}
+ st.page=null;mob.depth=0;setHash();render();applyMob();window.scrollTo(0,mob.y.atlas||0)});
+$('#rep').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(!b)return;st.page=b.dataset.rep;setHash();render();push('reperes')});
+{let x0=null,y0=0,dx=0;const f=$('#fiche');
+ document.addEventListener('touchstart',e=>{if(!narrow()||!mob.depth||e.touches.length!==1)return;const t=e.touches[0];if(t.clientX>26)return;x0=t.clientX;y0=t.clientY;dx=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0];dx=t.clientX-x0;if(Math.abs(t.clientY-y0)>40&&dx<30){x0=null;f.style.transform='';return}if(dx>0)f.style.transform=`translateX(${dx}px)`},{passive:true});
+ document.addEventListener('touchend',()=>{if(x0===null)return;x0=null;if(dx>90){f.style.transition=reduce?'':'transform .2s';f.style.transform='translateX(100%)';setTimeout(()=>{f.style.transition='';pop()},reduce?0:200)}else{f.style.transition='transform .2s';f.style.transform='';setTimeout(()=>f.style.transition='',220)}})}
 function fromHash(){const h=location.hash.slice(1);
  if(h==='charge'||h==='sources'||h==='quiz'){st.page=h;return}
  for(const g of G){if(h===g.id){st.g=g.id;st.p=null;return}if(h.startsWith(g.id+'-')&&g.ok){const p=h.slice(g.id.length+1);if(C[g.id][p]){st.g=g.id;st.p=p;return}}}}
@@ -1615,10 +1680,10 @@ $('#sil').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t
 $('#list').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)go(t.dataset.g,null,true)});
 const hov=$('#hov');
 $('#sil').addEventListener('mouseover',e=>{const t=e.target.closest('[data-n]');if(!t)return;hov.textContent=t.dataset.n+(t.dataset.g&&!G.find(x=>x.id===t.dataset.g).ok?' (bientôt)':t.dataset.g?'':' (hors programme)');hov.classList.add('on')});
-$('#sil').addEventListener('mouseleave',()=>{hov.textContent='Survolez un muscle';hov.classList.remove('on')});
+$('#sil').addEventListener('mouseleave',()=>{hov.textContent=matchMedia('(hover:none)').matches?'Touchez un muscle':'Survolez un muscle';hov.classList.remove('on')});
 $('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st.view=b.dataset.v;sil()}});
 $('#q').addEventListener('input',list);
-$('#links').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;e.preventDefault();st.page=a.dataset.page;setHash();render();if(narrow())$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+$('#links').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;e.preventDefault();st.page=a.dataset.page;setHash();render()});
 const lightTerm=k=>{st.hl=k;for(const s of document.querySelectorAll('#fiche .t'))s.classList.toggle('on',s.dataset.t===k);draw()};
 const fiche_=$('#fiche');
 fiche_.addEventListener('mouseover',e=>{const t=e.target.closest('.t');if(t&&st.hl!==t.dataset.t)lightTerm(t.dataset.t)});
@@ -1635,7 +1700,9 @@ fiche_.addEventListener('click',e=>{
 fiche_.addEventListener('input',e=>{if(e.target.id==='tr'){if(st.play)play(false);st.t=e.target.value/1000;draw()}});
 $('#qback').addEventListener('click',()=>{st.page='quiz';setHash();render();window.scrollTo({top:0,behavior:'auto'})});
 window.addEventListener('hashchange',()=>{fromHash();render()});
-if(narrow())$('#lw').removeAttribute('open');
+if(matchMedia('(hover:none)').matches)$('#hov').textContent='Touchez un muscle';else $('#hov').textContent='Survolez un muscle';
 fromHash();render();
+if(location.hash.length>1){if(st.page==='quiz')mob.tab='quiz';else if(st.page){mob.tab='reperes';mob.depth=1}else mob.depth=1}
+applyMob();
 }
 </script>

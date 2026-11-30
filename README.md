@@ -11,3 +11,7 @@ Sur Mac : Safari → Fichier → Ajouter au Dock, pour l'utiliser comme une app.
 ## État
 
 Atlas complet : les 16 groupes musculaires sont rédigés et animés, avec un mode quiz à trois niveaux (repérage, fonctions, approfondi).
+
+## Version iPhone
+
+`index.html` est la seule source. Après chaque modification, lancer `python3 build.py` : le script régénère `docs/` (page complète, manifeste, icônes, cache hors ligne), à servir avec GitHub Pages (Settings → Pages → branche `main`, dossier `/docs`). Ensuite, sur iPhone : ouvrir l'adresse dans Safari, puis Partager → Sur l'écran d'accueil.
