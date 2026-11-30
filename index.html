@@ -216,7 +216,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:28px}
 @media(max-width:760px){
 .app{grid-template-columns:minmax(0,1fr);padding-block:14px 48px}
 .side{position:static}
-#sil{height:min(72svh,700px);max-width:100%}
+#sil{height:clamp(340px,calc(100svh - 228px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),720px);max-width:100%}
 .body{margin:4px 0 0}
 .list{max-height:300px}
 }
@@ -329,6 +329,18 @@ body{transition:background-color .3s}
 .navbar::before{opacity:0;transition:opacity .2s}
 .scrolled .navbar::before{opacity:1}
 }
+
+.vtoggle{display:flex;justify-content:center;gap:30px;margin:2px 0 -6px}
+.vtoggle button{border:0;background:none;font:italic 19px var(--serif);color:var(--mute);padding:6px 6px 12px;min-height:44px;min-width:44px;position:relative;cursor:pointer;transition:color .2s}
+.vtoggle button:hover{color:var(--ink)}
+.vtoggle button[aria-pressed=true]{color:var(--ink)}
+.vtoggle button::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .32s var(--spring)}
+.vtoggle button[aria-pressed=true]::after{transform:scale(1)}
+.vtoggle button:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+#sil.turn-out{transition:transform .14s cubic-bezier(.4,0,1,1),opacity .14s;transform:scaleX(.04);opacity:.5}
+#sil.turn-in{animation:turnin .26s var(--ease-out)}
+@keyframes turnin{from{transform:scaleX(.04);opacity:.5}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#sil.turn-in{animation:none}.vtoggle button::after{transition:none}}
 </style>
 
 <div class="navbar" id="navbar"><button id="navback" type="button"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg><span id="navbacklbl">Atlas</span></button><span id="navtitle"></span></div>
@@ -339,11 +351,11 @@ body{transition:background-color .3s}
   </section>
   <aside class="side">
     <p class="brand">Atlas musculaire</p>
-    <div class="seg" id="views" role="group" aria-label="Vue du corps">
+    <div class="body"><svg id="sil" viewBox="18 4 184 454" role="img" aria-label="Silhouette cliquable"></svg></div>
+    <div class="vtoggle" id="views" role="group" aria-label="Vue du corps">
       <button data-v="front" aria-pressed="true">Face</button>
       <button data-v="back" aria-pressed="false">Dos</button>
     </div>
-    <div class="body"><svg id="sil" viewBox="18 4 184 454" role="img" aria-label="Silhouette cliquable"></svg></div>
     <p class="hov" id="hov" aria-live="polite">Touchez ou survolez un muscle</p>
     <label class="search"><input id="q" type="search" placeholder="Rechercher un muscle" autocomplete="off" aria-label="Rechercher un muscle"></label>
     <details class="lw" id="lw" open>
@@ -1542,7 +1554,7 @@ function sil(){const v=st.view;let half='';
  $('#sil').innerHTML=`<defs><clipPath id="cpC"><path d="${PEC_SHAPE.claviculaire}"/></clipPath><clipPath id="cpS"><path d="${PEC_SHAPE.sternocostal}"/></clipPath></defs>
 <path class="base" d="${OUT}"/><path class="base" d="${OUT}" transform="matrix(-1 0 0 1 220 0)"/><path class="base" d="M103,56 L117,56 L117,64 L103,64 Z" stroke="none"/><path class="base" d="${HEAD}"/>
 <g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g>`;
- for(const b of $('#views').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);segThumb($('#views'))}
+ for(const b of $('#views').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v)}
 function segThumb(seg,from){if(!seg)return;let th=seg.querySelector('.thumb');if(!th){th=document.createElement('span');th.className='thumb';th.setAttribute('aria-hidden','true');seg.prepend(th);seg.classList.add('th')}
  if(!seg._ro&&window.ResizeObserver){seg._ro=new ResizeObserver(()=>{if(seg.offsetWidth)segThumb(seg)});seg._ro.observe(seg)}
  if(!seg.offsetWidth)return;
@@ -1851,7 +1863,15 @@ $('#list').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(
 const hov=$('#hov');
 $('#sil').addEventListener('mouseover',e=>{const t=e.target.closest('[data-n]');if(!t)return;hov.textContent=t.dataset.n+(t.dataset.g&&!G.find(x=>x.id===t.dataset.g).ok?' (bientôt)':t.dataset.g?'':' (hors programme)');hov.classList.add('on')});
 $('#sil').addEventListener('mouseleave',()=>{hov.textContent=matchMedia('(hover:none)').matches?'Touchez un muscle pour l’identifier':'Survolez un muscle';hov.classList.remove('on')});
-$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&b.dataset.v!==st.view){const from=st.view==='front'?0:1;st.view=b.dataset.v;hidePeek(false);sil();segThumb($('#views'),from)}});
+function flipTo(v){if(v===st.view)return;hidePeek(false);const sv=$('#sil');
+ if(reduce){st.view=v;sil();return}
+ sv.classList.remove('turn-in');sv.classList.add('turn-out');
+ setTimeout(()=>{st.view=v;sil();sv.classList.remove('turn-out');void sv.offsetWidth;sv.classList.add('turn-in')},140)}
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)flipTo(b.dataset.v)});
+{let x0=null,y0=0;const sv=$('#sil');
+ sv.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ sv.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))flipTo(st.view==='front'?'back':'front')},{passive:true})}
 $('#q').addEventListener('input',list);
 $('#links').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;e.preventDefault();st.page=a.dataset.page;setHash();render()});
 const lightTerm=k=>{st.hl=k;for(const s of document.querySelectorAll('#fiche .t'))s.classList.toggle('on',s.dataset.t===k);draw()};
@@ -1881,7 +1901,7 @@ var tio;
 function watchTitle(){const h=$('#fiche h1'),t=$('#navtitle');if(tio)tio.disconnect();if(!h||!window.IntersectionObserver){t.classList.add('on');return}
  tio=new IntersectionObserver(([e])=>t.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<80),{rootMargin:'-60px 0px 0px 0px'});tio.observe(h)}
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>4),{passive:true});
-function reThumb(){segThumb($('#views'));segThumb($('#parts'))}
+function reThumb(){segThumb($('#parts'))}
 addEventListener('resize',reThumb);if(document.fonts)document.fonts.ready.then(reThumb);
 }
 </script>
