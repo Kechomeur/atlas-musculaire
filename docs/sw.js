@@ -1,5 +1,5 @@
-// Cache hors ligne de l'Atlas musculaire. Version : 9a5333014c
-const CACHE='atlas-9a5333014c';
+// Cache hors ligne de l'Atlas musculaire. Version : e9e92ad2c5
+const CACHE='atlas-e9e92ad2c5';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
