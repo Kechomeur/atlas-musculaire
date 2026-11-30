@@ -10,7 +10,7 @@ Sur Mac : Safari → Fichier → Ajouter au Dock, pour l'utiliser comme une app.
 
 ## État
 
-Atlas complet : les 16 groupes musculaires sont rédigés et animés, avec un mode quiz à trois niveaux (repérage, fonctions, approfondi).
+Atlas complet : les 16 groupes musculaires sont rédigés et animés, avec un catalogue de 73 exercices et un mode quiz à trois niveaux (repérage, fonctions, approfondi). Historique dans CHANGELOG.md.
 
 ## Version iPhone
 

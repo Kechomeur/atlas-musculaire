@@ -268,7 +268,7 @@ body:not([data-tab=atlas]) .peek,[data-depth="1"] .peek{display:none!important}
 .pkgo{font-weight:600;font-size:15px;margin-top:6px}
 #peekx{border:0;background:none;font-size:24px;line-height:1;color:var(--mute);width:44px;height:44px;flex:none;cursor:pointer}
 #parts{position:sticky;top:calc(46px + env(safe-area-inset-top,0px));z-index:20;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-8px -100vmax -9px -100vmax)}
-[data-tab=atlas][data-depth="1"] .side,[data-tab=quiz] .side,[data-tab=reperes] .side{display:none}
+[data-tab=atlas][data-depth="1"] .side,[data-tab=quiz] .side,[data-tab=reperes] .side,[data-tab=exercices] .side{display:none}
 [data-tab=reperes][data-depth="0"] #fiche{display:none}
 [data-tab=reperes][data-depth="0"] .rep{display:block}
 .replist{display:grid;gap:10px;margin-top:18px}
@@ -353,6 +353,25 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 #sil.turn-in{animation:turnin .26s var(--ease-out)}
 @keyframes turnin{from{transform:scaleX(.04);opacity:.5}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#sil.turn-in{animation:none}.vtoggle button::after{transition:none}}
+
+.exsearch{width:100%;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);margin:6px 0 12px}
+.exsearch:focus{outline:2px solid var(--red);outline-offset:1px}
+.list.exlist{max-height:none;overflow:visible;margin-top:10px}
+.exn{display:grid;gap:1px;text-align:left}
+.exn small{font-size:13px;color:var(--mute);font-weight:400}
+.list button.on .exn small{color:inherit}
+.exfigs{display:flex;justify-content:center;gap:14px;margin:10px 0 4px}
+.exfig{margin:0;display:grid;justify-items:center;gap:2px}
+.exfig .qsil{height:280px}
+.exfig figcaption{font:italic 15px var(--serif);color:var(--mute)}
+.exleg{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;font:italic 15px var(--serif);color:var(--mute);margin:2px 0 4px}
+.excenter{text-align:center}
+.exmus{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 20px}
+.exerr{color:var(--mute)}
+.exerr b{color:var(--ink)}
+.exback{margin:0 0 8px}
+.qfbfig .exfigs .qsil{height:200px}
+@media(max-width:760px){.exback{display:none}.exfig .qsil{height:min(250px,36svh)}.exfigs{gap:6px}}
 </style>
 
 <div class="navbar" id="navbar"><button id="navback" type="button"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg><span id="navbacklbl">Atlas</span></button><span id="navtitle"></span></div>
@@ -375,6 +394,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
       <ul class="list" id="list"></ul>
     </details>
     <nav class="links" id="links">
+      <a href="#exercices" data-page="exercices">Exercices</a>
       <a href="#quiz" data-page="quiz">Quiz</a>
       <a href="#charge" data-page="charge">Charge et répétitions</a>
       <a href="#sources" data-page="sources">Sources</a>
@@ -387,6 +407,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 <div class="peek" id="peek" hidden role="dialog" aria-label="Aperçu du muscle"><button class="peekbody" id="peekopen"><span class="pkn"></span><span class="pks"></span><span class="pkd"></span><span class="pkgo">Voir la fiche ›</span></button><button id="peekx" aria-label="Fermer l’aperçu">×</button></div>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <button data-tab="atlas" aria-current="page"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="5.5" r="3"/><path d="M8 11.5c2-1.6 10-1.6 12 0l-1.2 7H16.6L16 26h-4l-.6-7.5H9.2Z"/></svg><span>Atlas</span></button>
+  <button data-tab="exercices"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2.5 11.5h2.8v5H2.5zM6.3 8h3.6v12H6.3zM18.1 8h3.6v12h-3.6zM22.7 11.5h2.8v5h-2.8zM9.9 12.6h8.2v2.8H9.9z"/></svg><span>Exercices</span></button>
   <button data-tab="quiz"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path class="st" d="M10.6 11a3.5 3.5 0 1 1 4.6 3.3c-.8.3-1.2 1-1.2 1.8V17"/><circle class="dt" cx="14" cy="20.5" r="1.3"/></svg><span>Quiz</span></button>
   <button data-tab="reperes"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle class="dt" cx="8.5" cy="14" r="1.7"/><circle class="dt" cx="14" cy="14" r="1.7"/><circle class="dt" cx="19.5" cy="14" r="1.7"/></svg><span>Plus</span></button>
 </nav>
@@ -396,7 +417,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const APP_VERSION='1.9.0';
+const APP_VERSION='2.0.0';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SET=Object.assign({pal:'creme',speed:1,auto:true,qn:10},(()=>{try{return JSON.parse(localStorage.getItem('atlas-reglages')||'{}')}catch(e){return{}}})());
 function saveSet(){try{localStorage.setItem('atlas-reglages',JSON.stringify(SET))}catch(e){}}
@@ -1279,6 +1300,89 @@ const OPP={
  adducteurs:{group:[['fessiers','moyen-fessier','Moyen fessier','écarte la cuisse que les adducteurs ramènent.']]},
  mollets:{group:[[null,'','Tibial antérieur (hors programme)','relève la pointe du pied que les mollets pointent.']]}
 };
+/* ---------- Catalogue des exercices ----------
+   [id, nom, région, matériels, détail du matériel, muscles principaux, muscles d'appui, [mouvement, groupe, partie], exécution, à éviter, autres noms dans les fiches] */
+const HAM=['bf','stn','smb'],TRI=['long','latl','med'];
+const MATS={barre:'Barre',halteres:'Haltères',machine:'Machine',poulie:'Poulie',corps:'Poids du corps',autre:'Autre'};
+const REGIONS=[['pe','Poitrine et épaules'],['dos','Dos'],['bras','Bras'],['tronc','Tronc'],['jambes','Jambes']];
+const EXO=[
+ ['developpe-couche','Développé couché','pe',['barre'],'Barre, banc plat',['sterno','clav'],['ant',...TRI],['adh','pectoraux',''],'Allongé, omoplates serrées et abaissées, pieds au sol : descendre la barre vers le bas des pectoraux puis pousser.','coudes écartés à 90° du buste et rebond de la barre sur la poitrine.',[]],
+ ['developpe-incline','Développé incliné','pe',['barre','halteres'],'Barre ou haltères, banc à 30°',['clav'],['sterno','ant',...TRI],['flex','pectoraux','claviculaire'],'Banc incliné à 30°, la charge descend vers le haut de la poitrine.','un banc trop redressé : au-delà de 45°, les épaules prennent le relais.',['Développé incliné aux haltères']],
+ ['developpe-incline-machine','Développé incliné à la machine','pe',['machine'],'Machine convergente',['clav'],['ant',...TRI],['flex','pectoraux','claviculaire'],'Dos plaqué, pousser vers le haut et l’avant en gardant les épaules basses.','laisser les épaules remonter vers les oreilles.',[]],
+ ['ecarte-poulie','Écarté à la poulie','pe',['poulie'],'Deux poulies',['sterno','clav'],['ant'],['adh','pectoraux',''],'Coudes légèrement fléchis et fixes, ramener les mains devant soi en arc de cercle. Poulies basses vers le haut pour insister sur la partie claviculaire, poulies hautes vers le bas pour la partie sternocostale.','plier puis tendre les coudes : l’exercice devient un développé.',['Écarté à la poulie vis-à-vis','Écarté à la poulie basse','Écarté à la poulie haute']],
+ ['ecarte-halteres','Écarté couché aux haltères','pe',['halteres'],'Haltères, banc plat',['sterno','clav'],['ant'],['adh','pectoraux',''],'Bras presque tendus au-dessus de la poitrine, ouvrir les bras jusqu’à sentir l’étirement des pectoraux, puis les refermer en arc de cercle.','descendre très bas avec des haltères lourds : l’épaule encaisse l’étirement.',[]],
+ ['dips','Dips','pe',['corps'],'Barres parallèles',['sterno',...TRI],['ant','clav'],['ext','pectoraux','sternocostal'],'Buste penché vers l’avant pour les pectoraux, buste droit pour les triceps. Descendre jusqu’à environ 90° aux coudes, remonter bras tendus.','descendre trop bas si l’avant de l’épaule est sensible.',['Dips buste penché']],
+ ['pompes','Pompes','pe',['corps'],'Poids du corps',['sterno','clav'],['ant',...TRI,'abd'],['adh','pectoraux',''],'Corps gainé de la tête aux pieds, mains un peu plus larges que les épaules, poitrine près du sol en bas.','le bassin qui s’affaisse ou qui monte.',[]],
+ ['developpe-militaire','Développé militaire','pe',['barre','halteres'],'Barre ou haltères, debout ou assis',['ant'],['lat',...TRI,'sup'],['flex','deltoides','anterieur'],'Pousser la charge au-dessus de la tête depuis le haut de la poitrine, gainage serré ; la tête passe sous la barre en fin de poussée.','cambrer fortement le bas du dos pour finir le mouvement.',[]],
+ ['elevations-laterales','Élévations latérales','pe',['halteres','poulie'],'Haltères ou poulie basse',['lat'],['sup','ant'],['abd','deltoides','lateral'],'Bras légèrement fléchis, monter les coudes sur les côtés jusqu’à hauteur d’épaule. À la poulie basse, la tension reste présente dès le bas du mouvement.','lancer la charge avec le buste et hausser les épaules.',['Élévations latérales à la poulie basse']],
+ ['elevations-frontales','Élévations frontales','pe',['halteres','poulie'],'Haltères ou poulie',['ant'],['clav','lat'],['flex','deltoides','anterieur'],'Monter le bras tendu devant soi jusqu’à hauteur d’épaule.','balancer le buste en arrière pour lancer la charge.',[]],
+ ['oiseau','Oiseau','pe',['halteres'],'Haltères, buste penché',['post'],['moy','rh','lat'],['abdh','deltoides','posterieur'],'Buste incliné presque à l’horizontale, ouvrir les bras vers l’arrière en arc de cercle, coudes légèrement fléchis.','tirer les coudes vers le haut comme un rowing : le dos prend le relais.',[]],
+ ['ecarte-arriere-machine','Écarté arrière à la machine','pe',['machine'],'Machine à pectoraux, assis face au dossier',['post'],['moy','rh'],['abdh','deltoides','posterieur'],'Bras tendus, ouvrir vers l’arrière jusqu’à l’alignement avec les épaules.','reculer les épaules en fin de mouvement au lieu d’ouvrir les bras.',[]],
+ ['face-pull','Face pull','pe',['poulie'],'Poulie haute, corde',['post','moy'],['inf','rh','lat'],['abdh','deltoides','posterieur'],'Tirer la corde vers le visage en écartant les mains, coudes à hauteur d’épaules, omoplates serrées en fin de mouvement.','se pencher en arrière pour tirer avec le poids du corps.',[]],
+ ['tractions','Tractions','dos',['corps'],'Barre fixe, prise large',['dors'],['bic','bra','brr','inf','rh','post'],['pull','grand-dorsal',''],'Prise un peu plus large que les épaules, paumes vers l’avant : tirer la poitrine vers la barre, redescendre bras tendus.','les demi-répétitions sans redescendre complètement.',[]],
+ ['tractions-supination','Tractions prise supination','dos',['corps'],'Barre fixe, paumes vers soi',['dors','bic'],['bra','brr','inf','rh'],['pull','grand-dorsal',''],'Mains à largeur d’épaules, paumes vers soi : tirer jusqu’à passer le menton au-dessus de la barre, redescendre bras tendus.','se balancer pour aider la montée.',[]],
+ ['tirage-vertical','Tirage vertical','dos',['poulie'],'Poulie haute',['dors'],['bic','bra','inf','rh','post'],['pull','grand-dorsal',''],'Tirer la barre vers le haut de la poitrine, buste légèrement incliné en arrière.','tirer derrière la nuque, qui n’apporte rien et contraint l’épaule.',[]],
+ ['rowing-barre','Rowing buste penché','dos',['barre','halteres'],'Barre ou haltères',['dors','moy','rh'],['post','bic','bra','ere'],['back','grand-dorsal',''],'Buste incliné, dos droit : tirer la barre vers le bas du ventre en serrant les omoplates.','arrondir le bas du dos.',[]],
+ ['rowing-assis','Rowing assis à la poulie','dos',['poulie'],'Poulie basse, poignée triangle',['moy','rh','dors'],['post','bic','bra'],['retr','trapezes','moyen'],'Tirer vers le ventre, poitrine sortie, omoplates serrées en fin de mouvement.','se balancer d’avant en arrière.',[]],
+ ['rowing-un-bras','Rowing un bras','dos',['halteres'],'Haltère, appui sur un banc',['dors'],['rh','moy','post','bic'],['back','grand-dorsal',''],'Tirer le coude vers la hanche, pas vers l’épaule.','tourner le buste pour monter la charge.',[]],
+ ['pull-over','Pull-over à la poulie','dos',['poulie'],'Poulie haute, barre ou corde',['dors'],['sterno','long'],['ext','grand-dorsal',''],'Bras tendus, descendre les mains de la hauteur du front jusqu’aux cuisses en arc de cercle.','plier les coudes : l’exercice devient une extension pour les triceps.',[]],
+ ['shrugs','Shrugs','dos',['barre','halteres'],'Haltères ou barre',['sup'],['moy'],['shrug','trapezes','superieur'],'Hausser les épaules droit vers les oreilles, marquer une seconde de pause en haut.','rouler les épaules en cercle.',[]],
+ ['tirage-menton','Tirage menton prise large','pe',['barre','poulie'],'Barre ou poulie',['lat','sup'],['ant','bic'],['abd','deltoides','lateral'],'Prise large, tirer jusqu’au bas de la poitrine, coudes plus hauts que les mains.','monter plus haut si l’épaule pince.',[]],
+ ['elevations-y','Élévations en Y','dos',['halteres'],'Haltères légers, allongé face à un banc incliné',['inf'],['moy','lat','post'],['up','trapezes','inferieur'],'Bras tendus en Y, monter jusqu’à l’alignement avec le buste.','hausser les épaules pendant le mouvement.',[]],
+ ['abaissements-omoplates','Abaissements d’omoplates à la barre','dos',['corps'],'Barre fixe',['inf'],['dors'],['depr','trapezes','inferieur'],'Bras tendus, monter et descendre le corps de quelques centimètres en ne bougeant que les omoplates.','plier les coudes.',[]],
+ ['souleve-de-terre','Soulevé de terre','dos',['barre'],'Barre au sol',['gmax','ere','vas'],['add',...HAM,'sup','fl'],['extt','lombaires',''],'Dos droit, barre contre les tibias : pousser le sol avec les jambes puis amener les hanches vers la barre.','arrondir le bas du dos sous la charge.',[]],
+ ['extensions-45','Extensions au banc à 45°','dos',['machine'],'Banc à lombaires',['ere','gmax'],HAM,['extt','lombaires',''],'Descendre le buste puis le remonter jusqu’à l’alignement avec les jambes.','cambrer au-delà de l’alignement en haut.',[]],
+ ['good-morning','Good morning','dos',['barre'],'Barre sur les épaules',['ere',...HAM],['gmax'],['extt','lombaires',''],'Pencher le buste en reculant les hanches, dos droit, genoux légèrement fléchis.','charger lourd avant de maîtriser le mouvement.',[]],
+ ['extension-poulie','Extension à la poulie haute','bras',['poulie'],'Poulie haute, barre ou corde',['latl','med'],['long'],['push','triceps',''],'Coudes fixés le long du corps, tendre complètement les bras.','avancer les coudes pour pousser avec les épaules.',[]],
+ ['extension-tete','Extension au-dessus de la tête','bras',['poulie','halteres'],'Poulie ou haltère',['long'],['latl','med'],['over','triceps','long'],'Bras levés, descendre la charge derrière la tête, puis tendre les bras.','écarter fortement les coudes.',[]],
+ ['barre-front','Barre au front','bras',['barre'],'Barre EZ, allongé sur un banc',TRI,[],['push','triceps',''],'Descendre la barre vers le front, coudes orientés vers le plafond, puis tendre. La descendre derrière la tête étire davantage le chef long.','charger trop lourd au détriment des coudes.',['Barre au front derrière la tête']],
+ ['developpe-serre','Développé couché prise serrée','bras',['barre'],'Barre, mains à largeur d’épaules',[...TRI,'sterno'],['clav','ant'],['push','triceps',''],'Coudes près du corps, descendre la barre vers le bas des pectoraux.','une prise trop serrée qui fatigue les poignets.',[]],
+ ['kickback','Kickback','bras',['halteres'],'Haltère, buste penché',['latl','med'],['long'],['push','triceps','lateral'],'Buste penché, bras collé au corps et parallèle au sol : tendre le coude vers l’arrière.','balancer le bras au lieu de garder le coude fixe.',[]],
+ ['curl-barre','Curl barre','bras',['barre'],'Barre droite ou EZ',['bic','bra'],['brr'],['curl','flechisseurs-coude',''],'Coudes fixés le long du corps, monter la barre sans balancer.','avancer les coudes et lancer avec le dos.',[]],
+ ['curl-incline','Curl incliné','bras',['halteres'],'Haltères, banc à 45–60°',['bic'],['bra','brr'],['curl','flechisseurs-coude','biceps'],'Bras pendant derrière le buste, monter en gardant les coudes fixes.','avancer les coudes pendant la montée.',[]],
+ ['curl-concentre','Curl concentré','bras',['halteres'],'Haltère, assis',['bic'],['bra','brr'],['curl','flechisseurs-coude','biceps'],'Assis, coude calé contre l’intérieur de la cuisse : monter l’haltère sans bouger le haut du bras.','décoller le coude de la cuisse pour aider la montée.',[]],
+ ['curl-marteau','Curl marteau','bras',['halteres'],'Haltères, paumes face à face',['bra','brr'],['bic'],['curl','flechisseurs-coude','brachial'],'Monter en gardant le pouce vers le haut.','balancer les haltères.',[]],
+ ['curl-pupitre','Curl au pupitre','bras',['barre','machine'],'Pupitre, barre EZ ou machine',['bic','bra'],['brr'],['curl','flechisseurs-coude',''],'Bras posés sur le pupitre, descendre jusqu’au bras presque tendu.','rebondir en bas du mouvement.',[]],
+ ['curl-inverse','Curl prise inversée','bras',['barre'],'Barre, paumes vers le bas',['brr','bra'],['bic','exs'],['curl','flechisseurs-coude','brachio-radial'],'Coudes fixes, monter lentement en gardant les poignets droits.','plier les poignets.',[]],
+ ['curl-poignets','Curl poignets','bras',['barre'],'Barre, avant-bras posés sur un banc, paumes vers le haut',['fl'],[],['wflex','avant-bras','flechisseurs'],'Laisser la barre rouler jusqu’au bout des doigts, puis la remonter en pliant les poignets.','soulever les avant-bras du banc.',[]],
+ ['extension-poignets','Extension des poignets','bras',['barre'],'Barre légère, paumes vers le bas',['exs'],[],['wext','avant-bras','extenseurs'],'Relever le dos de la main en gardant les avant-bras posés.','charger lourd : ces muscles sont petits.',[]],
+ ['suspension','Suspension à la barre','bras',['corps'],'Barre fixe',['fl'],['dors','inf'],['wflex','avant-bras','flechisseurs'],'Rester suspendu bras tendus le plus longtemps possible.','lâcher dès les premières sensations de brûlure.',[]],
+ ['marche-fermier','Marche du fermier','bras',['halteres'],'Haltères lourds',['fl','sup'],['ere','oext','oint','abd'],['wflex','avant-bras','flechisseurs'],'Marcher en serrant fort les poignées, épaules hautes et stables.','laisser les épaules s’affaisser ou les poignets plier.',[]],
+ ['crunch','Crunch','tronc',['corps'],'Sol',['abd'],['oext','oint'],['crunch','abdominaux',''],'Enrouler le haut du dos en rapprochant les côtes du bassin, le bas du dos reste au sol.','tirer sur la nuque avec les mains.',[]],
+ ['crunch-poulie','Crunch à la poulie','tronc',['poulie'],'Poulie haute, corde, à genoux',['abd'],['oext','oint'],['crunch','abdominaux',''],'Enrouler le buste vers les genoux en gardant les hanches fixes.','s’asseoir sur les talons : les hanches font alors le travail.',[]],
+ ['releve-jambes','Relevé de jambes suspendu','tronc',['corps'],'Barre fixe',['abd'],['oext','oint','rf','fl'],['crunch','abdominaux',''],'Monter les genoux, puis enrouler le bassin vers la poitrine.','se balancer pour lancer les jambes.',[]],
+ ['roulette','Roulette abdominale','tronc',['autre'],'Roulette, à genoux',['abd'],['oext','oint','dors'],['crunch','abdominaux',''],'Avancer en gardant le dos neutre, revenir en contractant le ventre.','creuser le bas du dos en fin d’avancée.',[]],
+ ['gainage','Gainage (planche)','tronc',['corps'],'Sol, appui sur les avant-bras',['abd','oext','oint'],['ant','gmax'],['crunch','abdominaux',''],'En appui sur les avant-bras et la pointe des pieds, corps aligné de la tête aux talons, ventre et fessiers serrés. Le grand droit travaille ici sans bouger, pour empêcher le dos de se creuser.','laisser le bassin s’affaisser et creuser le bas du dos.',[]],
+ ['rotation-poulie','Rotation à la poulie','tronc',['poulie'],'Poulie à hauteur de poitrine',['oext','oint'],['abd'],['rot','obliques',''],'Bras tendus, tourner le buste en gardant les hanches stables.','tourner seulement les bras.',[]],
+ ['pallof','Pallof press','tronc',['poulie'],'Poulie à hauteur de poitrine, de profil',['oext','oint'],['abd'],['rot','obliques',''],'Pousser la poignée devant soi et résister à la traction qui fait tourner le buste.','laisser le buste pivoter vers la poulie.',[]],
+ ['gainage-lateral','Gainage latéral','tronc',['corps'],'Sol',['oext','oint'],['gmed','abd'],['rot','obliques',''],'Corps aligné sur l’avant-bras, de la tête aux pieds.','laisser tomber le bassin.',[]],
+ ['marche-un-cote','Marche avec charge d’un côté','tronc',['halteres'],'Un haltère lourd',['oext','oint'],['fl','gmed'],['rot','obliques',''],'Marcher en restant droit malgré la charge d’un seul côté.','s’incliner vers la charge.',[]],
+ ['squat','Squat','jambes',['barre'],'Barre sur le dos',['vas','gmax'],['add','ere','abd'],['kext','quadriceps','vastes'],'Descendre au moins cuisses parallèles au sol, genoux dans l’axe des pieds, talons au sol. Pieds plus écartés : les adducteurs travaillent davantage.','décoller les talons ou s’arrêter à mi-hauteur.',['Squat complet','Squat complet pieds écartés']],
+ ['squat-avant','Squat avant','jambes',['barre'],'Barre sur l’avant des épaules',['vas'],['gmax','add','ere','abd'],['kext','quadriceps','vastes'],'Barre posée sur l’avant des épaules, coudes hauts, buste plus droit qu’au squat classique.','laisser les coudes tomber : la barre glisse et le dos s’arrondit.',[]],
+ ['presse','Presse à cuisses','jambes',['machine'],'Machine',['vas','gmax'],['add'],['kext','quadriceps','vastes'],'Descendre jusqu’à environ 90° aux genoux sans décoller le bas du dos.','verrouiller brutalement les genoux en haut.',[]],
+ ['hack-squat','Hack squat','jambes',['machine'],'Machine',['vas'],['gmax','add'],['kext','quadriceps','vastes'],'Dos plaqué, descendre bas, pousser avec tout le pied.','pousser avec la pointe des pieds.',[]],
+ ['leg-extension','Leg extension','jambes',['machine'],'Machine',['vas','rf'],[],['kext','quadriceps',''],'Tendre complètement le genou, redescendre lentement. Dossier incliné en arrière : le droit fémoral est davantage étiré.','lancer la charge avec élan.',['Leg extension buste incliné']],
+ ['fentes','Fentes','jambes',['halteres'],'Haltères',['vas','gmax'],['add','gmed'],['kext','quadriceps',''],'Grand pas en avant, genou arrière proche du sol, genou avant dans l’axe du pied.','laisser le genou avant rentrer vers l’intérieur.',['Fentes marchées']],
+ ['fente-arriere','Fente arrière','jambes',['halteres'],'Haltères',['gmax','vas'],['add','gmed'],['hipext','fessiers','grand-fessier'],'Reculer une jambe et descendre le genou arrière vers le sol, buste droit.','pencher le buste vers l’avant.',[]],
+ ['squat-bulgare','Squat bulgare','jambes',['halteres'],'Haltères, pied arrière sur un banc',['vas','gmax'],['gmed','add'],['hipext','fessiers','grand-fessier'],'Descendre sur la jambe avant sans laisser le genou rentrer vers l’intérieur.','laisser le bassin pencher.',[]],
+ ['step-up','Montées sur banc','jambes',['halteres'],'Haltères, banc ou marche haute',['vas','gmax'],['gmed','add'],['hipext','fessiers','grand-fessier'],'Poser tout le pied sur le banc et monter en poussant avec cette jambe, sans s’aider de celle restée au sol.','pousser sur la jambe restée au sol.',[]],
+ ['hip-thrust','Hip thrust','jambes',['barre'],'Barre sur les hanches, dos contre un banc',['gmax'],[...HAM,'gmed'],['hipext','fessiers','grand-fessier'],'Pousser les hanches vers le haut jusqu’à l’alignement des épaules et des genoux, menton rentré.','cambrer le bas du dos en haut au lieu de serrer les fessiers.',[]],
+ ['souleve-roumain','Soulevé de terre roumain','jambes',['barre','halteres'],'Barre ou haltères',[...HAM,'gmax'],['ere','add'],['hipext','ischio-jambiers',''],'Reculer les hanches jambes presque tendues, dos droit, jusqu’à un bon étirement de l’arrière des cuisses.','arrondir le dos pour descendre plus bas.',[]],
+ ['kettlebell-swing','Kettlebell swing','jambes',['autre'],'Kettlebell',['gmax',...HAM],['ere','abd'],['hipext','fessiers','grand-fessier'],'Pieds écartés, faire passer le kettlebell entre les jambes en reculant les hanches, puis le projeter jusqu’à hauteur de poitrine en tendant vivement les hanches.','plier les genoux comme un squat, ou lever le kettlebell avec les bras.',[]],
+ ['leg-curl-assis','Leg curl assis','jambes',['machine'],'Machine',HAM,['gas'],['kflex','ischio-jambiers',''],'Plier le genou complètement, revenir lentement.','décoller les cuisses du siège.',[]],
+ ['leg-curl-allonge','Leg curl allongé','jambes',['machine'],'Machine',HAM,['gas'],['kflex','ischio-jambiers',''],'Garder les hanches plaquées contre le banc.','cambrer pour aider la montée.',[]],
+ ['nordic','Nordic curl','jambes',['corps'],'Sol, pieds bloqués',HAM,['gmax'],['kflex','ischio-jambiers',''],'À genoux, pieds bloqués : se laisser tomber en avant le plus lentement possible.','plier les hanches pour tricher.',[]],
+ ['abduction-machine','Abduction à la machine','jambes',['machine'],'Machine',['gmed'],['gmax'],['habd','fessiers','moyen-fessier'],'Écarter les cuisses en contrôlant le retour.','donner des à-coups.',[]],
+ ['abduction-sol','Abduction couché sur le côté','jambes',['corps'],'Sol, élastique ou poids léger',['gmed'],[],['habd','fessiers','moyen-fessier'],'Monter la jambe tendue légèrement en arrière.','basculer le bassin vers l’arrière.',[]],
+ ['adduction-machine','Adduction à la machine','jambes',['machine'],'Machine',['add'],[],['hadd','adducteurs',''],'Rapprocher les cuisses en contrôlant le retour.','partir d’un écartement douloureux.',[]],
+ ['gainage-lateral-jambe','Gainage latéral jambe haute','jambes',['corps'],'Sol, jambe du dessus sur un banc',['add'],['oext','oint'],['hadd','adducteurs',''],'Tenir le corps aligné en appui sur la jambe du dessus.','laisser tomber le bassin.',[]],
+ ['mollets-debout','Mollets debout','jambes',['machine','barre'],'Machine ou barre, avant du pied sur une marche',['gas','sol'],[],['plant','mollets','gastrocnemiens'],'Descendre le talon le plus bas possible, marquer une pause, monter sur la pointe.','rebondir en bas en utilisant le ressort du tendon.',[]],
+ ['mollets-assis','Mollets assis','jambes',['machine'],'Machine, genoux pliés',['sol'],['gas'],['plantb','mollets','soleaire'],'Même amplitude complète, genoux à 90°.','faire des demi-répétitions rapides.',[]],
+ ['mollets-presse','Mollets à la presse','jambes',['machine'],'Presse à cuisses, avant du pied sur le bord',['gas','sol'],[],['plant','mollets','gastrocnemiens'],'Pousser avec la pointe des pieds, jambes tendues.','plier les genoux pour aider.',[]]
+];
+const EXID={},EXNAME={};
+for(const x of EXO){EXID[x[0]]=x;EXNAME[norm(x[1])]=x[0];for(const a of x[10])EXNAME[norm(a)]=x[0]}
+
 for(const g of G)g.ok=!!C[g.id];
 /* ---------- Mouvements ---------- */
 const ACT={
@@ -1623,6 +1727,8 @@ const rich=s=>esc(s).replace(/\[\[([^|\]]+)\|(\w+)\]\]/g,(m,w,k)=>`<span class="
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 function fiche(){const el=$('#fiche');cancelAnimationFrame(raf);
+ if(st.page==='exercices'){el.innerHTML=exoListHTML();segThumb($('#exmat'));return}
+ if(st.page&&st.page.startsWith('exo:')){el.innerHTML=exoHTML(st.page.slice(4));return}
  if(st.page==='quiz'){quiz();return}
  if(st.page==='charge'){el.innerHTML=CHARGE;return}
  if(st.page==='sources'){el.innerHTML=SOURCES;return}
@@ -1650,7 +1756,7 @@ ${multi?`<div class="seg" id="parts" role="group" aria-label="Partie du muscle">
 ${(()=>{const o=OPP[g.id]&&(st.p&&OPP[g.id][st.p]||OPP[g.id].group);if(!o)return'';
  return `<div class="opp"><p class="opph">Muscles opposés</p><p class="small oppi">Ils agissent en sens inverse autour de la même articulation : quand l’un se contracte, l’autre se relâche et s’allonge.</p><ul>${o.map(([og,op,n,why])=>`<li>${og?`<button class="opplink" data-og="${og}" data-op="${op}">${esc(n)}</button>`:`<span class="oppn">${esc(n)}</span>`} <span class="oppw">${esc(why)}</span></li>`).join('')}</ul></div>`})()}
 <h2>Exercices</h2>
-<div class="ex">${c.ex.map(([n,m,how,err])=>`<details><summary>${esc(n)} <span class="tag">${esc(m)}</span></summary><p>${esc(how)}</p><p class="err"><b>À éviter :</b> ${esc(err)}</p></details>`).join('')}</div>
+<div class="ex">${c.ex.map(([n,m,how,err])=>`<details><summary>${esc(n)} <span class="tag">${esc(m)}</span></summary><p>${esc(how)}</p><p class="err"><b>À éviter :</b> ${esc(err)}</p>${EXNAME[norm(n)]?`<p><button class="srcl" data-exo="${EXNAME[norm(n)]}">Voir la fiche de l’exercice ›</button></p>`:''}</details>`).join('')}</div>
 <h2>Meilleure position</h2>
 <div class="pos"><p>${esc(c.pos)}</p><p class="lvl">${dots(c.lvl)} ${esc(c.lvlTxt)}${c.refs.length?` <button class="srcl" data-src>voir l’étude</button>`:''}</p></div>
 <h2>À savoir</h2>
@@ -1765,9 +1871,12 @@ function qMover(){const acts=Object.keys(ACT).filter(a=>Object.keys(C).some(g=>i
  return Object.assign(mkQ(`Quand on fait le mouvement « ${ACT[a].label.toLowerCase()} », lequel de ces muscles est un moteur principal ?`,NAMEH[h],shuf(bad).map(x=>NAMEH[x]),ACT[a].note,HGROUP[h][0]),{an:{act:a,g:HGROUP[h][0],h}})}
 const POS_AN=[['over','long'],['kflex',null],['hipflex','rf'],['plant','gas'],['pull',null],['curl','bic'],['adh',null],['abdh','post'],['hipext','gmax'],['kflex',null]];
 const BI_AN=[['hipflex','rf'],['back','long'],['kflex','gas'],['curl','bra'],['kflex',null],['rot',null],['plantb','sol']];
+function qExoMus(){const xs=EXO.filter(x=>inZone(HGROUP[x[5][0]][0]));if(!xs.length)return null;const x=rnd(xs),h=rnd(x[5]);
+ const bad=Object.keys(NAMEH).filter(k=>HGROUP[k]&&!x[5].includes(k)&&!x[6].includes(k));
+ return Object.assign(mkQ(`Quel muscle travaille surtout à l’exercice « ${x[1]} » ?`,NAMEH[h],shuf(bad).map(k=>NAMEH[k]),`Muscles principaux : ${musSum(x[5])}.`,HGROUP[h][0]),{exo:x[0]})}
 const fromList=(L,AN)=>{const it=L.filter(x=>inZone(x[4]));if(!it.length)return null;const x=rnd(it),k=L.indexOf(x);return Object.assign(mkQ(x[0],x[1],shuf(x[2]),x[3],x[4]),{an:{act:AN[k][0],g:x[4],h:AN[k][1]}})};
 function qBase(){const it=BASE1.filter(x=>inZone(x[3]));if(!it.length)return null;const x=rnd(it);return vf(x[0],x[1],x[2],x[3])}
-const MIX={1:[[qSilGroup,6],[qBase,4]],2:[[qSilPart,3],[qFunc,4],[qEx,3]],3:[[qKnow,4],[qMover,2],[()=>fromList(POS3,POS_AN),2],[()=>fromList(BI3,BI_AN),2]]};
+const MIX={1:[[qSilGroup,6],[qBase,4]],2:[[qSilPart,3],[qFunc,3],[qEx,2],[qExoMus,2]],3:[[qKnow,4],[qMover,2],[()=>fromList(POS3,POS_AN),2],[()=>fromList(BI3,BI_AN),2]]};
 function build(lvl){const out=[],seen=new Set();
  for(const[gen,n]of MIX[lvl].map(([g,n])=>[g,Math.round(n*SET.qn/10)])){let k=0,tries=0;while(k<n&&tries<40){tries++;const q=gen();if(!q)break;const key=q.prompt+q.opts[q.ok]+(q.fig?q.fig.length:'');if(seen.has(key))continue;seen.add(key);out.push(q);k++}}
  const all=[...MIX[lvl],...[1,2,3].filter(l=>l!==lvl).flatMap(l=>MIX[l])].map(x=>x[0]);let tries=0;
@@ -1791,6 +1900,7 @@ const sw=(c,t)=>`<span class="lgi"><span class="sw ${c}"></span>${esc(t)}</span>
 const figWrap=(svg,cap)=>`<figure class="qfbfig">${svg}<figcaption>${cap}</figcaption></figure>`;
 function animFig(act,g,h){qz.anim={act,g,h};return figWrap(`<svg id="qsc" viewBox="0 -50 400 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(ACT[act].label)}"></svg>`,`${sw('r',h?NAMEH[h]:gname(g))}<span class="lgi">${esc(ACT[act].label)}</span>`)}
 function fbFig(q){const right=q.opts[q.ok],mine=q.opts[qz.ans],wrong=qz.ans!==q.ok;
+ if(q.exo){const x=EXID[q.exo];return `<figure class="qfbfig"><div class="exfigs">${exoSil(x)}</div><figcaption>${sw('r','Muscles principaux')}${x[6].length?sw('p','Muscles d’appui'):''}</figcaption></figure>`}
  if(q.sil){const{v,kind}=q.sil,is=(s,n)=>kind==='g'?(G.find(g=>g.id===s[0])||{}).name===n:s[2]===n,vis=wrong&&VIEWS[v].some(s=>is(s,mine));
   return figWrap(miniSil(v,s=>is(s,right),s=>wrong&&is(s,mine)),`${sw('r','Bonne réponse : '+right)}${wrong?(vis?sw('p','Ta réponse : '+mine):`<span class="lgi">Ta réponse n’est pas visible sous cet angle</span>`):''}<span class="lgi">${v==='front'?'Vue de face':'Vue de dos'}</span>`)}
  if(q.an)return animFig(q.an.act,q.an.g,q.an.h);
@@ -1848,9 +1958,44 @@ function settingsClick(e){const t=e.target.closest('button.pal[data-pal],button[
  else if(t.id==='resetq'){$('#resetmsg').innerHTML='Effacer tous les scores et la série en cours ? <button class="srcl" id="resetok">Oui, effacer</button>'}
  else if(t.id==='resetok'){try{localStorage.removeItem('atlas-quiz');localStorage.removeItem('atlas-quiz-session')}catch(e){}Object.assign(qz,{lvl:null,qs:[],i:0,score:0,ans:null,miss:[]});updQback();$('#resetmsg').textContent='Scores effacés.'}
  return true}
+/* ---------- Pages exercices ---------- */
+const exf={q:'',mat:'tout'};
+function musSum(hs){const out=[],seen=new Set();for(const h of hs){const g=HGROUP[h][0];if(seen.has(g))continue;const all=C[g].parts.map(x=>x[2]);
+ if(all.length>1&&all.every(x=>hs.includes(x))){out.push(gname(g));seen.add(g)}else out.push(NAMEH[h])}return out.join(', ')}
+const shapeHas=(s,hs)=>hs.some(h=>{const i=HGROUP[h];return i&&s[0]===i[0]&&(!i[1]||s[1]===i[1])});
+function exoSil(x){return ['front','back'].map(v=>`<figure class="exfig">${miniSil(v,s=>shapeHas(s,x[5]),s=>shapeHas(s,x[6]))}<figcaption>${v==='front'?'Face':'Dos'}</figcaption></figure>`).join('')}
+function exoRows(){const q=norm(exf.q.trim());
+ const it=EXO.filter(x=>(exf.mat==='tout'||x[3].includes(exf.mat))&&(!q||norm([x[1],x[4],...x[10],...[...x[5],...x[6]].flatMap(h=>[NAMEH[h],gname(HGROUP[h][0])])].join(' ')).includes(q)));
+ const row=x=>`<li><button data-exo="${x[0]}"><span class="exn"><span>${esc(x[1])}</span><small>${esc(musSum(x[5]))}</small></span><span class="chev" aria-hidden="true">›</span></button></li>`;
+ return REGIONS.map(([r,t])=>{const xs=it.filter(x=>x[2]===r);return xs.length?`<li class="lgrp"><p class="lsec">${t}</p><ul class="lcell">${xs.map(row).join('')}</ul></li>`:''}).join('')||'<li class="empty">Aucun exercice ne correspond.</li>'}
+function exoListHTML(){return `<h1>Exercices</h1><p class="latin">${EXO.length} exercices classiques et les muscles qu’ils font travailler</p>
+<input id="qx" class="exsearch" type="search" placeholder="Rechercher un exercice ou un muscle" value="${esc(exf.q)}" autocomplete="off" aria-label="Rechercher un exercice ou un muscle">
+<div class="seg scrollx" id="exmat" role="group" aria-label="Matériel">${[['tout','Tout'],...Object.entries(MATS)].map(([k,l])=>`<button data-mat="${k}" aria-pressed="${exf.mat===k}">${l}</button>`).join('')}</div>
+<ul class="list exlist" id="exlist">${exoRows()}</ul>`}
+function exoHTML(id){const x=EXID[id];if(!x)return '<p>Exercice introuvable.</p>';const[,name,,,det,P,S,[act,g,pid],how,err]=x;
+ const link=h=>{const i=HGROUP[h];return `<li><button class="opplink" data-og="${i[0]}" data-op="${i[1]}">${esc(NAMEH[h])}</button></li>`};
+ const hidden=[...P,...S].filter(h=>!Object.values(VIEWS).some(V=>V.some(s=>shapeHas(s,[h]))));
+ return `<button class="srcl exback" data-exlist>‹ Tous les exercices</button>
+<h1>${esc(name)}</h1><p class="latin">${esc(det)}</p>
+<div class="exfigs">${exoSil(x)}</div>
+<p class="exleg">${sw('r','Muscles principaux')}${S.length?sw('p','Muscles d’appui'):''}</p>
+${hidden.length?`<p class="small excenter">Muscles profonds, non visibles sur la silhouette : ${hidden.map(h=>NAMEH[h].charAt(0).toLowerCase()+NAMEH[h].slice(1)).join(', ')}.</p>`:''}
+<h2>Muscles principaux</h2><ul class="exmus">${P.map(link).join('')}</ul>
+${S.length?`<h2>Muscles d’appui</h2><ul class="exmus">${S.map(link).join('')}</ul>`:''}
+<h2>Exécution</h2><p>${esc(how)}</p><p class="exerr"><b>À éviter :</b> ${esc(err)}</p>
+<p><button class="qsec" data-exact="${act}" data-exg="${g}" data-exp="${pid}">Voir le mouvement : ${esc(ACT[act].label.toLowerCase())} ›</button></p>
+<p class="small">La répartition entre muscles principaux et muscles d’appui est une simplification : l’activité de chaque muscle varie avec la technique, l’amplitude et la charge.</p>`}
+function openExo(id){st.page='exo:'+id;setHash();render();if(narrow())push('exercices');else window.scrollTo({top:0,behavior:'auto'})}
+function exoClick(e){const t=e.target.closest('button[data-exo],button[data-mat],button[data-exlist],button[data-exact]');if(!t)return false;
+ if(t.dataset.exo)openExo(t.dataset.exo);
+ else if(t.dataset.mat){const seg=$('#exmat'),bs=[...seg.querySelectorAll('button')],from=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');exf.mat=t.dataset.mat;for(const b of bs)b.setAttribute('aria-pressed',b===t);segThumb(seg,from);$('#exlist').innerHTML=exoRows()}
+ else if(t.hasAttribute('data-exlist')){st.page='exercices';setHash();render();window.scrollTo({top:0,behavior:'auto'})}
+ else if(t.dataset.exact){go(t.dataset.exg,t.dataset.exp||null,false);st.act=t.dataset.exact;st.t=0;cyc=0;fiche();window.scrollTo({top:0,behavior:'auto'});setTimeout(()=>{const a=$('.anim');if(a)a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})},narrow()?320:60)}
+ return true}
+
 /* ---------- Navigation ---------- */
 const narrow=()=>matchMedia('(max-width:760px)').matches;
-function setHash(){history.replaceState(null,'','#'+(st.page||st.g+(st.p?'-'+st.p:'')))}
+function setHash(){history.replaceState(null,'','#'+(st.page?st.page.replace(':','-'):st.g+(st.p?'-'+st.p:'')))}
 function render(){sil();list();fiche();updQback()}
 function go(g,p,scroll){st.page=null;st.g=g;st.p=p||null;st.hl=null;st.play=!reduce&&SET.auto;const vs=viewsOf(g);
  if(vs.length&&!vs.includes(st.view))st.view=vs[0];
@@ -1859,17 +2004,18 @@ const mob={tab:'atlas',depth:0,y:{}};
 function applyMob(){const b=document.body,tb=[...$('#tabbar').querySelectorAll('button')],tfrom=tb.findIndex(x=>x.getAttribute('aria-current')==='page');b.dataset.tab=mob.tab;b.dataset.depth=mob.depth;
  for(const t of $('#tabbar').children)if(t.dataset.tab===mob.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
  segThumb($('#tabbar'),tfrom);$('#navbacklbl').textContent=mob.tab==='reperes'?'Retour':'Retour à l’atlas';document.body.classList.toggle('scrolled',scrollY>4);watchTitle();
- $('#navtitle').textContent=mob.depth?(st.page==='charge'?'Charge et répétitions':st.page==='sources'?'Sources':st.page==='reglages'?'Réglages':(G.find(x=>x.id===st.g)||{}).name||''):''}
+ $('#navtitle').textContent=mob.depth?(st.page==='charge'?'Charge et répétitions':st.page==='sources'?'Sources':st.page==='reglages'?'Réglages':st.page==='exercices'?'Exercices':st.page&&st.page.startsWith('exo:')?(EXID[st.page.slice(4)]||[,''])[1]:(G.find(x=>x.id===st.g)||{}).name||''):''}
 function push(tab){hidePeek(false);if(mob.depth===0)mob.y[tab]=window.scrollY;mob.tab=tab;mob.depth=1;applyMob();window.scrollTo(0,0);
  const f=$('#fiche');f.classList.remove('push');void f.offsetWidth;f.classList.add('push')}
-function pop(){mob.depth=0;$('#fiche').style.transform='';$('#fiche').style.transition='';if(mob.tab==='atlas'){st.page=null;setHash();sil();list()}applyMob();window.scrollTo(0,mob.y[mob.tab]||0);
- if(!reduce){const r=mob.tab==='reperes'?$('#rep'):$('.side');r.classList.remove('popin');void r.offsetWidth;r.classList.add('popin')}}
+function pop(){mob.depth=0;$('#fiche').style.transform='';$('#fiche').style.transition='';if(mob.tab==='atlas'){st.page=null;setHash();sil();list()}else if(mob.tab==='exercices'){st.page='exercices';setHash();fiche()}applyMob();window.scrollTo(0,mob.y[mob.tab]||0);
+ if(!reduce){const r=mob.tab==='reperes'?$('#rep'):mob.tab==='exercices'?$('#fiche'):$('.side');r.classList.remove('popin');void r.offsetWidth;r.classList.add('popin')}}
 function popAnimated(){if(reduce)return pop();const f=$('#fiche');f.style.transition='transform .26s cubic-bezier(.4,0,.6,1),opacity .26s';f.style.transform='translateX(100%)';f.style.opacity='.6';setTimeout(()=>{f.style.opacity='';pop()},250)}
 $('#navback').addEventListener('click',popAnimated);
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;const t=b.dataset.tab;
  if(t===mob.tab&&mob.depth){popAnimated();return}
  if(t===mob.tab){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
  hidePeek(false);mob.y[mob.tab+mob.depth]=window.scrollY;mob.tab=t;
+ if(t==='exercices'){st.page='exercices';mob.depth=0;setHash();render();applyMob();window.scrollTo(0,mob.y.exercices0||0);return}
  if(t==='quiz'){st.page='quiz';mob.depth=0;setHash();render();applyMob();window.scrollTo(0,0);return}
  if(t==='reperes'){mob.depth=0;applyMob();window.scrollTo(0,0);return}
  st.page=null;mob.depth=0;setHash();render();applyMob();window.scrollTo(0,mob.y.atlas||0)});
@@ -1879,7 +2025,8 @@ $('#rep').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if
  document.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0];dx=t.clientX-x0;if(Math.abs(t.clientY-y0)>40&&dx<30){x0=null;f.style.transform='';return}if(dx>0)f.style.transform=`translateX(${dx}px)`},{passive:true});
  document.addEventListener('touchend',()=>{if(x0===null)return;x0=null;if(dx>90){f.style.transition=reduce?'':'transform .2s';f.style.transform='translateX(100%)';setTimeout(()=>{f.style.transition='';pop()},reduce?0:200)}else{f.style.transition='transform .2s';f.style.transform='';setTimeout(()=>f.style.transition='',220)}})}
 function fromHash(){const h=location.hash.slice(1);
- if(h==='charge'||h==='sources'||h==='quiz'||h==='reglages'){st.page=h;return}
+ if(h==='charge'||h==='sources'||h==='quiz'||h==='reglages'||h==='exercices'){st.page=h;return}
+ if(h.startsWith('exo-')&&EXID[h.slice(4)]){st.page='exo:'+h.slice(4);return}
  for(const g of G){if(h===g.id){st.g=g.id;st.p=null;return}if(h.startsWith(g.id+'-')&&g.ok){const p=h.slice(g.id.length+1);if(C[g.id][p]){st.g=g.id;st.p=p;return}}}}
 
 const touchUI=()=>matchMedia('(hover:none)').matches&&narrow();
@@ -1925,6 +2072,7 @@ $('#q').addEventListener('input',list);
 $('#links').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;e.preventDefault();st.page=a.dataset.page;setHash();render()});
 const lightTerm=k=>{st.hl=k;for(const s of document.querySelectorAll('#fiche .t'))s.classList.toggle('on',s.dataset.t===k);draw()};
 const fiche_=$('#fiche');
+fiche_.addEventListener('input',e=>{if(e.target.id==='qx'){exf.q=e.target.value;$('#exlist').innerHTML=exoRows()}});
 fiche_.addEventListener('mouseover',e=>{const t=e.target.closest('.t');if(t&&st.hl!==t.dataset.t)lightTerm(t.dataset.t)});
 fiche_.addEventListener('mouseout',e=>{const t=e.target.closest('.t');if(t&&!t.contains(e.relatedTarget))lightTerm(null)});
 fiche_.addEventListener('focusin',e=>{const t=e.target.closest('.t');if(t)lightTerm(t.dataset.t)});
@@ -1932,6 +2080,7 @@ fiche_.addEventListener('focusout',e=>{if(e.target.closest('.t'))lightTerm(null)
 fiche_.addEventListener('click',e=>{
  if(quizClick(e))return;
  if(settingsClick(e))return;
+ if(exoClick(e))return;
  const t=e.target.closest('.t');if(t){lightTerm(t.dataset.t);return}
  if(e.target.closest('[data-src]')){const s=$('#fsrc');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
  const ol=e.target.closest('button.opplink');if(ol){go(ol.dataset.og,ol.dataset.op||null,false);window.scrollTo({top:0,behavior:'auto'});return}
@@ -1942,10 +2091,11 @@ fiche_.addEventListener('click',e=>{
  if(e.target.closest('#pp'))play(!st.play)});
 fiche_.addEventListener('input',e=>{if(e.target.id==='tr'){if(st.play)play(false);st.t=e.target.value/1000;draw()}});
 $('#qback').addEventListener('click',()=>{st.page='quiz';setHash();render();window.scrollTo({top:0,behavior:'auto'})});
-window.addEventListener('hashchange',()=>{fromHash();render();if(st.page==='quiz'){mob.tab='quiz';mob.depth=0}else if(st.page){mob.tab='reperes';mob.depth=1}else if(location.hash.length>1){mob.tab='atlas';mob.depth=1}applyMob()});
+function hashMob(){if(st.page==='quiz'){mob.tab='quiz';mob.depth=0}else if(st.page==='exercices'){mob.tab='exercices';mob.depth=0}else if(st.page&&st.page.startsWith('exo:')){mob.tab='exercices';mob.depth=1}else if(st.page){mob.tab='reperes';mob.depth=1}else if(location.hash.length>1){mob.tab='atlas';mob.depth=1}}
+window.addEventListener('hashchange',()=>{fromHash();render();hashMob();applyMob()});
 if(matchMedia('(hover:none)').matches)$('#hov').textContent='Touchez un muscle pour l’identifier';else $('#hov').textContent='Survolez un muscle';
 fromHash();render();
-if(location.hash.length>1){if(st.page==='quiz')mob.tab='quiz';else if(st.page){mob.tab='reperes';mob.depth=1}else mob.depth=1}
+if(location.hash.length>1)hashMob();
 applyMob();
 var tio;
 function watchTitle(){const h=$('#fiche h1'),t=$('#navtitle');if(tio)tio.disconnect();if(!h||!window.IntersectionObserver){t.classList.add('on');return}
