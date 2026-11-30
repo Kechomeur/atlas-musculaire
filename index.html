@@ -65,6 +65,8 @@ details.lw summary{font-size:13px;color:var(--mute);cursor:pointer;padding:2px 0
 .list button.on{background:var(--ink);color:var(--bg)}
 .list small{font-size:12px;color:var(--mute)}
 .list button.on small{color:inherit;opacity:.7}
+.list .lsec{font:italic 15px var(--serif);color:var(--mute);padding:14px 10px 4px}
+.list .lsec:first-child{padding-top:2px}
 .list .empty{color:var(--mute);font-size:14px;padding:6px 10px}
 .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .links a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
@@ -216,6 +218,8 @@ body{font-size:17px;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 #navback svg{width:12px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #navtitle{text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 [data-tab=atlas][data-depth="0"] #fiche{display:none}
+.list .lsec{font-size:16px}
+#parts{position:sticky;top:calc(46px + env(safe-area-inset-top,0px));z-index:20;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-8px -100vmax -9px -100vmax)}
 [data-tab=atlas][data-depth="1"] .side,[data-tab=quiz] .side,[data-tab=reperes] .side{display:none}
 [data-tab=reperes][data-depth="0"] #fiche{display:none}
 [data-tab=reperes][data-depth="0"] .rep{display:block}
@@ -1435,9 +1439,11 @@ function sil(){const v=st.view;let half='';
 <path class="base" d="${OUT}"/><path class="base" d="${OUT}" transform="matrix(-1 0 0 1 220 0)"/><path class="base" d="M103,56 L117,56 L117,64 L103,64 Z" stroke="none"/><path class="base" d="${HEAD}"/>
 <g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g>`;
  for(const b of $('#views').children)b.setAttribute('aria-pressed',b.dataset.v===v)}
+const SECTIONS=[['Poitrine et épaules',['pectoraux','deltoides']],['Dos',['trapezes','grand-dorsal','rhomboides','lombaires']],['Bras',['triceps','flechisseurs-coude','avant-bras']],['Tronc',['abdominaux','obliques']],['Jambes',['fessiers','quadriceps','ischio-jambiers','adducteurs','mollets']]];
 function list(){const q=norm($('#q').value.trim());
  const it=G.filter(g=>!q||norm(g.name+' '+g.latin+' '+(g.sub||[]).join(' ')).includes(q));
- $('#list').innerHTML=it.map(g=>`<li><button data-g="${g.id}" class="${!st.page&&st.g===g.id?'on':''}"><span>${esc(g.name)}</span>${g.ok?'':'<small>bientôt</small>'}</button></li>`).join('')||'<li class="empty">Aucun muscle ne correspond.</li>';
+ const row=g=>`<li><button data-g="${g.id}" class="${!st.page&&st.g===g.id?'on':''}"><span>${esc(g.name)}</span>${g.ok?'':'<small>bientôt</small>'}</button></li>`;
+ $('#list').innerHTML=SECTIONS.map(([t,ids])=>{const xs=it.filter(g=>ids.includes(g.id));return xs.length?`<li class="lsec" role="presentation">${t}</li>${xs.map(row).join('')}`:''}).join('')||'<li class="empty">Aucun muscle ne correspond.</li>';
  for(const a of $('#links').children){if(st.page===a.dataset.page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 const dots=n=>`<span class="dots" aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(3-n)}</span>`;
 const srcBlock=refs=>refs.length?`<div class="fsrc" id="fsrc"><p><b>Sources de cette fiche</b></p>${refs.map(r=>`<p>${REFS[r]}</p>`).join('')}</div>`:'';
