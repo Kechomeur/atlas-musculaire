@@ -315,6 +315,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 .setg{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .setr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;min-height:56px}
 .setr+.setr{border-top:.5px solid var(--line)}
+.appver{margin-top:36px;text-align:center}
 .tog{width:51px;height:31px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background-color .2s}
 .tog i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
 .tog[aria-checked=true]{background:var(--ink)}
@@ -385,6 +386,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(90px +
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const APP_VERSION='1.8.2';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SET=Object.assign({pal:'creme',speed:1,auto:true,qn:10},(()=>{try{return JSON.parse(localStorage.getItem('atlas-reglages')||'{}')}catch(e){return{}}})());
 function saveSet(){try{localStorage.setItem('atlas-reglages',JSON.stringify(SET))}catch(e){}}
@@ -1792,8 +1794,9 @@ function settingsHTML(){return `<div class="page"><h1>Réglages</h1><p class="la
 ${reduce?'<p class="small">« Réduire les animations » est activé sur cet appareil : les animations ne se lancent pas seules.</p>':''}
 <h2>Quiz</h2><div class="setg"><div class="setr"><span>Questions par série</span>${segOf('qn',[[10,'10'],[15,'15'],[20,'20']],SET.qn)}</div>
 <div class="setr"><span>Scores enregistrés</span><button class="qsec" id="resetq">Effacer</button></div></div>
-<p class="small" id="resetmsg" aria-live="polite"></p></div>`}
-function settingsClick(e){const t=e.target.closest('[data-pal],[data-set],#autoplay,#resetq,#resetok');if(!t)return false;
+<p class="small" id="resetmsg" aria-live="polite"></p>
+<p class="small appver">Atlas musculaire, version ${APP_VERSION}</p></div>`}
+function settingsClick(e){const t=e.target.closest('button.pal[data-pal],button[data-set],#autoplay,#resetq,#resetok');if(!t)return false;
  if(t.dataset.pal){SET.pal=t.dataset.pal;saveSet();applyPal();for(const b of document.querySelectorAll('.pal'))b.setAttribute('aria-pressed',b.dataset.pal===SET.pal)}
  else if(t.dataset.set){const seg=t.parentElement,bs=[...seg.querySelectorAll('button')],from=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');SET[t.dataset.set]=+t.dataset.v;saveSet();for(const b of bs)b.setAttribute('aria-pressed',b===t);segThumb(seg,from)}
  else if(t.id==='autoplay'){SET.auto=!SET.auto;saveSet();st.play=!reduce&&SET.auto;t.setAttribute('aria-checked',SET.auto)}
@@ -1818,7 +1821,7 @@ function pop(){mob.depth=0;$('#fiche').style.transform='';$('#fiche').style.tran
  if(!reduce){const r=mob.tab==='reperes'?$('#rep'):$('.side');r.classList.remove('popin');void r.offsetWidth;r.classList.add('popin')}}
 function popAnimated(){if(reduce)return pop();const f=$('#fiche');f.style.transition='transform .26s cubic-bezier(.4,0,.6,1),opacity .26s';f.style.transform='translateX(100%)';f.style.opacity='.6';setTimeout(()=>{f.style.opacity='';pop()},250)}
 $('#navback').addEventListener('click',popAnimated);
-$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
+$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;const t=b.dataset.tab;
  if(t===mob.tab&&mob.depth){popAnimated();return}
  if(t===mob.tab){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
  hidePeek(false);mob.y[mob.tab+mob.depth]=window.scrollY;mob.tab=t;

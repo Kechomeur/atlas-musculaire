@@ -21,7 +21,8 @@ for line in body.split("\n"):
     (head_links if line.startswith(("<meta", "<link")) else rest).append(line)
 body = "\n".join(rest)
 
-version = hashlib.sha1(src.encode()).hexdigest()[:10]
+app_version = re.search(r"APP_VERSION='([^']+)'", src).group(1)
+version = app_version + "-" + hashlib.sha1(src.encode()).hexdigest()[:8]
 
 page = f"""<!doctype html>
 <html lang="fr">

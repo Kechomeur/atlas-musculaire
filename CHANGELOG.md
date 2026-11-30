@@ -1,0 +1,15 @@
+# Versions
+
+Le numéro de version est défini par `APP_VERSION` dans `index.html` et affiché en bas de Réglages.
+
+- **1.8.2** : corrige le blocage des sélecteurs et des boutons de mouvement avec les thèmes autres que Crème ; numéro de version affiché dans Réglages.
+- **1.8.1** : corrige les animations qui se rejouaient en changeant d'onglet et le zoom au double toucher ; légende sous le corps masquée sur iPhone.
+- **1.8** : silhouette agrandie, Face/Dos en légende sous le corps, balayage et rotation.
+- **1.7** : onglet Plus, page Réglages, thèmes pastel, sélecteur du quiz sur une ligne.
+- **1.6** : Liquid Glass sur la barre d'onglets, le bouton retour et l'aperçu.
+- **1.5** : animations façon iOS (aperçu, pastille glissante, retour animé), sélecteur de partie sur une ligne.
+- **1.4** : liste groupée par région, aperçu au toucher.
+- **1.3** : version iPhone installable (onglets, navigation en pile, hors ligne).
+- **1.2** : quiz illustré, bouton de retour au quiz.
+- **1.1** : mode quiz à trois niveaux.
+- **1.0** : atlas complet, 16 groupes musculaires.
