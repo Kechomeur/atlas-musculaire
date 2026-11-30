@@ -1,0 +1,536 @@
+<title>Atlas musculaire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: outil d'étude calme et précis
+   IDEA une planche d'anatomie réduite à l'essentiel : mannequin aux muscles séparés par des liserés, fibres dessinées, mouvement expliqué
+   PICTURE le schéma animé de l'articulation où les fibres raccourcissent et rougissent selon la partie qui travaille
+   COLOUR fond crème, encre brun-noir, muscles gris chaud, rouge foncé = muscle, ocre = os, rien d'autre en couleur
+   TYPE sérif (Iowan Old Style / EB Garamond) pour les noms de muscles, police système pour le reste
+   LAYOUT portable : silhouette + liste à gauche (fixe), fiche en une colonne à droite ; téléphone : silhouette, liste repliable, fiche */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5efe3,#161412);
+--panel:light-dark(#fbf8f1,#1f1c19);
+--ink:light-dark(#1f1b16,#ece5d8);
+--mute:light-dark(#6a6255,#a59c8c);
+--line:light-dark(#e2d8c6,#35302a);
+--base:light-dark(#ddd5c6,#3b3631);
+--edge:light-dark(#c6bba8,#4b443c);
+--m0:light-dark(#b9afa1,#5b534a);
+--mh:light-dark(#a59a8a,#6c6358);
+--skin:light-dark(#e4dccd,#2e2a26);
+--skin2:light-dark(#d3c8b5,#3d3731);
+--red:light-dark(#a8231c,#e0574a);
+--redsoft:light-dark(#d9a199,#7a3a33);
+--bone:light-dark(#ecdcb6,#6e624b);
+--boneh:light-dark(#d4901f,#e7a63f);
+--fib:light-dark(rgba(60,30,20,.3),rgba(255,235,220,.25));
+--serif:"Iowan Old Style","EB Garamond",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,4vw,64px);max-width:1240px;margin:0 auto;padding-block:24px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.side{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.brand{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0}
+.seg{display:inline-flex;background:var(--line);border-radius:9px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:7px;padding:5px 12px;font-size:14px;cursor:pointer;min-height:30px}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+:is(.seg button,.list button,.acts button,.links a,#pp,.ex summary,.t,.srcl):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.body{display:flex;justify-content:center}
+#sil{height:min(46vh,450px);width:auto;aspect-ratio:220/460;display:block}
+#sil .base{fill:var(--base);stroke:var(--edge);stroke-width:.8}
+#sil .m{fill:var(--m0);stroke:var(--base);stroke-width:1.1;stroke-linejoin:round;transition:fill .15s}
+#sil .m.ok{cursor:pointer}
+#sil .m.ok:hover{fill:var(--mh)}
+#sil .m.sel,#sil .m.sel:hover{fill:var(--red)}
+#sil .m.dim,#sil .m.dim:hover{fill:var(--redsoft)}
+#sil .fib{fill:none;stroke:var(--fib);stroke-width:.4;pointer-events:none}
+#sil .fib.on{stroke:rgba(255,235,225,.5)}
+#sil .ln{fill:none;stroke:var(--base);stroke-width:1;pointer-events:none}
+#sil .m.hv{fill:var(--mh)}
+.hov{margin:-4px 0 0;text-align:center;font:italic 16px var(--serif);color:var(--mute);min-height:1.4em}
+.hov.on{color:var(--ink)}
+#sil .pat{fill:none;stroke:var(--edge);stroke-width:.8;pointer-events:none}
+.search input{width:100%;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+.search input:focus{outline:2px solid var(--red);outline-offset:1px}
+details.lw summary{font-size:13px;color:var(--mute);cursor:pointer;padding:2px 0 6px}
+.list{list-style:none;margin:0;padding:0;overflow:auto;max-height:max(140px,calc(100vh - min(46vh,450px) - 300px))}
+.list button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border:0;background:none;text-align:left;padding:6px 10px;border-radius:7px;cursor:pointer;font-size:15px}
+.list button:hover{background:var(--line)}
+.list button.on{background:var(--ink);color:var(--bg)}
+.list small{font-size:12px;color:var(--mute)}
+.list button.on small{color:inherit;opacity:.7}
+.list .empty{color:var(--mute);font-size:14px;padding:6px 10px}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.links a[aria-current=page]{color:var(--ink);font-weight:600}
+article{max-width:720px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 2px}
+.latin{font-family:var(--serif);font-style:italic;color:var(--mute);margin:0 0 18px;font-size:18px}
+.lead{font-size:17px;margin:18px 0 8px}
+.t{border-bottom:1.5px dotted var(--boneh);cursor:help;border-radius:2px}
+.t.mu{border-bottom-color:var(--red)}
+.t:hover,.t.on{background:color-mix(in srgb,var(--boneh) 18%,transparent)}
+.t.mu:hover,.t.mu.on{background:color-mix(in srgb,var(--red) 14%,transparent)}
+h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:40px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.anim{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:34px}
+.acts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{width:100%;aspect-ratio:8/7;max-height:440px;margin:8px 0}
+.fig svg{width:100%;height:100%;display:block}
+#sc .bs{fill:var(--base);stroke:var(--edge);stroke-width:.8}
+#sc .mm{fill:color-mix(in srgb,var(--m0) 45%,var(--base));stroke:var(--base);stroke-width:1.1;stroke-linejoin:round}
+#sc .bn{stroke:var(--bone);fill:none;stroke-linecap:round;transition:stroke .15s}
+#sc .bnf{fill:var(--bone);transition:fill .15s}
+#sc .bn.hl{stroke:var(--boneh)}
+#sc .bnf.hl{fill:var(--boneh)}
+#sc .rib{stroke-width:2.4;opacity:.75}
+#sc .rib.hl{opacity:1;stroke-width:3}
+#sc .mb{fill:var(--m0);stroke:var(--red);stroke-width:.8;stroke-opacity:.45}
+#sc .mr{fill:var(--red)}
+#sc .mf{stroke:var(--fib);stroke-width:1;fill:none}
+#sc .mhl{fill:none;stroke:var(--red);stroke-width:2.5}
+#sc .tdn{stroke:var(--red);stroke-width:3;stroke-linecap:round;opacity:.55}
+#sc .tdn.hl{opacity:1;stroke-width:5}
+#sc text{font:italic 12px var(--serif);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+#sc .cap{fill:var(--mute);font:11px -apple-system,BlinkMacSystemFont,sans-serif}
+.ctl{display:flex;align-items:center;gap:12px}
+#pp{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;flex:none}
+#pp svg{width:14px;height:14px;fill:var(--ink)}
+input[type=range]{flex:1;accent-color:var(--red);height:28px}
+.leg{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;margin-top:12px;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:4px;width:0}
+.leg .r{color:var(--mute);font-size:13px}
+.anote{font-size:14px;color:var(--mute);margin:12px 0 0}
+.flist{margin:14px 0 0;padding-left:20px;font-size:15px}
+.flist li{margin:4px 0}
+.ex{border-top:1px solid var(--line)}
+.ex details{border-bottom:1px solid var(--line)}
+.ex summary{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;padding:11px 4px;cursor:pointer;list-style:none;font-weight:600}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(-45deg);margin-right:6px;transition:transform .15s;align-self:center}
+.ex details[open] summary::before{transform:rotate(45deg)}
+.ex summary:hover{background:color-mix(in srgb,var(--line) 50%,transparent)}
+.tag{font-size:13px;color:var(--mute);font-weight:400}
+.ex p{margin:0 0 8px 22px;font-size:15px}
+.ex p:last-child{margin-bottom:14px}
+.ex .err{color:var(--mute)}
+.ex .err b{color:var(--ink);font-weight:600}
+.pos p{margin:0 0 8px}
+.lvl{font-size:14px;color:var(--mute)}
+.dots{letter-spacing:2px;color:var(--red)}
+.srcl{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:13px;cursor:pointer}
+.know{margin:0;padding-left:20px}
+.know li{margin:8px 0}
+.myth{font-style:italic;color:var(--mute)}
+.fsrc{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.fsrc p{margin:4px 0}
+.fsrc a{color:var(--mute)}
+.soon{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.soon ul{margin:8px 0 0;padding-left:20px}
+.page p,.page li{max-width:68ch}
+.ref{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--line)}
+.ref a{color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:760px){
+.app{grid-template-columns:minmax(0,1fr);padding-block:14px 48px}
+.side{position:static}
+#sil{height:360px}
+.list{max-height:300px}
+}
+@media(prefers-reduced-motion:reduce){#sil .m,#sc .bn,#sc .bnf{transition:none}}
+</style>
+
+<div class="app">
+  <aside class="side">
+    <p class="brand">Atlas musculaire</p>
+    <div class="seg" id="views" role="group" aria-label="Vue du corps">
+      <button data-v="front" aria-pressed="true">Face</button>
+      <button data-v="back" aria-pressed="false">Dos</button>
+    </div>
+    <div class="body"><svg id="sil" viewBox="0 0 220 460" role="img" aria-label="Silhouette cliquable"></svg></div>
+    <p class="hov" id="hov" aria-live="polite">Survolez un muscle</p>
+    <label class="search"><input id="q" type="search" placeholder="Rechercher un muscle" autocomplete="off" aria-label="Rechercher un muscle"></label>
+    <details class="lw" id="lw" open>
+      <summary>Tous les muscles</summary>
+      <ul class="list" id="list"></ul>
+    </details>
+    <nav class="links" id="links">
+      <a href="#charge" data-page="charge">Charge et répétitions</a>
+      <a href="#sources" data-page="sources">Sources</a>
+    </nav>
+  </aside>
+  <article id="fiche" aria-live="polite"></article>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Silhouette : moitié droite (x ≥ 110), dupliquée en miroir ---------- */
+const OUT='M110,58 C114,60 119,60 121,62 L122,72 C132,78 148,82 160,86 C172,90 178,104 176,122 C175,134 172,142 171,150 C174,160 178,170 180,180 C186,192 190,208 190,222 C190,230 191,236 192,242 C197,252 199,266 197,280 C195,290 187,292 185,284 C183,274 182,262 181,250 L181,242 C176,226 172,208 168,192 C165,184 162,170 160,154 C159,144 158,134 156,126 C152,124 148,125 146,128 C148,140 146,156 142,168 C140,176 140,188 144,200 C146,206 148,212 149,216 C152,226 154,240 154,256 C154,280 150,300 146,318 C144,328 144,336 146,344 C150,358 152,374 150,388 C148,404 142,418 140,430 C142,440 150,448 148,452 C140,455 126,455 120,454 C117,446 118,438 120,430 C121,414 118,398 120,382 C122,368 121,356 118,346 C116,334 118,322 118,312 C116,290 114,266 112,246 L110,238 Z';
+const HEAD='M110,8 C122,8 129,18 129,32 C129,46 123,58 110,60 C97,58 91,46 91,32 C91,18 98,8 110,8 Z';
+const FRONT=[
+ ['','','Sterno-cléido-mastoïdien','M120,52 C121,60 117,70 112,77 L110,77 L110,74 C114,66 117,58 117,52 Z'],
+ ['trapezes','','Trapèze supérieur','M122,64 C128,74 142,80 158,85 C146,86 134,84 124,80 C122,76 121,70 122,64 Z'],
+ ['','','Dentelé antérieur','M134,126 L146,128 L141,132 L147,135 L141,139 L146,142 L134,141 C133,136 133,130 134,126 Z'],
+ ['obliques','','Oblique externe','M131,140 C137,140 143,144 146,150 C145,164 142,172 140,180 C142,192 145,204 147,212 C140,218 134,222 127,226 C129,200 131,168 131,140 Z'],
+ ['abdominaux','','Grand droit de l’abdomen','M112,134 C120,134 126,134 129,136 C130,160 129,190 125,222 C121,228 116,232 112,234 Z'],
+ ['pectoraux','claviculaire','Pectoral, partie claviculaire','M112,80 C124,79 136,82 145,88 C149,96 152,104 155,112 C142,104 126,101 112,101 Z'],
+ ['pectoraux','sternocostal','Pectoral, partie sternocostale','M112,103 C127,103 142,107 155,114 C153,120 150,124 146,127 C136,134 122,134 112,130 Z'],
+ ['deltoides','','Deltoïde antérieur','M140,86 C148,84 156,84 160,86 C164,104 166,128 168,150 C164,140 158,128 154,118 C150,106 146,96 140,86 Z'],
+ ['deltoides','','Deltoïde latéral','M160,86 C168,88 174,96 176,106 C178,118 176,130 172,140 L168,150 C166,128 164,104 160,86 Z'],
+ ['triceps','','Triceps, chef médial','M158,136 C158,150 162,166 166,182 L164,184 C160,170 157,152 157,138 Z'],
+ ['flechisseurs-coude','','Biceps','M157,124 C164,128 169,140 171,154 C172,164 171,172 169,180 C165,176 162,168 160,160 C157,148 156,136 157,124 Z'],
+ ['flechisseurs-coude','','Brachial','M171,152 C175,160 177,168 178,178 L172,180 C173,170 173,160 171,152 Z'],
+ ['flechisseurs-coude','','Brachio-radial','M172,180 C178,182 184,190 188,202 C190,214 190,226 190,236 L187,238 C186,222 182,204 174,190 Z'],
+ ['avant-bras','','Fléchisseurs de l’avant-bras','M168,188 C170,186 172,186 174,190 C182,204 186,222 187,238 L182,240 C178,226 172,208 168,190 Z'],
+ ['','','Tenseur du fascia lata','M144,206 C149,214 152,226 153,238 L148,244 C146,232 143,220 141,212 Z'],
+ ['adducteurs','','Adducteurs','M112,240 C118,236 124,236 128,240 C126,258 124,276 120,294 C116,284 114,270 113,256 Z'],
+ ['quadriceps','','Vaste latéral','M146,226 C151,238 153,262 151,290 C149,308 146,320 142,330 C141,312 143,290 143,264 C143,248 144,236 146,226 Z'],
+ ['quadriceps','','Droit fémoral','M132,234 C138,232 142,240 143,256 C144,280 141,304 136,322 C131,306 128,284 128,264 C128,250 129,240 132,234 Z'],
+ ['quadriceps','','Vaste médial','M120,288 C126,292 130,304 132,318 C130,326 126,330 120,330 C118,318 118,302 120,288 Z'],
+ ['','','Couturier','M146,212 C140,226 132,240 126,256 C122,270 120,290 118,320 L115,322 C116,290 118,268 122,252 C128,236 136,222 143,210 Z'],
+ ['mollets','','Soléaire','M142,360 C146,372 146,390 142,404 L138,404 C140,388 140,372 142,360 Z'],
+ ['','','Tibial antérieur','M134,346 C140,352 142,366 140,384 C138,400 134,414 130,424 L128,422 C130,404 132,384 132,366 C132,358 132,350 134,346 Z'],
+ ['mollets','','Gastrocnémien médial','M121,348 C127,352 129,366 127,382 C125,392 123,396 121,398 C119,384 119,364 121,348 Z']
+];
+const BACK=[
+ ['trapezes','','Trapèze supérieur','M110,46 L113,46 C116,58 120,68 124,74 C136,80 148,82 158,86 C150,90 140,92 130,92 C122,90 116,86 110,84 Z'],
+ ['trapezes','','Trapèze moyen','M110,84 C116,86 122,90 130,92 C140,92 150,90 158,86 C156,94 150,100 142,104 C132,108 122,112 110,114 Z'],
+ ['trapezes','','Trapèze inférieur','M110,114 C122,112 132,108 142,104 C138,118 128,140 116,170 L110,176 Z'],
+ ['','','Infra-épineux','M126,104 C134,104 142,108 146,114 C148,120 148,124 146,126 C140,126 132,124 127,120 C125,114 125,108 126,104 Z'],
+ ['','','Grand rond','M136,126 C142,128 146,128 148,126 L147,134 C142,136 138,136 135,134 Z'],
+ ['obliques','','Oblique externe','M140,182 C140,196 144,206 147,214 L134,212 C137,202 139,192 140,182 Z'],
+ ['grand-dorsal','','Grand dorsal','M120,170 C128,148 138,138 147,134 C148,150 146,164 143,178 C138,192 132,202 122,210 Z'],
+ ['lombaires','','Érecteurs du rachis','M112,176 C116,172 119,170 121,170 C122,184 122,200 122,212 C120,218 116,222 112,224 Z'],
+ ['deltoides','','Deltoïde postérieur','M140,96 C148,90 158,86 164,88 C166,106 167,128 168,148 C162,134 154,118 147,106 C144,102 142,99 140,96 Z'],
+ ['deltoides','','Deltoïde latéral','M164,88 C170,90 176,100 177,112 C178,124 176,136 171,146 L168,148 C167,128 166,106 164,88 Z'],
+ ['triceps','','Triceps, chef long','M157,128 C162,134 166,142 167,152 C168,162 170,170 172,174 C166,174 162,170 160,164 C157,152 157,140 157,128 Z'],
+ ['triceps','','Triceps, chef latéral','M168,140 C174,146 177,156 176,168 L172,172 C170,160 168,150 166,144 Z'],
+ ['triceps','','Triceps, chef médial','M160,166 C162,172 164,178 166,182 L162,184 C160,178 159,172 160,166 Z'],
+ ['avant-bras','','Extenseurs de l’avant-bras','M170,184 C178,190 186,204 189,220 C190,228 190,234 190,238 L182,240 C180,226 176,208 168,192 Z'],
+ ['fessiers','','Moyen fessier','M124,212 C134,206 146,208 150,216 C150,224 148,230 146,234 C138,228 130,222 124,218 Z'],
+ ['fessiers','','Grand fessier','M112,222 C122,216 134,222 146,234 C152,246 152,258 146,266 C136,272 122,272 112,268 Z'],
+ ['ischio-jambiers','','Semi-membraneux','M114,276 C118,274 122,276 122,290 C124,306 128,324 128,342 L122,344 C118,328 116,308 114,290 Z'],
+ ['ischio-jambiers','','Semi-tendineux','M122,272 C128,272 132,280 132,294 C134,310 136,326 136,340 L130,342 C128,324 124,306 122,290 Z'],
+ ['ischio-jambiers','','Biceps fémoral','M134,270 C144,270 150,282 150,300 C150,316 146,330 142,340 C138,326 134,310 132,294 C131,284 132,276 134,270 Z'],
+ ['mollets','','Gastrocnémien latéral','M130,350 C138,348 144,358 146,372 C146,384 140,394 132,398 C130,384 128,366 130,350 Z'],
+ ['mollets','','Gastrocnémien médial','M121,350 C126,346 131,350 131,360 C131,378 131,392 132,400 C125,402 121,394 120,380 C119,368 119,358 121,350 Z'],
+ ['mollets','','Soléaire','M120,398 C126,406 134,406 142,398 C142,410 138,420 136,430 L124,430 C122,420 120,410 120,398 Z']
+];
+const PEC_SHAPE={claviculaire:FRONT[5][3],sternocostal:FRONT[6][3]};
+const FIB=(()=>{let a='',b='';
+ for(let i=0;i<=8;i++)a+=`M${(113+i*3.8).toFixed(1)},${(80+i*.7).toFixed(1)}L155,112`;
+ const pts=[];for(let y=104;y<=129;y+=3.5)pts.push([112,y]);pts.push([118,132],[126,133],[134,131],[142,128]);
+ for(const[x,y]of pts)b+=`M${x},${y}L155,115`;
+ return [a,b]})();
+
+const G=[
+ {id:'pectoraux',name:'Pectoraux',latin:'Musculus pectoralis major',ok:true,sub:['Claviculaire','Sternocostal']},
+ {id:'deltoides',name:'Deltoïdes',latin:'Musculus deltoideus',sub:['Antérieur','Latéral','Postérieur']},
+ {id:'trapezes',name:'Trapèzes',latin:'Musculus trapezius',sub:['Supérieur','Moyen','Inférieur']},
+ {id:'grand-dorsal',name:'Grand dorsal',latin:'Musculus latissimus dorsi'},
+ {id:'rhomboides',name:'Rhomboïdes',latin:'Musculi rhomboidei',deep:true},
+ {id:'lombaires',name:'Lombaires',latin:'Musculus erector spinae'},
+ {id:'triceps',name:'Triceps',latin:'Musculus triceps brachii',sub:['Long','Latéral','Médial']},
+ {id:'flechisseurs-coude',name:'Fléchisseurs du coude',latin:'Biceps brachii, brachialis, brachioradialis',sub:['Biceps','Brachial','Brachio-radial']},
+ {id:'avant-bras',name:'Avant-bras',latin:'Musculi antebrachii'},
+ {id:'abdominaux',name:'Grand droit de l’abdomen',latin:'Musculus rectus abdominis'},
+ {id:'obliques',name:'Obliques',latin:'Musculi obliqui abdominis'},
+ {id:'fessiers',name:'Fessiers',latin:'Musculi glutei',sub:['Grand fessier','Moyen fessier']},
+ {id:'quadriceps',name:'Quadriceps',latin:'Musculus quadriceps femoris',sub:['Droit fémoral','Vastes']},
+ {id:'ischio-jambiers',name:'Ischio-jambiers',latin:'Musculi ischiocrurales',sub:['Biceps fémoral','Semi-tendineux','Semi-membraneux']},
+ {id:'adducteurs',name:'Adducteurs',latin:'Musculi adductores'},
+ {id:'mollets',name:'Mollets',latin:'Triceps surae',sub:['Gastrocnémiens','Soléaire']}
+];
+const VIEWS={front:FRONT,back:BACK};
+const viewsOf=id=>Object.keys(VIEWS).filter(v=>VIEWS[v].some(s=>s[0]===id));
+
+/* ---------- Contenu ---------- */
+const REFS={
+ schoenfeld:'Schoenfeld B. J., Grgic J., Ogborn D., Krieger J. W. (2017). « Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis ». <i>Journal of Strength and Conditioning Research</i>, 31(12), 3508–3523. <a href="https://pubmed.ncbi.nlm.nih.gov/28834797/">PubMed</a>',
+ lauver:'Lauver J. D., Cayot T. E., Scheuermann B. W. (2016). « Influence of bench angle on upper extremity muscular activation during bench press exercise ». <i>European Journal of Sport Science</i>, 16(3), 309–316. <a href="https://pubmed.ncbi.nlm.nih.gov/25799093/">PubMed</a>',
+ maeo:'Maeo S. et al. (2023). « Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position ». <i>European Journal of Sport Science</i>, 23(7), 1240–1250. <a href="https://pubmed.ncbi.nlm.nih.gov/35819335/">PubMed</a>'
+};
+const TERMS={humerus:'os',clavicule:'os',sternum:'os',cotes:'os',tendon:'mu',clav:'mu',sterno:'mu'};
+const rich=s=>esc(s).replace(/\[\[([^|\]]+)\|(\w+)\]\]/g,(m,w,k)=>`<span class="t${TERMS[k]==='mu'?' mu':''}" data-t="${k}" tabindex="0">${w}</span>`);
+const PEC={
+ group:{
+  desc:'Grand muscle en éventail qui couvre le haut de la poitrine. Ses fibres partent de la [[clavicule|clavicule]], du [[sternum|sternum]] et des [[cartilages des côtes|cotes]], puis convergent vers un [[tendon plat|tendon]] fixé sur l’[[humérus|humerus]], juste sous l’épaule. On y distingue deux parties : la [[partie claviculaire|clav]] en haut et la [[partie sternocostale|sterno]], plus large, en dessous. Le tendon est torsadé : les fibres du bas s’y attachent plus haut que celles du haut, ce qui garde le muscle efficace même bras levé.',
+  acts:['adh','flex','ext'],
+  functions:['Rapprocher le bras vers l’avant et vers le centre (adduction horizontale) : le geste des développés et des écartés.','Lever le bras devant soi (flexion de l’épaule) : surtout la partie claviculaire.','Abaisser le bras quand il est levé (extension depuis une position haute) : surtout la partie sternocostale.','Tourner le bras vers l’intérieur (rotation interne) : non animée, peu lisible en schéma.'],
+  ex:[
+   ['Développé couché','Barre, banc plat','Descendre la barre vers le bas des pectoraux, omoplates serrées et abaissées, pieds bien au sol.','coudes écartés à 90° du buste et rebond de la barre sur la poitrine.'],
+   ['Développé incliné aux haltères','Haltères, banc à 30°','Les haltères descendent sur les côtés du haut de la poitrine, avec un bon étirement en bas.','un banc trop incliné : au-delà de 45°, les épaules prennent le relais.'],
+   ['Dips buste penché','Barres parallèles','Buste incliné vers l’avant, descendre jusqu’à sentir l’étirement de la poitrine.','descendre trop bas si l’avant de l’épaule est sensible.'],
+   ['Écarté à la poulie vis-à-vis','Deux poulies','Coudes légèrement fléchis et fixes, ramener les mains devant soi en arc de cercle.','plier puis tendre les coudes : l’exercice devient un développé.'],
+   ['Pompes','Poids du corps','Corps gainé, mains un peu plus larges que les épaules, poitrine près du sol en bas.','le bassin qui s’affaisse ou qui monte.']
+  ],
+  pos:'Le pectoral est le plus étiré quand les bras sont ouverts et passent derrière le plan du buste : bas d’un développé aux haltères, d’un écarté ou des dips. Aucune étude ne compare directement, pour ce muscle, la croissance selon la position d’étirement. On applique donc le principe général : descendre en amplitude complète, sans couper le bas du mouvement.',
+  lvl:1,lvlTxt:'Preuves limitées : principe général, pas d’étude propre au pectoral.',refs:[],
+  know:[
+   'Omoplates serrées et abaissées pendant les développés : l’épaule est plus stable et le pectoral garde le travail.',
+   'Coudes entre 45 et 70° du buste plutôt qu’à 90° : moins de contrainte sur l’avant de l’épaule.',
+   'Le deltoïde antérieur et le triceps participent à tous les développés. L’écarté isole davantage le pectoral, avec des charges plus légères.',
+   ['On muscle « l’intérieur des pectoraux » en serrant fort en fin de mouvement.','Le muscle se contracte sur toute sa longueur, on ne peut pas en isoler le bord interne. Cette zone se remplit quand le muscle entier grossit.'],
+   ['Le développé décliné est indispensable pour le bas des pectoraux.','Le banc plat et les dips sollicitent déjà fortement la partie basse.']
+  ]
+ },
+ claviculaire:{
+  latin:'Pars clavicularis',
+  desc:'Partie haute du pectoral. Elle part de la moitié interne de la [[clavicule|clavicule]] et ses fibres descendent en oblique vers l’[[humérus|humerus]], où son [[tendon|tendon]] s’attache un peu plus bas que celui de la [[partie sternocostale|sterno]]. Elle travaille avec le deltoïde antérieur quand on lève le bras devant soi.',
+  acts:['flex','adh'],
+  functions:['Lever le bras devant soi (flexion de l’épaule) : son rôle le plus spécifique.','Rapprocher le bras vers l’avant (adduction horizontale), avec la partie sternocostale.','Tourner le bras vers l’intérieur (rotation interne).'],
+  ex:[
+   ['Développé incliné','Barre ou haltères, banc à 30–45°','Même technique que le développé couché, la charge descend vers le haut de la poitrine.','un banc trop redressé, qui transforme l’exercice en développé pour les épaules.'],
+   ['Écarté à la poulie basse','Poulies en bas','Les mains montent de bas en haut et se rejoignent à hauteur du menton.','tirer avec les bras pliés au lieu de garder l’arc de cercle.'],
+   ['Développé incliné à la machine','Machine convergente','Dos plaqué, pousser vers le haut et l’avant en gardant les épaules basses.','laisser les épaules remonter vers les oreilles.']
+  ],
+  pos:'Un banc incliné à 30 ou 45° augmente l’activité électrique de la partie claviculaire par rapport au banc plat. Une activité plus forte ne prouve pas une croissance plus forte, mais c’est l’indice le plus solide dont on dispose.',
+  lvl:2,lvlTxt:'Preuves modérées : mesures d’activité musculaire, peu d’études sur la croissance.',refs:['lauver'],
+  know:[
+   'C’est la partie la plus souvent en retard chez ceux qui ne font que du banc plat.',
+   ['Plus le banc est incliné, plus on travaille le haut des pectoraux.','Au-delà d’environ 45°, c’est surtout le deltoïde antérieur qui prend le relais. Un angle de 30° suffit dans la plupart des cas.']
+  ]
+ },
+ sternocostal:{
+  latin:'Pars sternocostalis',
+  desc:'La plus grande partie du pectoral. Elle part du [[sternum|sternum]] et des [[cartilages des premières côtes|cotes]], avec quelques fibres venues de la paroi de l’abdomen. Ses fibres vont de l’horizontale à l’oblique montante vers l’[[humérus|humerus]], où son [[tendon|tendon]] passe sous celui de la [[partie claviculaire|clav]].',
+  acts:['adh','ext'],
+  functions:['Rapprocher le bras vers l’avant (adduction horizontale) : son rôle principal.','Abaisser le bras quand il est levé (extension depuis une position haute), comme dans un pull-over.','Ramener vers le corps un bras écarté sur le côté (adduction).'],
+  ex:[
+   ['Développé couché','Barre, banc plat','Barre vers le bas des pectoraux, trajectoire légèrement oblique.','décoller les fesses du banc pour soulever plus lourd.'],
+   ['Dips buste penché','Barres parallèles','Le bras descend puis remonte en suivant l’orientation des fibres du bas.','garder le buste droit : les triceps font alors l’essentiel du travail.'],
+   ['Écarté à la poulie haute','Poulies en haut','Les mains descendent de haut en bas et se rejoignent devant le bassin.','arrondir le dos et tirer avec les épaules.']
+  ],
+  pos:'Le banc plat sollicite déjà bien cette partie. Les mouvements où le bras descend de haut en bas (dips, écarté à la poulie haute) suivent l’orientation de ses fibres, et l’étirement est maximal bras ouverts en bas du mouvement.',
+  lvl:1,lvlTxt:'Preuves limitées : logique anatomique et mesures d’activité, pas d’étude de croissance dédiée.',refs:[],
+  know:[
+   'C’est la partie la plus forte : c’est elle qui permet les charges lourdes au développé couché.',
+   ['Il faut un exercice différent pour chaque « faisceau » du bas des pectoraux.','Les fibres basses travaillent dans tous les développés et les dips ; deux ou trois exercices bien choisis suffisent pour tout le muscle.']
+  ]
+ }
+};
+
+/* ---------- Animations ---------- */
+const ACT={
+ adh:{label:'Rapprocher les bras devant soi',view:'top',a0:-20,a1:85,w:{clav:.8,sterno:1},note:'Vu du dessus, coudes pliés comme à la machine à pectoraux : les bras partent écartés en arrière et se rejoignent devant la poitrine. Les deux parties raccourcissent, la partie sternocostale un peu plus.'},
+ flex:{label:'Lever le bras devant soi',view:'side',a0:0,a1:88,w:{clav:1,sterno:.2},note:'Vu de profil : les fibres claviculaires raccourcissent fortement, les fibres sternocostales s’allongent et aident à peine.'},
+ ext:{label:'Abaisser le bras levé',view:'side',a0:160,a1:30,w:{clav:.15,sterno:1},note:'Vu de profil : bras levé ramené vers le bas, comme dans un pull-over. La partie sternocostale fait le travail.'}
+};
+const rad=d=>d*Math.PI/180;
+const GEO={
+ side:{S:[190,110],dir:a=>[Math.sin(rad(a)),Math.cos(rad(a))],perp:a=>[Math.cos(rad(a)),-Math.sin(rad(a))],off:5,
+  O:{clav:[[198,103],[206,103.5],[214,104],[222,105]],sterno:[[229,112],[231,122],[232,132],[231,142],[228,152]]},
+  span:{clav:[16,24],sterno:[10,18]},lab:{clav:[238,92,'claviculaire'],sterno:[246,152,'sternocostal']},fs:9.5},
+ top:{S:[244,116],dir:a=>[Math.cos(rad(a)),-Math.sin(rad(a))],perp:a=>[-Math.sin(rad(a)),-Math.cos(rad(a))],off:5,
+  O:{clav:[[206,103],[213,104],[220,105],[227,106]],sterno:[[201,97],[207,97],[213,98],[219,99]]},
+  span:{clav:[14,22],sterno:[8,16]},lab:{clav:[200,158,'claviculaire'],sterno:[200,88,'sternocostal']},fs:7.5}
+};
+const HEADS={claviculaire:'clav',sternocostal:'sterno'};
+const HNAME={clav:'Claviculaire',sterno:'Sternocostal'};
+const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+const add=(p,d,k)=>[p[0]+d[0]*k,p[1]+d[1]*k];
+function hull(pts){const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+ for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+ for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+ return lo.slice(0,-1).concat(up.slice(0,-1))}
+function muscle(g,h,a){const O=g.O[h],[d0,d1]=g.span[h],dir=g.dir(a),pp=g.perp(a),S=g.S,n=O.length;
+ let L=0,fib='';const I=[];
+ for(let i=0;i<n;i++){const dd=d0+(d1-d0)*i/(n-1);const q=[S[0]+dir[0]*dd+pp[0]*g.off,S[1]+dir[1]*dd+pp[1]*g.off];I.push(q);
+  L+=Math.hypot(O[i][0]-q[0],O[i][1]-q[1]);fib+=`M${f(O[i])}L${f(q)}`}
+ return {poly:'M'+hull(O.concat(I)).map(f).join('L')+'Z',fib,L:L/n,tdn:`M${f(I[0])}L${f(I[n-1])}`}}
+const RC={};
+function rangeOf(k){if(RC[k])return RC[k];const A=ACT[k],g=GEO[A.view],r={};
+ for(const h of['clav','sterno']){let mn=1e9,mx=0;for(let i=0;i<=40;i++){const L=muscle(g,h,A.a0+(A.a1-A.a0)*i/40).L;mn=Math.min(mn,L);mx=Math.max(mx,L)}
+  r[h]={min:mn,max:mx,short:muscle(g,h,A.a1).L<muscle(g,h,A.a0).L}}
+ return RC[k]=r}
+function limb(A,B,w1,w2){const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+ const a1=[A[0]+nx*w1,A[1]+ny*w1],a2=[A[0]-nx*w1,A[1]-ny*w1],b1=[B[0]+nx*w2,B[1]+ny*w2],b2=[B[0]-nx*w2,B[1]-ny*w2];
+ return `M${f(a1)}L${f(b1)}A${w2} ${w2} 0 0 0 ${f(b2)}L${f(a2)}A${w1} ${w1} 0 0 0 ${f(a1)}Z`}
+const hl=k=>st.hl===k?' hl':'';
+const mm=(d,n)=>`<path class="mm" d="${d}"><title>${n}</title></path>`;
+/* Bras de profil, en coordonnées locales : épaule en 0,0 ; bras vers +y ; avant vers +x */
+const ARM_S=`<path class="bs" d="M-13,-4 C-10,-14 8,-16 13,-4 C15,6 14,16 12,24 C14,34 13,48 9,62 C11,70 11,80 9,92 C7,104 6,112 5,118 C8,124 7,136 3,143 C0,147 -5,145 -5,138 C-6,130 -6,124 -6,118 C-7,104 -9,92 -9,80 C-10,72 -10,66 -9,62 C-13,50 -15,36 -14,22 C-15,12 -15,4 -13,-4 Z"/>
+${mm('M-8,20 L1,30 L2,42 C1,50 -1,58 -2,60 C-5,62 -8,62 -9,61 C-13,50 -15,36 -14,22 C-12,20 -10,20 -8,20 Z','Triceps')}
+${mm('M2,30 L11,23 C14,34 13,48 9,60 C5,58 3,50 2,42 Z','Biceps')}
+${mm('M2,44 C3,50 5,57 8,61 C4,63 1,62 -1,59 C0,54 1,49 2,44 Z','Brachial')}
+${mm('M9,63 C11,70 11,80 9,92 C7,100 5,104 4,106 C3,96 2,82 1,70 C3,66 6,64 9,63 Z','Brachio-radial')}
+${mm('M0,70 C1,82 2,96 3,106 C4,112 4,116 4,117 L-5,117 C-6,104 -8,92 -8,80 C-9,72 -9,67 -8,63 C-5,65 -2,67 0,70 Z','Muscles de l’avant-bras')}
+${mm('M-14,2 C-12,-12 10,-16 13,-4 C15,6 14,16 11,22 L1,30 L-8,20 C-12,14 -14,8 -14,2 Z','Deltoïde')}`;
+/* Bras vu du dessus, coudes pliés : bras vers +x ; avant vers -y */
+const ARM_T=`<path class="bs" d="M-6,-12 C4,-16 14,-14 22,-12 C40,-10 56,-9 66,-8 C70,-6 70,6 66,8 C56,9 40,10 22,12 C12,14 2,15 -6,12 C-12,8 -12,-8 -6,-12 Z"/>
+${mm('M30,-1 L22,-11 C40,-10 56,-9 64,-7 C56,-3 44,-2 30,-1 Z','Biceps')}
+${mm('M30,1 C44,2 56,3 64,7 C56,9 40,10 22,11 Z','Triceps')}
+${mm('M-6,-12 C4,-16 14,-14 22,-11 L30,0 L22,11 C12,14 2,15 -6,12 C-12,8 -12,-8 -6,-12 Z','Deltoïde')}
+<circle class="bs" cx="74" cy="0" r="10"/><circle class="mm" cx="74" cy="0" r="7"><title>Avant-bras, vu en bout</title></circle>`;
+function scene(view,a,mus,labels){const g=GEO[view],S=g.S;
+ const hum=`<path class="bn${hl('humerus')}" stroke-width="4.5" d="M0,4 L0,60"/><circle class="bnf${hl('humerus')}" cx="0" cy="0" r="6"/>`;
+ if(view==='side'){
+  return `<g transform="translate(200,126) scale(1.3) translate(-235,-112)">
+<path class="bs" d="M182,98 C176,104 170,114 168,128 C166,146 170,168 172,186 C172,200 166,214 166,228 C166,232 167,236 168,240 L227,240 C227,234 227,229 226,224 C230,210 232,196 230,180 C229,166 232,156 236,146 C242,136 242,122 234,112 C228,106 222,102 216,100 Z"/>
+<path class="bs" d="M188,78 L212,84 C212,90 214,96 217,101 L182,99 C185,92 187,85 188,78 Z"/>
+<path class="bs" d="M200,38 C214,38 223,47 224,58 C225,62 227,66 228,69 C229,71 228,72 226,72.5 C226,77 225,81 222,84 C217,88 209,88 203,86 C197,84 193,84 189,86 C184,82 178,74 177,64 C176,50 186,38 200,38 Z"/>
+${mm('M190,76 C200,84 212,96 223,105 L217,106 C207,96 197,88 188,82 Z','Sterno-cléido-mastoïdien')}
+${mm('M187,80 C186,90 184,98 178,104 C173,110 170,116 170,124 C178,114 186,106 196,101 C192,95 189,88 187,80 Z','Trapèze')}
+${mm('M170,130 C169,150 171,170 175,186 C184,180 191,168 193,150 C187,140 179,133 170,130 Z','Grand dorsal')}
+${mm('M196,140 L206,135 L202,142 L211,140 L204,148 L212,149 L204,156 L196,156 C194,150 194,146 196,140 Z','Dentelé antérieur')}
+${mm('M196,160 C204,158 212,160 219,163 C221,184 221,206 219,224 C211,226 203,226 194,224 C196,206 197,182 196,160 Z','Oblique externe')}
+${mm('M222,162 C228,166 230,176 230,186 C230,200 228,214 226,224 L221,224 C223,206 223,184 222,162 Z','Grand droit de l’abdomen')}
+${mm('M173,188 C174,202 170,216 169,230 L177,233 C179,216 179,202 177,188 Z','Érecteurs du rachis')}
+<path class="bn rib${hl('cotes')}" d="M230,128 C214,136 192,138 173,132 M231,142 C214,150 193,152 172,146 M229,156 C214,163 194,165 173,160"/>
+<path class="bn${hl('sternum')}" stroke-width="4.5" d="M228,108 L231,150"/>
+<path class="bn${hl('clavicule')}" stroke-width="4" d="M192,104 C204,101 214,102 224,105"/>
+<g transform="translate(${S[0]},${S[1]}) rotate(${(-a).toFixed(2)})">${ARM_S}${hum}</g>
+${mus}${labels}</g><text class="cap" x="12" y="292">Vu de profil, tourné vers la droite</text>`}
+ const R=`<g transform="translate(${S[0]},${S[1]}) rotate(${(-a).toFixed(2)})">${ARM_T}<path class="bn${hl('humerus')}" stroke-width="4.5" d="M4,0 L60,0"/><circle class="bnf${hl('humerus')}" cx="0" cy="0" r="6"/></g><path class="bn${hl('clavicule')}" stroke-width="4" d="M204,102 C218,100 232,103 242,110"/>${mus}`;
+ return `<g transform="translate(200,128) scale(1.6) translate(-200,-100)">
+<path class="bs" d="M150,112 C162,98 186,94 200,96 C214,94 238,98 250,112 C256,122 252,134 240,140 C226,146 214,148 200,148 C186,148 174,146 160,140 C148,134 144,122 150,112 Z"/>
+${mm('M186,118 C176,116 164,117 156,121 L158,128 C170,133 185,137 200,138 C215,137 230,133 242,128 L244,121 C236,117 224,116 214,118 C208,124 192,124 186,118 Z','Trapèze')}
+${mm('M156,130 C166,138 182,144 200,145 C218,144 234,138 244,130 C242,136 234,141 222,144 C214,146 207,147 200,147 C193,147 186,146 178,144 C166,141 158,136 156,130 Z','Muscles du dos')}
+${R}<g transform="matrix(-1 0 0 1 400 0)">${R}</g><path class="bn${hl('sternum')}" stroke-width="5" d="M200,97 L200,103"/>
+<path class="bs" d="M200,104 C209,104 215,112 216,121 C217,132 211,142 200,142 C189,142 183,132 184,121 C185,112 191,104 200,104 Z"/>
+<path class="bs" d="M183.5,118 C181,119 181,128 183.5,129 Z M216.5,118 C219,119 219,128 216.5,129 Z"/>
+${labels}</g><text class="cap" x="12" y="292">Vu du dessus, tourné vers le haut</text>`}
+
+/* ---------- État ---------- */
+const st={g:'pectoraux',p:null,page:null,view:'front',act:'adh',t:0,play:!reduce,hl:null};
+let raf=0,last=0,cyc=0;
+const CYC=3.6,ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+const tOf=c=>c<1.4?ease(c/1.4):c<1.8?1:c<3.2?1-ease((c-1.8)/1.4):0;
+
+function draw(){const sc=$('#sc');if(!sc)return;const A=ACT[st.act],g=GEO[A.view],a=A.a0+(A.a1-A.a0)*st.t,R=rangeOf(st.act);
+ const focus=st.p?HEADS[st.p]:null;let mus='',labels='',tdn='';
+ for(const h of['sterno','clav']){const m=muscle(g,h,a),r=R[h];
+  const p=r.short?Math.max(0,Math.min(1,(r.max-m.L)/((r.max-r.min)||1))):0;
+  const I=A.w[h]*(.22+.78*p);const lit=st.hl===h;
+  mus+=`<g opacity="${focus&&focus!==h&&!lit?.3:1}"><path class="mb" d="${m.poly}"/><path class="mr" d="${m.poly}" fill-opacity="${Math.max(I,lit?.6:0).toFixed(3)}"/><path class="mf" d="${m.fib}"/>${lit?`<path class="mhl" d="${m.poly}"/>`:''}</g>`;
+  tdn+=`<path class="tdn${hl('tendon')}" d="${m.tdn}"/>`;
+  const l=g.lab[h];labels+=`<text x="${l[0]}" y="${l[1]}" style="font-size:${g.fs}px;stroke-width:${g.fs/3}px" text-anchor="${A.view==='top'?'middle':'start'}" opacity="${focus&&focus!==h?.5:1}">${l[2]}</text>`;
+  const b=$('#lb-'+h);if(b)b.style.width=(I*100).toFixed(1)+'%'}
+ sc.innerHTML=scene(A.view,a,mus+tdn,labels);
+ const tr=$('#tr');if(tr&&st.play)tr.value=Math.round(st.t*1000)}
+function tick(ts){if(!last)last=ts;cyc=(cyc+Math.min(.05,(ts-last)/1000))%CYC;last=ts;st.t=tOf(cyc);draw();raf=requestAnimationFrame(tick)}
+const ICON={play:'<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z"/></svg>',pause:'<svg viewBox="0 0 14 14"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg>'};
+function play(on){st.play=on;cancelAnimationFrame(raf);last=0;
+ if(on){cyc=st.t>=1?1.4:st.t*1.4;raf=requestAnimationFrame(tick)}
+ const b=$('#pp');if(b){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',on?'Mettre en pause':'Lancer l’animation')}}
+
+/* ---------- Rendu ---------- */
+function sil(){const v=st.view;let half='';
+ for(const[gid,,name,d]of VIEWS[v]){const g=G.find(x=>x.id===gid);let cls='m';
+  if(g){cls+=' ok';if(!st.page&&st.g===gid){const part=gid==='pectoraux'?(d===PEC_SHAPE.claviculaire?'claviculaire':d===PEC_SHAPE.sternocostal?'sternocostal':''):'';cls+=st.p&&part&&part!==st.p?' dim':' sel'}}
+  const part=gid==='pectoraux'?(d===PEC_SHAPE.claviculaire?'claviculaire':'sternocostal'):'';
+  half+=`<path class="${cls}" d="${d}"${g?` data-g="${gid}"`:''}${part?` data-p="${part}"`:''} data-n="${esc(name)}"></path>`}
+ if(v==='front'){const on=!st.page&&st.g==='pectoraux'?' on':'';
+  half+=`<g class="fib${on}" clip-path="url(#cpC)"><path d="${FIB[0]}"/></g><g class="fib${on}" clip-path="url(#cpS)"><path d="${FIB[1]}"/></g><path class="ln" d="M112,151 C118,152 124,152 129.5,150 M112,168 C118,169 124,169 129.5,167 M112,186 L128.5,185 M112,204 L127,203"/><ellipse class="pat" cx="131" cy="338" rx="6" ry="7.5"/>`}
+ $('#sil').innerHTML=`<defs><clipPath id="cpC"><path d="${PEC_SHAPE.claviculaire}"/></clipPath><clipPath id="cpS"><path d="${PEC_SHAPE.sternocostal}"/></clipPath></defs>
+<path class="base" d="${OUT}"/><path class="base" d="${OUT}" transform="matrix(-1 0 0 1 220 0)"/><path class="base" d="M103,56 L117,56 L117,64 L103,64 Z" stroke="none"/><path class="base" d="${HEAD}"/>
+<g>${half}</g><g transform="matrix(-1 0 0 1 220 0)">${half}</g>`;
+ for(const b of $('#views').children)b.setAttribute('aria-pressed',b.dataset.v===v)}
+function list(){const q=norm($('#q').value.trim());
+ const it=G.filter(g=>!q||norm(g.name+' '+g.latin+' '+(g.sub||[]).join(' ')).includes(q));
+ $('#list').innerHTML=it.map(g=>`<li><button data-g="${g.id}" class="${!st.page&&st.g===g.id?'on':''}"><span>${esc(g.name)}</span>${g.ok?'':'<small>bientôt</small>'}</button></li>`).join('')||'<li class="empty">Aucun muscle ne correspond.</li>';
+ for(const a of $('#links').children){if(st.page===a.dataset.page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+const dots=n=>`<span class="dots" aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(3-n)}</span>`;
+const srcBlock=refs=>refs.length?`<div class="fsrc" id="fsrc"><p><b>Sources de cette fiche</b></p>${refs.map(r=>`<p>${REFS[r]}</p>`).join('')}</div>`:'';
+
+function fiche(){const el=$('#fiche');cancelAnimationFrame(raf);
+ if(st.page==='charge'){el.innerHTML=CHARGE;return}
+ if(st.page==='sources'){el.innerHTML=SOURCES;return}
+ const g=G.find(x=>x.id===st.g);
+ if(!g.ok){el.innerHTML=`<h1>${esc(g.name)}</h1><p class="latin">${esc(g.latin)}</p>
+<div class="soon"><p style="margin:0">Cette fiche sera rédigée après validation du prototype, qui ne détaille que les pectoraux.${g.deep?' Muscle profond, caché sous les trapèzes : il ne se clique pas sur la silhouette, d’où la liste.':''}</p>
+${g.sub?`<p class="small" style="margin:12px 0 0">Parties prévues :</p><ul>${g.sub.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>`;return}
+ const c=st.p?PEC[st.p]:PEC.group;
+ if(!c.acts.includes(st.act))st.act=c.acts[0];
+ el.innerHTML=`<h1>${esc(g.name)}</h1><p class="latin">${esc(g.latin)}</p>
+<div class="seg" id="parts" role="group" aria-label="Partie du muscle">${[['','Vue d’ensemble'],['claviculaire','Claviculaire'],['sternocostal','Sternocostal']].map(([id,l])=>`<button data-part="${id}" aria-pressed="${(st.p||'')===id}">${l}</button>`).join('')}</div>
+<p class="lead">${c.latin?`<em>${esc(c.latin)}.</em> `:''}${rich(c.desc)}</p>
+<h2>Fonctions</h2>
+<div class="anim">
+ <div class="acts" id="acts" role="group" aria-label="Choisir un mouvement">${c.acts.map(k=>`<button data-act="${k}" aria-pressed="${k===st.act}">${ACT[k].label}</button>`).join('')}</div>
+ <div class="fig"><svg id="sc" viewBox="0 -50 400 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animation : ${esc(ACT[st.act].label)}"></svg></div>
+ <div class="ctl"><button id="pp"></button><input type="range" id="tr" min="0" max="1000" value="0" aria-label="Position dans le mouvement"></div>
+ <div class="leg">${['clav','sterno'].map(h=>{const w=ACT[st.act].w[h];return `<span>${HNAME[h]}</span><span class="bar"><i id="lb-${h}"></i></span><span class="r">${w>=.75?'moteur principal':w>=.4?'aide':'participe peu'}</span>`}).join('')}</div>
+ <p class="anote">${esc(ACT[st.act].note)} L’intensité du rouge suit le raccourcissement des fibres ; les os sont en ocre.</p>
+</div>
+<ul class="flist">${c.functions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h2>Exercices</h2>
+<div class="ex">${c.ex.map(([n,m,how,err])=>`<details><summary>${esc(n)} <span class="tag">${esc(m)}</span></summary><p>${esc(how)}</p><p class="err"><b>À éviter :</b> ${esc(err)}</p></details>`).join('')}</div>
+<h2>Meilleure position</h2>
+<div class="pos"><p>${esc(c.pos)}</p><p class="lvl">${dots(c.lvl)} ${esc(c.lvlTxt)}${c.refs.length?` <button class="srcl" data-src>voir l’étude</button>`:''}</p></div>
+<h2>À savoir</h2>
+<ul class="know">${c.know.map(x=>Array.isArray(x)?`<li><span class="myth">Idée reçue : « ${esc(x[0])} »</span> ${esc(x[1])}</li>`:`<li>${esc(x)}</li>`).join('')}</ul>
+${srcBlock(c.refs)}`;
+ if(reduce&&st.t===0)st.t=1;
+ play(st.play);draw()}
+
+const CHARGE=`<div class="page"><h1>Charge et répétitions</h1><p class="latin">L’essentiel, valable pour tous les muscles</p>
+<p class="lead">Pour faire grossir un muscle, le nombre de répétitions compte beaucoup moins qu’on le croit. Ce qui compte surtout : aller près de l’échec, faire assez de séries, et progresser dans le temps.</p>
+<h2>La fourchette de répétitions</h2>
+<p>Entre environ 6 et 30 répétitions, la prise de muscle est comparable, à condition de terminer chaque série près de l’échec. Les charges lourdes restent meilleures pour la force maximale.</p>
+<p class="lvl">${dots(3)} Preuves solides : méta-analyse de 21 études. <button class="srcl" data-src>voir l’étude</button></p>
+<h2>Ce qui compte vraiment</h2>
+<ul class="know"><li><b>Proximité de l’échec</b> : terminer la plupart des séries en se gardant 0 à 3 répétitions en réserve.</li><li><b>Volume</b> : le nombre de séries difficiles par muscle et par semaine. Une dizaine à une vingtaine est un repère courant, pas une loi.</li><li><b>Progression</b> : ajouter une répétition ou un peu de charge au fil des semaines, à technique égale.</li><li><b>Amplitude</b> : ne pas couper le bas du mouvement, là où le muscle est étiré (voir « Meilleure position » dans chaque fiche).</li></ul>
+<h2>Choisir selon l’exercice, pas selon le muscle</h2>
+<p>Les différences pratiques viennent de l’exercice. Sur un squat ou un soulevé de terre, au-delà de 12 à 15 répétitions, c’est le souffle et la technique qui lâchent avant le muscle : 5 à 10 répétitions conviennent mieux. Sur une élévation latérale ou un exercice pour les mollets, une charge lourde pousse surtout à tricher et charge les articulations : 12 à 20 répétitions ou plus conviennent mieux.</p>
+<h2>À savoir</h2>
+<ul class="know"><li><span class="myth">Idée reçue : « Les séries longues et légères servent à “sécher” ou à “dessiner” le muscle. »</span> Elles font grossir le muscle autant que les séries lourdes si on va près de l’échec. Ce qui rend un muscle plus visible, c’est surtout la perte de graisse.</li>
+<li><span class="myth">Idée reçue : « Il faut adapter les répétitions au type de fibres de chaque muscle. »</span> La plupart des muscles mélangent fibres lentes et rapides à parts à peu près égales. Le soléaire est l’exception nette, et même pour lui aucune étude solide ne montre qu’il faille l’entraîner autrement.</li></ul>
+${srcBlock(['schoenfeld'])}</div>`;
+const SOURCES=`<div class="page"><h1>Sources</h1><p class="latin">Références vérifiées, utilisées dans les fiches</p>
+${Object.values(REFS).map(r=>`<p class="ref">${r}</p>`).join('')}
+<h2>Ouvrages de référence</h2>
+<p class="ref">Kapandji A. I., <i>Anatomie fonctionnelle</i>, tome 1 : Membre supérieur, Maloine.</p>
+<p class="ref">Delavier F., <i>Guide des mouvements de musculation</i>, Vigot.</p>
+<p class="small">Les ouvrages servent de base générale pour l’anatomie et les exercices ; ils ne sont pas cités phrase par phrase.</p></div>`;
+
+/* ---------- Navigation ---------- */
+const narrow=()=>matchMedia('(max-width:760px)').matches;
+function setHash(){history.replaceState(null,'','#'+(st.page||st.g+(st.p?'-'+st.p:'')))}
+function render(){sil();list();fiche()}
+function go(g,p,scroll){st.page=null;st.g=g;st.p=p||null;st.hl=null;const vs=viewsOf(g);
+ if(vs.length&&!vs.includes(st.view))st.view=vs[0];
+ setHash();render();if(scroll&&narrow())$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+function fromHash(){const h=location.hash.slice(1);
+ if(h==='charge'||h==='sources'){st.page=h;return}
+ for(const g of G){if(h===g.id){st.g=g.id;st.p=null;return}if(h.startsWith(g.id+'-')&&g.ok){const p=h.slice(g.id.length+1);if(PEC[p]){st.g=g.id;st.p=p;return}}}}
+
+$('#sil').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)go(t.dataset.g,t.dataset.p,true)});
+$('#list').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)go(t.dataset.g,null,true)});
+const hov=$('#hov');
+$('#sil').addEventListener('mouseover',e=>{const t=e.target.closest('[data-n]');if(!t)return;hov.textContent=t.dataset.n+(t.dataset.g&&!G.find(x=>x.id===t.dataset.g).ok?' (bientôt)':t.dataset.g?'':' (hors programme)');hov.classList.add('on')});
+$('#sil').addEventListener('mouseleave',()=>{hov.textContent='Survolez un muscle';hov.classList.remove('on')});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st.view=b.dataset.v;sil()}});
+$('#q').addEventListener('input',list);
+$('#links').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;e.preventDefault();st.page=a.dataset.page;setHash();render();if(narrow())$('#fiche').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+const lightTerm=k=>{st.hl=k;for(const s of document.querySelectorAll('#fiche .t'))s.classList.toggle('on',s.dataset.t===k);draw()};
+const fiche_=$('#fiche');
+fiche_.addEventListener('mouseover',e=>{const t=e.target.closest('.t');if(t&&st.hl!==t.dataset.t)lightTerm(t.dataset.t)});
+fiche_.addEventListener('mouseout',e=>{const t=e.target.closest('.t');if(t&&!t.contains(e.relatedTarget))lightTerm(null)});
+fiche_.addEventListener('focusin',e=>{const t=e.target.closest('.t');if(t)lightTerm(t.dataset.t)});
+fiche_.addEventListener('focusout',e=>{if(e.target.closest('.t'))lightTerm(null)});
+fiche_.addEventListener('click',e=>{
+ const t=e.target.closest('.t');if(t){lightTerm(t.dataset.t);return}
+ if(e.target.closest('[data-src]')){const s=$('#fsrc');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
+ const p=e.target.closest('[data-part]');if(p){st.p=p.dataset.part||null;st.hl=null;setHash();sil();fiche();return}
+ const a=e.target.closest('[data-act]');if(a){st.act=a.dataset.act;st.t=reduce?1:0;cyc=0;fiche();return}
+ if(e.target.closest('#pp'))play(!st.play)});
+fiche_.addEventListener('input',e=>{if(e.target.id==='tr'){if(st.play)play(false);st.t=e.target.value/1000;draw()}});
+window.addEventListener('hashchange',()=>{fromHash();render()});
+if(narrow())$('#lw').removeAttribute('open');
+fromHash();render();
+}
+</script>
