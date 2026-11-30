@@ -10,4 +10,4 @@ Sur Mac : Safari → Fichier → Ajouter au Dock, pour l'utiliser comme une app.
 
 ## État
 
-Prototype : seuls les pectoraux sont détaillés (vue d'ensemble, partie claviculaire, partie sternocostale). Les 15 autres groupes seront ajoutés par lots.
+Lot 1 terminé : pectoraux, deltoïdes, trapèzes, grand dorsal, rhomboïdes, triceps et fléchisseurs du coude. Restent le tronc, les jambes et l’avant-bras.
