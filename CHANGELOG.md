@@ -2,6 +2,7 @@
 
 Le numéro de version est défini par `APP_VERSION` dans `index.html` et affiché en bas de Réglages.
 
+- **2.1.0** : corrections issues de l’audit des animations — animation du schéma en pause quand la fiche est cachée (batterie), plus de rectangle gris au toucher, plus de survol « collé » sur iPhone, sorties qui démarrent vite au lieu de traîner, pastilles des sélecteurs plus vives et sans rebond, carte d’aperçu qui reprend en douceur si on la retouche pendant sa fermeture, menus d’exercices et changement de partie plus rapides, point Face/Dos qui ne part plus de rien, barre du quiz animée, courbes d’animation regroupées.
 - **2.0.1** : les exercices des fiches se déplient et se replient avec une animation.
 - **2.0.0** : onglet Exercices — 73 exercices classiques (dont 9 ajoutés : gainage, écarté couché aux haltères, squat avant, soulevé de terre sumo, montées sur banc, kettlebell swing, tractions prise supination, curl concentré, kickback), recherche, filtre par matériel, page par exercice avec silhouettes face et dos (muscles principaux en rouge, d’appui en rose), lien vers le mouvement animé ; liens depuis les fiches ; nouvelle question de quiz.
 - **1.9.0** : bloc « Muscles opposés » dans chaque fiche, adapté à chaque partie, avec lien vers la fiche de l’opposé.
